@@ -1,9 +1,9 @@
 Lakay
-Build: 26
-Date: 21 November 2026
-Stage: Lakay Build 26: devices in step, stage 3, and Lakay's terms. Lakay Relay, the store's own mailbox for sealed changes, runs on the owner's own Mac minis at home; each device leaves its changes there and takes the others', by itself, with a sign in the top bar; the owner connects each device with the owner's password and a relay's claim code, and a removed device's key is closed at the relays. The relays' addresses are added once the Mac minis are set up. Lakay now has its Terms of use and Privacy notice, agreed to once on each device before Lakay opens, and its licence and copyright in Settings, Ownership, and in About, as Ingenium has them
+Build: 27
+Date: 28 November 2026
+Stage: Lakay Build 27: the sticky notes' papers as the owner asked of all the apps (28 November 2026): Clavis's four wisteria papers, Hydrangea, Orchid, Lilac grey and Wisteria, join Lakay's seven, with Clavis's names, shades and nights in English, French and Kreyòl, the swatches in two rows; Citrine keeps its day and takes Clavis's champagne taupe by night in place of the olive bronze
 Copyright (c) 2026 Yannie D. Forest. All rights reserved. See LICENCE.txt.
 Terms of use: TERMS.txt. Privacy notice: PRIVACY.txt. Software made by others: THIRD_PARTY_NOTICES.txt.
-SHA-256 of app/Lakay.html, the app itself: e8936a37a768e485edf08fbff70c6b3505c5cf6fbffd1047efd1063b1b2b8615
-SHA-256 of the web app's page (index.html, in Lakay-Web.zip): 8dfdd3641925211b54ead190d620734e4be298f57d6f918cd92ba76102576edf
+SHA-256 of app/Lakay.html, the app itself: 33d0f8f3c3603caca33e4385322d54d9a847fe2bff0019ab91f979fde97fc987
+SHA-256 of the web app's page (index.html, in Lakay-Web.zip): 5448c02e11610cbdb22f640ea061de148b5e50d35a4cca1c40dd7260f17a4ef2
 The release page lists the fingerprint of every download. A copy whose fingerprint differs is not genuine (LICENCE.txt, clause 9).

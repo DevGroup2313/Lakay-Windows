@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-K1KTQhrb5PmuJsbJmTx8CUysEHC4u5ZBTqcNThH9up8='; style-src 'unsafe-inline'; img-src data: blob: 'self'; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aUBoDUKx0ueR6jzUJLF+y1rZqrs7LkjsERtBLd81gFA='; style-src 'unsafe-inline'; img-src data: blob: 'self'; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5f4f8">
 <meta name="application-name" content="Lakay">
-<meta name="lakay-build" content="26">
-<!-- LAKAY | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. See LICENCE.txt. Build 26 (2026-11-21). -->
+<meta name="lakay-build" content="27">
+<!-- LAKAY | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. See LICENCE.txt. Build 27 (2026-11-28). -->
 <title>Lakay</title>
 <!-- Lakay's logo, inside the page (the page's own policy shows only pictures it carries): the square tile, filled edge to
      edge with the coin's periwinkle, for the shortcuts a browser makes on a home screen; the round coin, on nothing, for the
@@ -2033,14 +2033,14 @@ body:has(.sticky-panel-back) #rail-notes { opacity: 0 !important; pointer-events
 #sticky-pins { position: fixed; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; z-index: 880; }
 .sticky-note { position: fixed; width: 202px; min-height: 152px; display: flex; flex-direction: column; box-sizing: border-box; border: 0; border-radius: 3px;
   pointer-events: auto; touch-action: none; color: #3b3226; font: 400 16px/normal -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --sn-paper: #fdf4d9; --sn-edge: rgb(167, 161, 143); --sn-night: #3b3216; --sn-nedge: #231d0c;
+  --sn-paper: #fdf4d9; --sn-edge: rgb(167, 161, 143); --sn-night: #423833; --sn-nedge: #24201d;
   background: var(--sn-paper);
   box-shadow: inset 0 2px 0 rgba(255, 255, 255, .72), inset 2px 0 0 rgba(255, 255, 255, .42), inset -2px 0 0 var(--sn-edge), inset 0 -3px 0 var(--sn-edge),
     0 2px 3px -1px rgba(40, 34, 26, .18), 0 12px 18px -9px rgba(40, 34, 26, .40), 0 24px 30px -18px rgba(40, 34, 26, .22);
   will-change: transform; transition: transform .08s ease-out, box-shadow .08s ease; }
 /* Lakay's six papers, light pastels by day: each paper's own light, its edge at two thirds of that light (as Carpe Diem shades its paper),
    and its night paper with a deeper edge, made to sit on Lakay's periwinkle ink */
-.sticky-note[data-sn-col="citrine"] { --sn-paper: #fdf4d9; --sn-edge: rgb(167, 161, 143); --sn-night: #3b3216; --sn-nedge: #231d0c; }
+.sticky-note[data-sn-col="citrine"] { --sn-paper: #fdf4d9; --sn-edge: rgb(167, 161, 143); --sn-night: #423833; --sn-nedge: #24201d; }
 /* Larimar (Build 24): Carpe Diem's light blue paper, in its own shade by day and by night */
 .sticky-note[data-sn-col="larimar"] { --sn-paper: linear-gradient(180deg, #dcefff, #b6e0ff); --sn-edge: rgb(120, 148, 168); --sn-night: #1f2a3d; --sn-nedge: #131a26; }
 .sticky-note[data-sn-col="aquamarine"] { --sn-paper: #e2f4f1; --sn-edge: rgb(149, 161, 159); --sn-night: #15332f; --sn-nedge: #0b1e1c; }
@@ -2048,6 +2048,14 @@ body:has(.sticky-panel-back) #rail-notes { opacity: 0 !important; pointer-events
 .sticky-note[data-sn-col="jade"] { --sn-paper: #ebf3dc; --sn-edge: rgb(155, 160, 145); --sn-night: #283117; --sn-nedge: #171d0c; }
 .sticky-note[data-sn-col="moonstone"] { --sn-paper: #eaebfb; --sn-edge: rgb(154, 155, 166); --sn-night: #26274a; --sn-nedge: #15162c; }
 .sticky-note[data-sn-col="pearl"] { --sn-paper: #faf5ec; --sn-edge: rgb(165, 162, 156); --sn-night: #332e26; --sn-nedge: #1e1b16; }
+/* Build 27, the owner's words (28 November 2026): "just replace the mustard yellow night mode look for Clavis' night mode dressing and
+   just add the new wisteria shades without changing the other apps established sticky notes colours". Citrine keeps its day and
+   takes Clavis's champagne taupe by night (#423833, edge #24201d) in place of the olive bronze; Clavis's four wisteria papers join
+   the seven, each in Clavis's own shade by day (its edge at two thirds of its light, as Lakay's) and Clavis's own night */
+.sticky-note[data-sn-col="hydrangea"] { --sn-paper: #dfe0f6; --sn-edge: rgb(147, 148, 162); --sn-night: #24263f; --sn-nedge: #151622; }
+.sticky-note[data-sn-col="orchid"] { --sn-paper: #f1dcef; --sn-edge: rgb(159, 145, 158); --sn-night: #38213a; --sn-nedge: #1f1420; }
+.sticky-note[data-sn-col="lilac"] { --sn-paper: #e8e3ee; --sn-edge: rgb(153, 150, 157); --sn-night: #2c2833; --sn-nedge: #19171c; }
+.sticky-note[data-sn-col="wisteria"] { --sn-paper: #e4d6f3; --sn-edge: rgb(150, 141, 160); --sn-night: #31234a; --sn-nedge: #1c1528; }
 /* a slight tilt, as paper sits; it lifts when the hand comes near, and more when it is carried */
 .sticky-note:nth-child(odd) { transform: rotate(-0.25deg); }
 .sticky-note:nth-child(even) { transform: rotate(0.3deg); }
@@ -2126,13 +2134,17 @@ body:has(.sticky-panel-back) #rail-notes { opacity: 0 !important; pointer-events
 }
 
 /* ---------- the paper dots (the menu, the list): the day paper by day, the night paper by night ---------- */
-.sn-dot, .sn-rowdot { --dot: linear-gradient(180deg, #fdf4d9, #f7e7b8); --dot-n: #3b3216; background: var(--dot); }
+.sn-dot, .sn-rowdot { --dot: linear-gradient(180deg, #fdf4d9, #f7e7b8); --dot-n: #423833; background: var(--dot); }
 .sn-dot[data-sn-col="larimar"], .sn-rowdot[data-sn-col="larimar"] { --dot: linear-gradient(180deg, #dcefff, #b6e0ff); --dot-n: #1f2a3d; }
 .sn-dot[data-sn-col="aquamarine"], .sn-rowdot[data-sn-col="aquamarine"] { --dot: linear-gradient(180deg, #e2f4f1, #c9e9e4); --dot-n: #15332f; }
 .sn-dot[data-sn-col="rosequartz"], .sn-rowdot[data-sn-col="rosequartz"] { --dot: linear-gradient(180deg, #fde9e3, #f8d4c9); --dot-n: #3f201a; }
 .sn-dot[data-sn-col="jade"], .sn-rowdot[data-sn-col="jade"] { --dot: linear-gradient(180deg, #ebf3dc, #d9e8c2); --dot-n: #283117; }
 .sn-dot[data-sn-col="moonstone"], .sn-rowdot[data-sn-col="moonstone"] { --dot: linear-gradient(180deg, #eaebfb, #d7d9f5); --dot-n: #26274a; }
 .sn-dot[data-sn-col="pearl"], .sn-rowdot[data-sn-col="pearl"] { --dot: linear-gradient(180deg, #faf5ec, #efe5d2); --dot-n: #332e26; }
+.sn-dot[data-sn-col="hydrangea"], .sn-rowdot[data-sn-col="hydrangea"] { --dot: linear-gradient(180deg, #dfe0f6, #c9ccf0); --dot-n: #24263f; }
+.sn-dot[data-sn-col="orchid"], .sn-rowdot[data-sn-col="orchid"] { --dot: linear-gradient(180deg, #f1dcef, #e5c2e1); --dot-n: #38213a; }
+.sn-dot[data-sn-col="lilac"], .sn-rowdot[data-sn-col="lilac"] { --dot: linear-gradient(180deg, #e8e3ee, #d6cee0); --dot-n: #2c2833; }
+.sn-dot[data-sn-col="wisteria"], .sn-rowdot[data-sn-col="wisteria"] { --dot: linear-gradient(180deg, #e4d6f3, #cfbbec); --dot-n: #31234a; }
 :root[data-theme="night"] .sn-dot, :root[data-theme="night"] .sn-rowdot { background: var(--dot-n); box-shadow: inset 0 0 0 1px rgba(255, 250, 236, .30); }
 
 /* ---------- a note's ⋯ menu ---------- */
@@ -2142,7 +2154,8 @@ body:has(.sticky-panel-back) #rail-notes { opacity: 0 !important; pointer-events
   box-shadow: inset 0 1.5px 0 var(--slab-hi), inset 0 -2px 0 var(--slab-lo), 0 0 0 1px var(--slab-edge), 0 2px 4px var(--slab-sh1), 0 12px 26px var(--slab-sh2);
   animation: snMenuIn .16s cubic-bezier(.34, 1.3, .64, 1) both; transform-origin: top left; }
 @keyframes snMenuIn { from { opacity: 0; transform: scale(.94) translateY(-4px); } to { opacity: 1; transform: none; } }
-.sn-dots { display: flex; gap: 7px; padding: 2px 4px 8px; }
+/* Build 27: eleven papers in two rows, Lakay's seven, then Clavis's four (seven swatches of 22 px and six gaps of 7 px are 196 px) */
+.sn-dots { display: flex; flex-wrap: wrap; max-width: 196px; gap: 7px; padding: 2px 4px 8px; }
 .sn-dot { width: 20px; height: 20px; padding: 0; border-radius: 50%; cursor: pointer; border: 1px solid rgba(0, 0, 0, .22); transition: transform .12s cubic-bezier(.34, 1.35, .64, 1); }
 .sn-dot:hover { transform: scale(1.12); }
 .sn-dot[aria-pressed="true"] { border: 2px solid var(--pri); }
@@ -3077,7 +3090,7 @@ html.drilling .shell { outline: 3px solid rgba(var(--pri-rgb), .35); outline-off
 "use strict";
 
 var E = window.Emporium = window.Emporium || {};
-E.BUILD = { number: "26", date: "2026-11-21" };
+E.BUILD = { number: "27", date: "2026-11-28" };
 
 /* ---------- drawing: every piece of text goes in as text, never as markup ---------- */
 function $(sel, root) { return (root || document).querySelector(sel); }
@@ -3400,13 +3413,22 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
     ["home.go.day", "The day's report", "Le rapport du jour", "Rapò jounen an"],
     ["sn.nm.citrine", "Citrine", "Citrine", "Sitrin"], ["sn.nm.larimar", "Larimar", "Larimar", "Larimar"], ["sn.nm.aquamarine", "Aquamarine", "Aigue-marine", "Akwamarin"],
     ["sn.nm.rosequartz", "Rose Quartz", "Quartz rose", "Kwats woz"], ["sn.nm.jade", "Jade", "Jade", "Jad"], ["sn.nm.moonstone", "Moonstone", "Pierre de lune", "Wòch lalin"], ["sn.nm.pearl", "Pearl", "Perle", "Pèl"],
-    ["sn.day.citrine", "pale yellow", "jaune pâle", "jòn pal"], ["sn.night.citrine", "olive bronze", "bronze olive", "bwonz oliv"],
+    ["sn.day.citrine", "pale yellow", "jaune pâle", "jòn pal"], ["sn.night.citrine", "champagne taupe", "champagne taupe", "chanpay tòp"],
     ["sn.day.larimar", "sky blue", "bleu ciel", "ble syèl"], ["sn.night.larimar", "midnight blue", "bleu nuit", "ble minui"],
     ["sn.day.aquamarine", "sea glass", "vert d'eau", "vèt dlo"], ["sn.night.aquamarine", "deep teal", "bleu canard", "ble kanna"],
     ["sn.day.rosequartz", "soft pink", "rose doux", "woz dous"], ["sn.night.rosequartz", "burgundy", "bordeaux", "bòdo"],
     ["sn.day.jade", "pale green", "vert pâle", "vèt pal"], ["sn.night.jade", "moss", "mousse", "vèt mous"],
     ["sn.day.moonstone", "soft lilac blue", "bleu lilas doux", "ble lila dous"], ["sn.night.moonstone", "indigo", "indigo", "endigo"],
     ["sn.day.pearl", "ivory", "ivoire", "ivwa"], ["sn.night.pearl", "walnut", "noyer", "nwaye"],
+    /* Build 27: Clavis's four wisteria papers, with Clavis's own words in the three languages */
+    ["sn.col.hydrangea", "Hydrangea (periwinkle)", "Hortensia (pervenche)", "Ortansya (pèvank)"], ["sn.nm.hydrangea", "Hydrangea", "Hortensia", "Ortansya"],
+    ["sn.day.hydrangea", "periwinkle", "pervenche", "pèvank"], ["sn.night.hydrangea", "deep periwinkle", "pervenche profonde", "pèvank fon"],
+    ["sn.col.orchid", "Orchid (orchid pink)", "Orchidée (rose orchidée)", "Òkide (woz òkide)"], ["sn.nm.orchid", "Orchid", "Orchidée", "Òkide"],
+    ["sn.day.orchid", "orchid pink", "rose orchidée", "woz òkide"], ["sn.night.orchid", "dark orchid", "orchidée sombre", "òkide fonse"],
+    ["sn.col.lilac", "Lilac grey", "Gris lilas", "Gri lila"], ["sn.nm.lilac", "Lilac grey", "Gris lilas", "Gri lila"],
+    ["sn.day.lilac", "lilac grey", "gris lilas", "gri lila"], ["sn.night.lilac", "slate lilac", "lilas ardoise", "lila adwaz"],
+    ["sn.col.wisteria", "Wisteria", "Glycine", "Glisin"], ["sn.nm.wisteria", "Wisteria", "Glycine", "Glisin"],
+    ["sn.day.wisteria", "wisteria", "glycine", "glisin"], ["sn.night.wisteria", "deep wisteria", "glycine profonde", "glisin fon"],
     ["rail.sale", "New sale", "Nouvelle vente", "Nouvo vant"], ["rail.find", "Price check", "Vérifier un prix", "Tcheke yon pri"], ["rail.low", "Low stock", "Stock bas", "Stòk ki ba"],
     ["find.what", "Name, code or barcode", "Nom, code ou code-barres", "Non, kòd oswa kòd-ba"], ["find.hint", "Type or scan to find any of the {n} items.", "Tapez ou scannez pour trouver l'un des {n} articles.", "Tape oswa eskane pou jwenn youn nan {n} atik yo."],
     ["find.none", "Nothing by that name or code.", "Rien sous ce nom ou ce code.", "Anyen pa gen non oswa kòd sa a."], ["find.in", "{n} in stock", "{n} en stock", "{n} an stòk"],
@@ -4115,7 +4137,7 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
     ["guide.team.b", "You, the owner, are the administrator: every room and every key is open to you. You are ID 1001.\nIn the Team room, Add a person gives each one a name, a user ID (1002, 1003 and on) and a level of access: Cashier, Stock keeper, Team leader, Manager, or chosen one by one. Type a first password for them, and your own password to give them a key. The first time they sign in, they choose their own password.\nYou may let a manager look after the people (The people) and save backups (Backups). They add people with their own password, and give only the access they hold themselves. They never change you, themselves, or anyone who has more.\nTheir ID stays on every sale, receipt, stock move, change and shift they make. The reports can show each person's sales.\nOnly you see Settings and the Author Studio, and only you restore a backup. To stop a person from signing in, press their name and Take the key back. What they did stays in the books.", "Vous, le propriétaire, êtes l'administrateur : chaque pièce et chaque touche vous sont ouvertes. Votre numéro est le 1001.\nDans la pièce Équipe, Ajouter une personne lui donne un nom, un numéro (1002, 1003 et ainsi de suite) et un niveau d'accès : Caissier, Magasinier, Chef d'équipe, Gérant, ou choisi un à un. Tapez un premier mot de passe pour elle, et votre propre mot de passe pour lui donner une clé. À sa première connexion, elle choisit son propre mot de passe.\nVous pouvez confier à un gérant les personnes (Les personnes) et les sauvegardes (Sauvegardes). Il ajoute des personnes avec son propre mot de passe, et ne donne que les accès qu'il a lui-même. Il ne change jamais ni vous, ni lui-même, ni personne qui en a plus.\nSon numéro reste sur chaque vente, reçu, mouvement de stock, changement et service qu'elle fait. Les rapports peuvent montrer les ventes de chaque personne.\nVous seul voyez les Réglages et le Studio d'auteur, et vous seul restaurez une sauvegarde. Pour qu'une personne ne puisse plus se connecter, appuyez sur son nom puis Reprendre la clé. Ce qu'elle a fait reste dans les livres.", "Ou menm, mèt magazen an, se administratè a: tout pyès ak tout bouton louvri pou ou. Nimewo ou se 1001.\nNan pyès Ekip la, Ajoute yon moun ba li yon non, yon nimewo (1002, 1003 elatriye) ak yon nivo aksè: Kesye, Responsab stòk, Chèf ekip, Jeran, oswa chwazi youn pa youn. Tape yon premye modpas pou li, ak pwòp modpas ou pou ba li yon kle. Premye fwa li konekte, l ap chwazi pwòp modpas li.\nOu ka kite yon jeran okipe moun yo (Moun yo) ak kopi sekirite yo (Kopi sekirite). Li ajoute moun ak pwòp modpas li, epi li bay sèlman aksè li genyen li menm. Li pa janm chanje ou, li menm, ni okenn moun ki gen plis.\nNimewo li rete sou chak vant, resi, mouvman stòk, chanjman ak sèvis li fè. Rapò yo ka montre vant chak moun.\nSe ou sèl ki wè Reglaj ak Estidyo otè a, epi se ou sèl ki remete yon kopi. Pou yon moun pa ka konekte ankò, peze sou non l epi Repran kle a. Sa l te fè rete nan liv yo."],
     ["guide.team.tip", "Give each person only what their work needs. You can change it at any time.", "Ne donnez à chacun que ce dont son travail a besoin. Vous pouvez le changer à tout moment.", "Bay chak moun sèlman sa travay li bezwen. Ou ka chanje l nenpòt lè."],
     ["guide.notes.t", "Sticky notes (Schedae)", "Notes autocollantes (Schedae)", "Ti nòt (Schedae)"],
-    ["guide.notes.b", "The 🗒️ key at the foot of the side keys opens Schedae, the list of your sticky notes. New note puts a note on the page, ready to write in. A note floats over every room until you unpin it with its ✕; it stays in the list, and Pin brings it back.\nCarry a note by its top, and make it larger from any edge or from its corner. The ⋯ key on a note changes its paper (seven light pastels: Citrine, Larimar, Aquamarine, Rose Quartz, Jade, Moonstone and Pearl, each with its own night paper; rest the pointer on one to see its name), folds it to its top, copies its words, or deletes it. The keys at its foot make words bold, italic, underlined or struck through, start a list, or add a picture.\nYour notes are yours. They are sealed in the books like everything else, each person sees only their own, and a backup carries them. A note saves itself half a second after you stop typing, and again when the books lock.", "La touche 🗒️ au bas des touches de côté ouvre Schedae, la liste de vos notes autocollantes. Nouvelle note pose une note sur la page, prête à écrire. Une note flotte sur chaque pièce jusqu'à ce que vous la détachiez avec son ✕ ; elle reste dans la liste, et Épingler la ramène.\nDéplacez une note par son haut, et agrandissez-la par n'importe quel bord ou par son coin. La touche ⋯ d'une note change son papier (sept pastels clairs : Citrine, Larimar, Aigue-marine, Quartz rose, Jade, Pierre de lune et Perle, chacun avec son papier de nuit ; posez le pointeur sur l'un d'eux pour voir son nom), la replie sur son haut, copie ses mots ou la supprime. Les touches du bas mettent les mots en gras, en italique, soulignés ou barrés, commencent une liste ou ajoutent une image.\nVos notes sont à vous. Elles sont scellées dans les livres comme tout le reste, chacun ne voit que les siennes, et une sauvegarde les emporte. Une note s'enregistre une demi-seconde après la dernière frappe, et encore quand les livres se verrouillent.", "Bouton 🗒️ anba bouton sou kote yo louvri Schedae, lis ti nòt ou yo. Nouvo nòt mete yon nòt sou paj la, pare pou ekri. Yon nòt rete sou chak chanm jiskaske ou detache l ak ✕ li; li rete nan lis la, epi Tache mete l tounen.\nDeplase yon nòt pa anwo li, epi fè l pi gwo pa nenpòt bò oswa pa kwen li. Bouton ⋯ yon nòt chanje papye li (sèt koulè pal: Sitrin, Larimar, Akwamarin, Kwats woz, Jad, Wòch lalin ak Pèl, chak ak papye lannwit pa l; mete flèch la sou youn pou wè non li), pliye l, kopye mo li yo, oswa efase l. Bouton anba yo mete mo yo an gra, an italik, souliye oswa bare, kòmanse yon lis, oswa mete yon foto.\nNòt ou yo se pou ou. Yo sele nan liv yo tankou tout lòt bagay, chak moun wè pa yo sèlman, epi yon sovgad pote yo. Yon nòt anrejistre tèt li yon mwatye segonn apre ou fin tape, epi ankò lè liv yo fèmen."],
+    ["guide.notes.b", "The 🗒️ key at the foot of the side keys opens Schedae, the list of your sticky notes. New note puts a note on the page, ready to write in. A note floats over every room until you unpin it with its ✕; it stays in the list, and Pin brings it back.\nCarry a note by its top, and make it larger from any edge or from its corner. The ⋯ key on a note changes its paper (eleven papers: seven light pastels, Citrine, Larimar, Aquamarine, Rose Quartz, Jade, Moonstone and Pearl, and the four wisteria shades, Hydrangea, Orchid, Lilac grey and Wisteria, each with its own night paper; rest the pointer on one to see its name), folds it to its top, copies its words, or deletes it. The keys at its foot make words bold, italic, underlined or struck through, start a list, or add a picture.\nYour notes are yours. They are sealed in the books like everything else, each person sees only their own, and a backup carries them. A note saves itself half a second after you stop typing, and again when the books lock.", "La touche 🗒️ au bas des touches de côté ouvre Schedae, la liste de vos notes autocollantes. Nouvelle note pose une note sur la page, prête à écrire. Une note flotte sur chaque pièce jusqu'à ce que vous la détachiez avec son ✕ ; elle reste dans la liste, et Épingler la ramène.\nDéplacez une note par son haut, et agrandissez-la par n'importe quel bord ou par son coin. La touche ⋯ d'une note change son papier (onze papiers : sept pastels clairs, Citrine, Larimar, Aigue-marine, Quartz rose, Jade, Pierre de lune et Perle, et les quatre nuances glycine, Hortensia, Orchidée, Gris lilas et Glycine, chacun avec son papier de nuit ; posez le pointeur sur l'un d'eux pour voir son nom), la replie sur son haut, copie ses mots ou la supprime. Les touches du bas mettent les mots en gras, en italique, soulignés ou barrés, commencent une liste ou ajoutent une image.\nVos notes sont à vous. Elles sont scellées dans les livres comme tout le reste, chacun ne voit que les siennes, et une sauvegarde les emporte. Une note s'enregistre une demi-seconde après la dernière frappe, et encore quand les livres se verrouillent.", "Bouton 🗒️ anba bouton sou kote yo louvri Schedae, lis ti nòt ou yo. Nouvo nòt mete yon nòt sou paj la, pare pou ekri. Yon nòt rete sou chak chanm jiskaske ou detache l ak ✕ li; li rete nan lis la, epi Tache mete l tounen.\nDeplase yon nòt pa anwo li, epi fè l pi gwo pa nenpòt bò oswa pa kwen li. Bouton ⋯ yon nòt chanje papye li (onz papye: sèt koulè pal, Sitrin, Larimar, Akwamarin, Kwats woz, Jad, Wòch lalin ak Pèl, ak kat nyans glisin yo, Ortansya, Òkide, Gri lila ak Glisin, chak ak papye lannwit pa l; mete flèch la sou youn pou wè non li), pliye l, kopye mo li yo, oswa efase l. Bouton anba yo mete mo yo an gra, an italik, souliye oswa bare, kòmanse yon lis, oswa mete yon foto.\nNòt ou yo se pou ou. Yo sele nan liv yo tankou tout lòt bagay, chak moun wè pa yo sèlman, epi yon sovgad pote yo. Yon nòt anrejistre tèt li yon mwatye segonn apre ou fin tape, epi ankò lè liv yo fèmen."],
     ["guide.notes.tip", "Write a note for your next shift, then fold it: it stays on the page, small, until you open it again. Notes are never shared between people.", "Écrivez une note pour votre prochain service, puis repliez-la : elle reste sur la page, petite, jusqu'à ce que vous l'ouvriez. Les notes ne sont jamais partagées entre les personnes.", "Ekri yon nòt pou pwochen fwa ou travay, epi pliye l: li rete sou paj la, piti, jiskaske ou louvri l. Nòt yo pa janm pataje ant moun."],
     ["guide.clock.t", "Signing in, the clock and breaks", "Connexion, pointage et pauses", "Konekte, lè travay ak poz"],
     ["guide.clock.b", "At the door, a person types their name or their ID, then their own password. A person on the staff is clocked in as they arrive.\nThe status key at the top shows who is signed in, with a periwinkle dot on the clock and an amber dot on a break. Press it to start or end a break, to clock out, or to sign out.\nClock out and sign out ends the shift and brings the door back for the next person. Sign out, stay on the clock is for handing the counter to a colleague while you keep working.\nMy hours, in the Team room, shows your shifts this week and the weeks before. The owner, and those given the team's hours, see everyone's hours and who is on the clock now.", "À la porte, une personne tape son nom ou son numéro, puis son propre mot de passe. L'arrivée d'une personne de l'équipe est pointée à l'entrée.\nLa touche d'état, en haut, montre qui est connecté, avec un point pervenche en service et un point ambre en pause. Appuyez dessus pour commencer ou finir une pause, pointer le départ ou se déconnecter.\nPointer le départ et se déconnecter termine le service et ramène la porte pour la personne suivante. Se déconnecter, rester en service sert à passer le comptoir à un collègue tout en continuant à travailler.\nMes heures, dans la pièce Équipe, montre vos services de la semaine et des semaines d'avant. Le propriétaire, et ceux qui ont les heures de l'équipe, voient les heures de chacun et qui est en service.", "Nan pòt la, yon moun tape non l oswa nimewo l, apre sa pwòp modpas li. Yon moun nan ekip la antre nan sèvis lè l rive.\nBouton estati a, anwo a, montre ki moun ki konekte, ak yon pwen koulè lavand lè l nan sèvis ak yon pwen jòn lè l an poz. Peze l pou kòmanse oswa fini yon poz, pou soti nan sèvis, oswa pou dekonekte.\nSoti nan sèvis epi dekonekte fini sèvis la epi louvri pòt la pou pwochen moun nan. Dekonekte, rete nan sèvis se pou lè w bay yon kòlèg kontwa a men w ap kontinye travay.\nLè travay mwen, nan pyès Ekip la, montre sèvis ou semèn sa a ak semèn anvan yo. Mèt magazen an, ak moun ki gen lè travay ekip la, wè lè travay tout moun ak ki moun ki nan sèvis kounye a."],
@@ -13387,7 +13409,10 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
      Aquamarine; they are light blue again. A note made in an earlier build keeps its colour under the paper's new name. */
   var COLORS = [
     { id: "citrine", name: "Citrine" }, { id: "larimar", name: "Larimar" }, { id: "aquamarine", name: "Aquamarine" }, { id: "rosequartz", name: "Rose Quartz" },
-    { id: "jade", name: "Jade" }, { id: "moonstone", name: "Moonstone" }, { id: "pearl", name: "Pearl" }];
+    { id: "jade", name: "Jade" }, { id: "moonstone", name: "Moonstone" }, { id: "pearl", name: "Pearl" },
+    /* Build 27, the owner's words (28 November 2026): Clavis's four wisteria papers, the shades the family's notes now share, after
+       Lakay's seven, with Clavis's names (schedae.css has their shades by day and their nights; 01-i18n.js their words) */
+    { id: "hydrangea", name: "Hydrangea" }, { id: "orchid", name: "Orchid" }, { id: "lilac", name: "Lilac grey" }, { id: "wisteria", name: "Wisteria" }];
   var BEFORE = { gold: "citrine", sky: "larimar", rose: "rosequartz", sage: "jade", violet: "moonstone", ivory: "pearl",
     mango: "citrine", lanme: "aquamarine", flanbwayan: "rosequartz", zaboka: "jade", douvanjou: "moonstone", kokoye: "pearl" };
   /* a paper's swatch carries its name, and its colour by day and by night, for the name tip (09-nametip.js), as in

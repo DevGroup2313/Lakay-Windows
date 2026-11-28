@@ -217,7 +217,7 @@ const OWNER_PW = "a long owner sentence for two devices", JEAN_PW = "Jean counts
   await wait(pp, 400); await pp.keyboard.press("Escape"); await wait(pp, 300);
   await pp.click('.sticky-note .sn-iconbtn[aria-label="Menu"]'); await pp.waitForSelector(".sn-menu");
   const dots = await pp.$$eval(".sn-menu .sn-dot", ds => ds.map(d => d.getAttribute("data-sn-col")));
-  ok(made && dots.join() === "citrine,larimar,aquamarine,rosequartz,jade,moonstone,pearl", "seven papers: Carpe Diem's light blue is back, as Larimar, beside Citrine (" + dots.join(", ") + ")");
+  ok(made && dots.slice(0, 7).join() === "citrine,larimar,aquamarine,rosequartz,jade,moonstone,pearl", "seven papers: Carpe Diem's light blue is back, as Larimar, beside Citrine; Clavis's four follow them since Build 27 (" + dots.join(", ") + ")");
   await pp.click('.sn-menu .sn-dot[data-sn-col="larimar"]'); await wait(pp, 300);
   const lar = await pp.evaluate(() => getComputedStyle(document.querySelector(".sticky-note")).backgroundImage);
   ok(/rgb\(220, 239, 255\)/.test(lar) && /rgb\(182, 224, 255\)/.test(lar), "a Larimar note wears Carpe Diem's own light blue by day, #dcefff to #b6e0ff");

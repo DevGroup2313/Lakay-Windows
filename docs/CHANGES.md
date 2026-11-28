@@ -4,6 +4,16 @@ Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED.
 
 The newest build is first. The build number also shows in Lakay's About.
 
+## Build 27 (28 November 2026): the sticky notes' papers, as in all the owner's apps
+
+The owner's words (28 November 2026), of Clavis's sticky notes: "I really like the colour swatches of the sticky notes, please make it the standard colour palette and please push it everywhere also to all of my apps, just replace the mustard yellow night mode look for Clavis' night mode dressing and just add the new wisteria shades without changing the other apps established sticky notes colours." Asked whether that meant keeping each app's own papers, adding the four new shades and giving the mustard night paper Clavis's champagne taupe, the answer: "Yes please continue working on my requests." Carpe Diem 1093, the Forge 657 and Inkwell 7.53 do the same.
+
+- **Four papers join Lakay's seven**, Clavis's wisteria papers with Clavis's names, shades and nights: Hydrangea (periwinkle, #dfe0f6; deep periwinkle by night, #24263f), Orchid (orchid pink, #f1dcef; dark orchid, #38213a), Lilac grey (#e8e3ee; slate lilac, #2c2833) and Wisteria (#e4d6f3; deep wisteria, #31234a). By day each has Lakay's way with a paper, its edge at two thirds of its light. Their words are Clavis's in English, French and Kreyòl (Hortensia, Orchidée, Gris lilas, Glycine; Ortansya, Òkide, Gri lila, Glisin), in the name tip over each swatch, for a screen reader, and in the guide's card on the notes.
+- **Citrine keeps its day** and takes Clavis's champagne taupe by night (#423833, edge #24201d; "champagne taupe", "chanpay tòp") in place of the olive bronze (#3b3216). Lakay's other six papers keep their days and nights.
+- **The swatches stand in two rows** in a note's ⋯ menu: Lakay's seven, then the four.
+- Tests: `tests/t_build27.js` (33 checks: eleven papers in two rows, named; each new paper by day and by night; Citrine's champagne taupe; the seven as before; the words in the three languages; no page error). `tests/t_build8.js` (36) and `tests/t_build24.js` (78) count the new papers.
+- Not released: Build 27 waits for the owner's approval with Build 26, whose changes it carries.
+
 ## Build 26 (21 November 2026): devices in step (stage 3), the relays at home; and Lakay's terms, licence and copyright
 
 Two requests of the owner. The relays follow the plan the owner approved on 20 November 2026 (`docs/06-THE-RELAY.md`): the owner's own server and private network at home, on two Mac minis that also hold the books, with no company in between and Tailscale kept as an option. The terms answer the owner's request of 21 November 2026: "I want Lakay to have a Terms and Conditions policy and also have a clear copyrights declaration the same way that Ingenium does. I want full and exact parity with Ingenium's Terms and Conditions implementations system and prompting ... customised and curated specifically for the Lakay app."

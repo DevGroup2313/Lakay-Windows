@@ -12,14 +12,14 @@ body:has(.sticky-panel-back) #rail-notes { opacity: 0 !important; pointer-events
 #sticky-pins { position: fixed; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; z-index: 880; }
 .sticky-note { position: fixed; width: 202px; min-height: 152px; display: flex; flex-direction: column; box-sizing: border-box; border: 0; border-radius: 3px;
   pointer-events: auto; touch-action: none; color: #3b3226; font: 400 16px/normal -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --sn-paper: #fdf4d9; --sn-edge: rgb(167, 161, 143); --sn-night: #3b3216; --sn-nedge: #231d0c;
+  --sn-paper: #fdf4d9; --sn-edge: rgb(167, 161, 143); --sn-night: #423833; --sn-nedge: #24201d;
   background: var(--sn-paper);
   box-shadow: inset 0 2px 0 rgba(255, 255, 255, .72), inset 2px 0 0 rgba(255, 255, 255, .42), inset -2px 0 0 var(--sn-edge), inset 0 -3px 0 var(--sn-edge),
     0 2px 3px -1px rgba(40, 34, 26, .18), 0 12px 18px -9px rgba(40, 34, 26, .40), 0 24px 30px -18px rgba(40, 34, 26, .22);
   will-change: transform; transition: transform .08s ease-out, box-shadow .08s ease; }
 /* Lakay's six papers, light pastels by day: each paper's own light, its edge at two thirds of that light (as Carpe Diem shades its paper),
    and its night paper with a deeper edge, made to sit on Lakay's periwinkle ink */
-.sticky-note[data-sn-col="citrine"] { --sn-paper: #fdf4d9; --sn-edge: rgb(167, 161, 143); --sn-night: #3b3216; --sn-nedge: #231d0c; }
+.sticky-note[data-sn-col="citrine"] { --sn-paper: #fdf4d9; --sn-edge: rgb(167, 161, 143); --sn-night: #423833; --sn-nedge: #24201d; }
 /* Larimar (Build 24): Carpe Diem's light blue paper, in its own shade by day and by night */
 .sticky-note[data-sn-col="larimar"] { --sn-paper: linear-gradient(180deg, #dcefff, #b6e0ff); --sn-edge: rgb(120, 148, 168); --sn-night: #1f2a3d; --sn-nedge: #131a26; }
 .sticky-note[data-sn-col="aquamarine"] { --sn-paper: #e2f4f1; --sn-edge: rgb(149, 161, 159); --sn-night: #15332f; --sn-nedge: #0b1e1c; }
@@ -27,6 +27,14 @@ body:has(.sticky-panel-back) #rail-notes { opacity: 0 !important; pointer-events
 .sticky-note[data-sn-col="jade"] { --sn-paper: #ebf3dc; --sn-edge: rgb(155, 160, 145); --sn-night: #283117; --sn-nedge: #171d0c; }
 .sticky-note[data-sn-col="moonstone"] { --sn-paper: #eaebfb; --sn-edge: rgb(154, 155, 166); --sn-night: #26274a; --sn-nedge: #15162c; }
 .sticky-note[data-sn-col="pearl"] { --sn-paper: #faf5ec; --sn-edge: rgb(165, 162, 156); --sn-night: #332e26; --sn-nedge: #1e1b16; }
+/* Build 27, the owner's words (28 November 2026): "just replace the mustard yellow night mode look for Clavis' night mode dressing and
+   just add the new wisteria shades without changing the other apps established sticky notes colours". Citrine keeps its day and
+   takes Clavis's champagne taupe by night (#423833, edge #24201d) in place of the olive bronze; Clavis's four wisteria papers join
+   the seven, each in Clavis's own shade by day (its edge at two thirds of its light, as Lakay's) and Clavis's own night */
+.sticky-note[data-sn-col="hydrangea"] { --sn-paper: #dfe0f6; --sn-edge: rgb(147, 148, 162); --sn-night: #24263f; --sn-nedge: #151622; }
+.sticky-note[data-sn-col="orchid"] { --sn-paper: #f1dcef; --sn-edge: rgb(159, 145, 158); --sn-night: #38213a; --sn-nedge: #1f1420; }
+.sticky-note[data-sn-col="lilac"] { --sn-paper: #e8e3ee; --sn-edge: rgb(153, 150, 157); --sn-night: #2c2833; --sn-nedge: #19171c; }
+.sticky-note[data-sn-col="wisteria"] { --sn-paper: #e4d6f3; --sn-edge: rgb(150, 141, 160); --sn-night: #31234a; --sn-nedge: #1c1528; }
 /* a slight tilt, as paper sits; it lifts when the hand comes near, and more when it is carried */
 .sticky-note:nth-child(odd) { transform: rotate(-0.25deg); }
 .sticky-note:nth-child(even) { transform: rotate(0.3deg); }
@@ -105,13 +113,17 @@ body:has(.sticky-panel-back) #rail-notes { opacity: 0 !important; pointer-events
 }
 
 /* ---------- the paper dots (the menu, the list): the day paper by day, the night paper by night ---------- */
-.sn-dot, .sn-rowdot { --dot: linear-gradient(180deg, #fdf4d9, #f7e7b8); --dot-n: #3b3216; background: var(--dot); }
+.sn-dot, .sn-rowdot { --dot: linear-gradient(180deg, #fdf4d9, #f7e7b8); --dot-n: #423833; background: var(--dot); }
 .sn-dot[data-sn-col="larimar"], .sn-rowdot[data-sn-col="larimar"] { --dot: linear-gradient(180deg, #dcefff, #b6e0ff); --dot-n: #1f2a3d; }
 .sn-dot[data-sn-col="aquamarine"], .sn-rowdot[data-sn-col="aquamarine"] { --dot: linear-gradient(180deg, #e2f4f1, #c9e9e4); --dot-n: #15332f; }
 .sn-dot[data-sn-col="rosequartz"], .sn-rowdot[data-sn-col="rosequartz"] { --dot: linear-gradient(180deg, #fde9e3, #f8d4c9); --dot-n: #3f201a; }
 .sn-dot[data-sn-col="jade"], .sn-rowdot[data-sn-col="jade"] { --dot: linear-gradient(180deg, #ebf3dc, #d9e8c2); --dot-n: #283117; }
 .sn-dot[data-sn-col="moonstone"], .sn-rowdot[data-sn-col="moonstone"] { --dot: linear-gradient(180deg, #eaebfb, #d7d9f5); --dot-n: #26274a; }
 .sn-dot[data-sn-col="pearl"], .sn-rowdot[data-sn-col="pearl"] { --dot: linear-gradient(180deg, #faf5ec, #efe5d2); --dot-n: #332e26; }
+.sn-dot[data-sn-col="hydrangea"], .sn-rowdot[data-sn-col="hydrangea"] { --dot: linear-gradient(180deg, #dfe0f6, #c9ccf0); --dot-n: #24263f; }
+.sn-dot[data-sn-col="orchid"], .sn-rowdot[data-sn-col="orchid"] { --dot: linear-gradient(180deg, #f1dcef, #e5c2e1); --dot-n: #38213a; }
+.sn-dot[data-sn-col="lilac"], .sn-rowdot[data-sn-col="lilac"] { --dot: linear-gradient(180deg, #e8e3ee, #d6cee0); --dot-n: #2c2833; }
+.sn-dot[data-sn-col="wisteria"], .sn-rowdot[data-sn-col="wisteria"] { --dot: linear-gradient(180deg, #e4d6f3, #cfbbec); --dot-n: #31234a; }
 :root[data-theme="night"] .sn-dot, :root[data-theme="night"] .sn-rowdot { background: var(--dot-n); box-shadow: inset 0 0 0 1px rgba(255, 250, 236, .30); }
 
 /* ---------- a note's ⋯ menu ---------- */
@@ -121,7 +133,8 @@ body:has(.sticky-panel-back) #rail-notes { opacity: 0 !important; pointer-events
   box-shadow: inset 0 1.5px 0 var(--slab-hi), inset 0 -2px 0 var(--slab-lo), 0 0 0 1px var(--slab-edge), 0 2px 4px var(--slab-sh1), 0 12px 26px var(--slab-sh2);
   animation: snMenuIn .16s cubic-bezier(.34, 1.3, .64, 1) both; transform-origin: top left; }
 @keyframes snMenuIn { from { opacity: 0; transform: scale(.94) translateY(-4px); } to { opacity: 1; transform: none; } }
-.sn-dots { display: flex; gap: 7px; padding: 2px 4px 8px; }
+/* Build 27: eleven papers in two rows, Lakay's seven, then Clavis's four (seven swatches of 22 px and six gaps of 7 px are 196 px) */
+.sn-dots { display: flex; flex-wrap: wrap; max-width: 196px; gap: 7px; padding: 2px 4px 8px; }
 .sn-dot { width: 20px; height: 20px; padding: 0; border-radius: 50%; cursor: pointer; border: 1px solid rgba(0, 0, 0, .22); transition: transform .12s cubic-bezier(.34, 1.35, .64, 1); }
 .sn-dot:hover { transform: scale(1.12); }
 .sn-dot[aria-pressed="true"] { border: 2px solid var(--pri); }

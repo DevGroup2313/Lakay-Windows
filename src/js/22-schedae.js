@@ -17,7 +17,10 @@
      Aquamarine; they are light blue again. A note made in an earlier build keeps its colour under the paper's new name. */
   var COLORS = [
     { id: "citrine", name: "Citrine" }, { id: "larimar", name: "Larimar" }, { id: "aquamarine", name: "Aquamarine" }, { id: "rosequartz", name: "Rose Quartz" },
-    { id: "jade", name: "Jade" }, { id: "moonstone", name: "Moonstone" }, { id: "pearl", name: "Pearl" }];
+    { id: "jade", name: "Jade" }, { id: "moonstone", name: "Moonstone" }, { id: "pearl", name: "Pearl" },
+    /* Build 27, the owner's words (28 November 2026): Clavis's four wisteria papers, the shades the family's notes now share, after
+       Lakay's seven, with Clavis's names (schedae.css has their shades by day and their nights; 01-i18n.js their words) */
+    { id: "hydrangea", name: "Hydrangea" }, { id: "orchid", name: "Orchid" }, { id: "lilac", name: "Lilac grey" }, { id: "wisteria", name: "Wisteria" }];
   var BEFORE = { gold: "citrine", sky: "larimar", rose: "rosequartz", sage: "jade", violet: "moonstone", ivory: "pearl",
     mango: "citrine", lanme: "aquamarine", flanbwayan: "rosequartz", zaboka: "jade", douvanjou: "moonstone", kokoye: "pearl" };
   /* a paper's swatch carries its name, and its colour by day and by night, for the name tip (09-nametip.js), as in
