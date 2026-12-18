@@ -148,12 +148,15 @@
   function load(vault, key, userId) {
     ID = vault.storeId;
     return D.entries("rec").then(function (entries) {
-      var st = { settings: null, users: {}, cats: {}, items: {}, sales: [], moves: [], shifts: [], services: [], train: {}, plans: {}, course: null, slots: [], rota: null, swaps: [], provs: {}, settles: [], stmts: [], payset: null, rates: {}, paids: [], counters: {}, pad: {}, notes: {}, devices: {}, sync: null, stamps: {}, head: null, unreadable: [] };
+      var st = { settings: null, users: {}, cats: {}, items: {}, sales: [], moves: [], shifts: [], services: [], train: {}, plans: {}, course: null, slots: [], rota: null, swaps: [], provs: {}, settles: [], stmts: [], payset: null, rates: {}, paids: [], counters: {}, pad: {}, notes: {}, web: {}, devices: {}, sync: null, stamps: {}, head: null, unreadable: [] };
       /* each person's notes are their own: a sign-in opens only the notes of the one signing in (the practice store opens
          all of its sample people's, since it changes from one to another) */
       var mine = "notes:" + (userId || "owner"), practice = B.mode === "practice";
+      /* Build 28: the browser's record (history, favourites, reading list) is each person's own in the same way */
+      var mineWeb = "web:" + (userId || "owner");
       return Promise.all(entries.map(function (e) {
         if (!practice && /^notes:/.test(e[0]) && e[0] !== mine) return null;
+        if (!practice && /^web:/.test(e[0]) && e[0] !== mineWeb) return null;
         return C.open(key, e[1], aadRec(ID, e[0])).then(function (val) { return [e[0], val]; }, function () { st.unreadable.push(e[0]); return null; });
       })).then(function (rows) {
         rows.forEach(function (r) {
@@ -219,6 +222,7 @@
     else if (kind === "sync") st.sync = v;
     else if (kind === "pad") st.pad[id] = v;
     else if (kind === "notes") st.notes[id] = (v && Array.isArray(v.notes)) ? v.notes : [];
+    else if (kind === "web") { st.web = st.web || {}; st.web[id] = (v && typeof v === "object" && !Array.isArray(v)) ? v : {}; }
   }
 
   /* the record kept under a key ("item:7xk2..."), as the books hold it now (the inverse of put) */
@@ -236,7 +240,7 @@
 
   B.lock = function (why) {
     if (drill) { state = drill.state; drill = null; }
-    var flushed = writeNotes();
+    var flushed = writeNotes(); writeWeb();
     KEY = null; state = null; B.isOpen = false; B.user = null; E.settings = null; ID = null;
     emit("lock", why || "hand");
     return flushed;
@@ -249,7 +253,7 @@
      it cannot be copied out of the browser; nothing in the practice store is real, and it never touches the store's
      own books, which stay sealed with the owner's password and the Master Key. */
   B.PRACTICE_DB = "emporium-practice";
-  function quietLock() { if (drill) { state = drill.state; drill = null; } writeNotes(); KEY = null; state = null; B.isOpen = false; B.user = null; E.settings = null; ID = null; }
+  function quietLock() { if (drill) { state = drill.state; drill = null; } writeNotes(); writeWeb(); KEY = null; state = null; B.isOpen = false; B.user = null; E.settings = null; ID = null; }
   B.useBooks = function (practice) {
     quietLock();
     D.use(practice ? B.PRACTICE_DB : "emporium");
@@ -631,6 +635,8 @@
   B.can = function (what) {
     var u = B.user; if (!u) return false;
     if (u.role === "owner") return true;
+    /* Build 28: the browser (and Clavis in it) is on for every person unless it was turned off for them */
+    if (what === "web") return u.web !== false;
     return what !== "owner" && (u.access || []).indexOf(what) >= 0;
   };
   function need(what) { if (!B.can(what)) throw err("denied"); }
@@ -719,9 +725,10 @@
           var now = clock().toISOString(), no = nextNo(st);
           var u = { id: id, no: no, name: name, role: "staff", preset: presetFor(f.preset, access), access: access, active: true,
             mustChange: true, created: now, updated: now };
+          if (f.web === false) u.web = false;
           var v = clone(hk.vault); v.people = v.people || {}; v.people[id] = env;
           var users = clone(st.users); users[id] = u;
-          return { type: "person.added", data: { id: id, no: no, name: name, preset: u.preset, access: access },
+          return { type: "person.added", data: { id: id, no: no, name: name, preset: u.preset, access: access, web: u.web !== false },
             recs: [{ kind: "user", id: id, value: u }], meta: [{ key: "vault", value: v }, { key: "door", value: doorWith({ people: peopleOf(users) }) }], result: u };
         });
       });
@@ -741,6 +748,10 @@
         var a = cleanAccess(f.access), p = presetFor(f.preset, a);
         if (JSON.stringify(a) !== JSON.stringify(u.access)) { needGrant(a); diff.access = [u.access, a]; u.access = a; }
         if (p !== u.preset) { diff.preset = [u.preset, p]; u.preset = p; }
+      }
+      if (f.web !== undefined) {
+        var webWas = u.web !== false, webNow = f.web !== false;
+        if (webWas !== webNow) { diff.web = [webWas, webNow]; if (webNow) delete u.web; else u.web = false; }
       }
       if (!Object.keys(diff).length) return null;
       u.updated = clock().toISOString();
@@ -928,8 +939,58 @@
     return notesWriting;
   }
   B.flushNotes = writeNotes;
+
+  /* ---------- Build 28: each person's browser (32-browser.js) ----------
+     Their history, favourites, reading list, the sites they put away, their Customise choices, the tracking marks cut day by
+     day, and the tabs open when they last left: sealed with the Store Key as the notes are, and kept per person. Like the notes
+     it is not the store's books: never a ledger line, never sent to the relays. Unlike the notes it is never in a backup either:
+     what a person visits stays on this device (as in Ingenium, Phaistos and Clavis). */
+  var webWait = null, webDue = null, webWriting = Promise.resolve(true);
+  B.webData = function () {
+    if (!state) return null;
+    var u = noteOwner();
+    if (!state.web) state.web = {};
+    if (!state.web[u] || typeof state.web[u] !== "object" || Array.isArray(state.web[u])) state.web[u] = {};
+    return state.web[u];
+  };
+  B.saveWeb = function (now) {
+    if (!state || !KEY) return Promise.resolve(false);
+    var u = noteOwner();
+    webDue = { key: KEY, id: ID, db: D.NAME, u: u, data: B.webData() };
+    clearTimeout(webWait); webWait = null;
+    if (now) return writeWeb();
+    webWait = setTimeout(writeWeb, 500);
+    return Promise.resolve(true);
+  };
+  function writeWeb() {
+    var p = webDue; webDue = null; clearTimeout(webWait); webWait = null;
+    if (!p) return webWriting;
+    var value = clone(p.data);
+    webWriting = webWriting.then(function () {
+      return C.seal(p.key, value, aadRec(p.id, "web:" + p.u));
+    }).then(function (sealed) {
+      return D.writeTo(p.db, [{ store: "rec", key: "web:" + p.u, value: sealed }]);
+    }).then(function () { return true; }, function (e) { console.error(e); return false; });
+    return webWriting;
+  }
+  B.flushWeb = writeWeb;
+  /* Her answer (17 December): "I want the option to see the histories built in as well". When the owner has chosen so in Settings, The
+     browser (webSee: "sites" or "pages"; "none", each person's own and sealed, is the default), the owner may read another person's
+     browser record kept on this device: the owner alone, never a manager. Each person is told on their own History page. Private tabs
+     keep nothing anywhere, so nothing of them can be read. */
+  B.webOf = function (userId) {
+    var see = state && state.settings ? state.settings.webSee : "";
+    if (!state || !KEY || !B.isOwner() || (see !== "sites" && see !== "pages")) return Promise.resolve(null);
+    if (!userId || userId === noteOwner()) return Promise.resolve(B.webData());
+    if (state.web && state.web[userId] && typeof state.web[userId] === "object") return Promise.resolve(state.web[userId]);
+    var k = "web:" + userId, key = KEY, id = ID;
+    return D.get("rec", k).then(function (sealed) { return sealed ? C.open(key, sealed, aadRec(id, k)) : {}; }).then(function (v) {
+      if (v && typeof v === "object" && v["~s"] && Object.prototype.hasOwnProperty.call(v, "~v")) v = v["~v"];
+      return v && typeof v === "object" && !Array.isArray(v) ? v : {};
+    });
+  };
   /* Wiping or replacing the books waits for this, so no note sealed with the old key lands in the new books. */
-  function notesSettled() { return notesWriting.then(function () { return true; }, function () { return true; }); }
+  function notesSettled() { return Promise.all([notesWriting, webWriting]).then(function () { return true; }, function () { return true; }); }
   B.notesSettled = notesSettled;
 
   /* ---------- writing: one change at a time, each worked out from the books as they stand at that moment ---------- */
@@ -957,7 +1018,7 @@
   B.drillStart = function (onLine) {
     if (drill || !state || !KEY) return false;
     var copy = clone(state);
-    copy.notes = state.notes; copy.pad = state.pad;
+    copy.notes = state.notes; copy.pad = state.pad; copy.web = state.web;
     drill = { state: state, onLine: onLine || null };
     state = copy; E.settings = state.settings;
     emit("drill", true);
@@ -2396,7 +2457,8 @@
     if (B.user && !B.can("backup")) return Promise.reject(err("denied"));
     return Promise.all([D.get("meta", "vault"), D.get("meta", "door"), D.entries("rec"), D.entries("journal"), D.get("meta", "custom")]).then(function (r) {
       var body = { format: "emporium-backup", v: 1, build: E.BUILD.number, at: new Date().toISOString(), door: r[1], vault: r[0], custom: r[4] || null, device: B.device,
-        rec: r[2].map(function (e) { return [e[0], U.b64e(e[1].iv), U.b64e(e[1].ct)]; }),
+        /* Build 28: a person's browser record stays on this device, never in a backup */
+        rec: r[2].filter(function (e) { return !/^web:/.test(e[0]); }).map(function (e) { return [e[0], U.b64e(e[1].iv), U.b64e(e[1].ct)]; }),
         journal: r[3].map(function (e) { return [e[0], U.b64e(e[1].iv), U.b64e(e[1].ct)]; }) };
       return U.sha256hex(U.canon(body)).then(function (sum) { body.sum = sum; return JSON.stringify(body); });
     });
@@ -2808,7 +2870,7 @@
           .concat(newRecs.map(function (r) { return C.seal(key, wrapRec(r[1], { "": stamp }), aadRec(v.storeId, r[0])); }))
           .concat(src.lines.map(function (l) { return C.seal(key, l, aadPeer(v.storeId, srcDev, l.seq)); })));
       }).then(function (sealed) {
-        var outRec = rec.filter(function (e) { return e[0] !== "head:main" && e[0] !== "sync:main" && !/^notes:/.test(e[0]); });
+        var outRec = rec.filter(function (e) { return e[0] !== "head:main" && e[0] !== "sync:main" && !/^(notes|web):/.test(e[0]); });
         outRec.push(["head:main", sealed[1]], ["sync:main", sealed[2]]);
         newRecs.forEach(function (r, i) { outRec = outRec.filter(function (e) { return e[0] !== r[0]; }); outRec.push([r[0], sealed[3 + i]]); });
         var outJournal = [[1, sealed[0]]];

@@ -56,6 +56,15 @@ def main():
             sys.exit("build stopped: the place for %s was not found in the code" % name)
         js = js.replace(ph, js_text(val))
     write_terms_texts(terms)
+    # The browser (Build 28, src/js/32-browser.js): where words typed in its address go when Clavis is not there to take them
+    # (a private tab, a phone, the web app). One address, from build.json, put in after the checks above, as the terms are:
+    # the page never reaches it itself; it hands it to a tab of Lakay's browser, or to the device's own browser.
+    search = str(info.get("search") or "")
+    if not re.match(r"^https://[A-Za-z0-9.-]+/[A-Za-z0-9._~/?&=%-]*$", search):
+        sys.exit("build stopped: not a search address: %r" % (search,))
+    if js.count('"@@SEARCH@@"') != 1:
+        sys.exit("build stopped: the place for the search address was not found in the code")
+    js = js.replace('"@@SEARCH@@"', json.dumps(search))
     if "@@" in js:
         sys.exit("build stopped: a placeholder was left in the code")
     # the logo alone for the tab, and its square tile for home screen shortcuts (both made by release/icons.py)

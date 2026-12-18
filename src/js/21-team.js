@@ -99,7 +99,7 @@
               h("td", null, owner ? h("span", null, [ui.emo("👑"), u.name]) : B.canManage(u) ? h("button.row-key", { type: "button", onclick: function () { T.person(u.id); } }, [ui.emo("🙂"), h("span", null, u.name)])
                 : h("span.row-fixed", { title: t("people.notYours") }, [ui.emo("🙂"), h("span", null, u.name)])),
               h("td", null, String(B.numberOf(u))), h("td", null, ui.levelName(u)),
-              h("td.access-cell", null, owner ? t("people.everything") : (u.access || []).map(function (a) { return t("access." + a + ".s"); }).join(" · ") || "—"),
+              h("td.access-cell", null, owner ? t("people.everything") : (u.access || []).map(function (a) { return t("access." + a + ".s"); }).concat(u.web === false ? [] : [t("access.web.s")]).join(" · ") || "—"),
               h("td", null, gone ? h("span.badge", null, t("people.retired")) : u.mustChange ? h("span.badge.warn", null, t("people.firstPw")) : h("span.badge.ok", null, t("people.active")))]);
           }))])),
         h("p.hint", null, t(B.isOwner() ? "people.ownerOnly" : "people.limitP"))]));
@@ -145,6 +145,10 @@
       if (p && !p.every(function (a) { return can.indexOf(a) >= 0; })) { b.disabled = true; b.setAttribute("aria-disabled", "true"); b.title = t("people.notGiven"); }
     });
     var onboard = null;
+    /* Build 28: the browser, and Clavis in it, on for everyone unless it is turned off here, by the owner or by whoever the
+       owner lets set access (the people access), the same way as every other right */
+    var webBox = h("input", { type: "checkbox", id: "acc-web", "data-access": "web" }); webBox.checked = u ? u.web !== false : true;
+    acc.node.appendChild(h("label.access-row.web-row", { for: "acc-web" }, [webBox, h("span", null, [h("b", null, t("access.web.s")), h("small", null, t("access.web.d"))])]));
     var body = [ui.field("people.name", name, { required: true, hint: t("people.nameHint") }),
       h("div.field", null, [h("div.label-row", null, h("span.lbl", null, t("people.level"))), level]),
       acc.node, h("p.hint", null, t(B.isOwner() ? "people.ownerOnly" : "people.limitHint"))];
@@ -179,7 +183,7 @@
       var access = acc.value(), preset = levelOf(access);
       if (u) {
         btn.disabled = true;
-        B.editPerson(u.id, { name: name.value, access: access, preset: preset }).then(function () { close(); ui.toast(t("people.saved"), "good"); ui.refresh(); }, function (e) {
+        B.editPerson(u.id, { name: name.value, access: access, preset: preset, web: webBox.checked }).then(function () { close(); ui.toast(t("people.saved"), "good"); ui.refresh(); }, function (e) {
           btn.disabled = false; if (ERR[e && e.code] && e.code !== "denied") ui.fieldError(name, t(ERR[e.code])); else ui.failed(e);
         });
         return false;
@@ -190,7 +194,7 @@
       if (own && !own.value) { ui.fieldError(own, t("door.needPassword")); return false; }
       btn.disabled = true; btn.textContent = t("people.making");
       var start = onboard && onboard.checked;
-      B.addPerson({ name: name.value, access: access, preset: preset, password: pw.value }, own ? own.value : null).then(function (p) {
+      B.addPerson({ name: name.value, access: access, preset: preset, password: pw.value, web: webBox.checked }, own ? own.value : null).then(function (p) {
         close();
         return (start && E.train ? E.train.onboard(p.id, true).then(function () { return true; }, function (e) { console.error(e); return false; }) : Promise.resolve(false)).then(function (started) {
           ui.refresh();

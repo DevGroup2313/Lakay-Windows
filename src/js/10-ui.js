@@ -39,7 +39,7 @@
 
   /* ---------- emojis (drawn by the device's own emoji font; hidden from screen readers, the words carry the meaning) ---------- */
   ui.emo = function (ch, cls) { return h("span.emo" + (cls ? "." + cls : ""), { "aria-hidden": "true" }, ch); };
-  ui.ROOM_EMO = { home: "🏠", register: "🛒", inventory: "📦", travel: "✈️", reports: "📊", team: "👥", schedule: "🗓️", earnings: "💰", learn: "🎓", guide: "📖", settings: "⚙️", studio: "⚒️" };
+  ui.ROOM_EMO = { home: "🏠", register: "🛒", inventory: "📦", travel: "✈️", reports: "📊", team: "👥", schedule: "🗓️", earnings: "💰", web: "🌐", learn: "🎓", guide: "📖", settings: "⚙️", studio: "⚒️" };
   /* the departments' signs: no fruit or food as decoration (the owner, 13 November 2026), only what each one holds */
   ui.CAT_EMO = { music: "🎵", movies: "🎬", perfume: "🌸", grocery: "🧺", drinks: "🥤", food: "🍽️", services: "💱", other: "🛍️" };
   ui.catEmo = function (c) { return ui.CAT_EMO[c] || "🏷️"; };
@@ -229,6 +229,9 @@
 
   /* ---------- the shell, after Ingenium's (the side menu of plain words) with Carpe Diem's capsule of top keys ---------- */
   var GROUPS = [["nav.g.store", [["home", "home"], ["register", "register"], ["inventory", "box"], ["travel", "plane"], ["reports", "chart"], ["team", "people"], ["schedule", "calendar"], ["earnings", "coins"]]],
+                /* Build 28: Lakay's own browser, with Clavis inside it (32-browser.js); Clavis has its own entry beside it (her answer, 17
+                   December): the browser, with Clavis's tab in front */
+                ["nav.g.web", [["web", "globe"], ["clavis", "key"]]],
                 ["nav.g.learn", [["learn", "cap"], ["guide", "book"], ["settings", "gear"]]],
                 ["nav.g.owner", [["studio", "edit"]]]];
   ui.rooms = {};
@@ -264,6 +267,7 @@
   ui.allowed = function (room) {
     if (room === "register" || room === "travel") return B.can("sell");
     if (room === "reports") return B.can("reports");
+    if (room === "web" || room === "clavis") return B.can("web");
     if (room === "settings") return B.can("owner");
     /* Build 24: the Author Studio is the owner's alone, in the store's own books. The practice store opens with no
        sign-in (on the website too, for anyone who visits), so the Studio is neither shown nor opened there. */
@@ -271,6 +275,8 @@
     return true;
   };
   ui.go = function (room, quiet) {
+    /* Build 28: Clavis's entry is the browser with Clavis's own tab in front (32-browser.js) */
+    var clavis = room === "clavis" && ui.allowed("clavis"); if (clavis) room = "web";
     if (!ui.rooms[room] || !ui.allowed(room)) room = "home";
     ui.current = room;
     if (location.hash !== "#" + room) history.replaceState(null, "", "#" + room);
@@ -282,7 +288,10 @@
     /* a room may say what a scanned code does there (the Register adds it, Inventory opens it): 23-scan.js */
     ui.onScan = null;
     ui.rooms[room](main);
-    ui.roomFoot(main, !quiet);
+    /* Build 28: the browser fills the window; its sites need the whole room, so it has no tip strip and no footer */
+    if (room !== "web") ui.roomFoot(main, !quiet);
+    if (E.web && E.web.seen) E.web.seen();
+    if (clavis && E.web && E.web.engineShow) E.web.engineShow("");
     if (!quiet && E.sound) E.sound.play("page");
     if (!quiet) { try { main.focus({ preventScroll: true }); } catch (e) { } window.scrollTo(0, 0); }
   };
@@ -293,7 +302,8 @@
     ui.refreshTop();
     var a = document.activeElement, room = document.getElementById("room");
     var typing = a && room && room.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
-    if (!typing && !document.querySelector(".layer .dialog") && ui.current !== "register") ui.refresh();
+    /* Build 28: nor in the browser, where a site is open (the browser draws the store's sites again itself) */
+    if (!typing && !document.querySelector(".layer .dialog") && ui.current !== "register" && ui.current !== "web") ui.refresh();
   };
   /* The end of every room: its tip (Build 17, 24-learn.js; fresh: a new visit shows the next one), then the footer. */
   ui.roomFoot = function (main, fresh) {
@@ -356,10 +366,20 @@
     if (relaySign) c.appendChild(relaySign);
     c.appendChild(h("button.cl-key#alertsBtn", { type: "button", title: t("top.alertsTip"), "aria-label": t("top.alerts") + (alertsN ? " (" + alertsN + ")" : ""), onclick: ui.alertsPanel },
       [t("top.alerts"), alertsN ? h("span.cnt", { "aria-hidden": "true" }) : null]));
+    /* Build 28: the browser (her answer, 17 December 2026: from both the side menu and the capsule). She asked to see both looks and
+       both places live before choosing: the word, as every capsule key is, or Lakay's small living Spiral with a name tip; after Alerts,
+       or last, just before the flag. Until she chooses, the live preview sets them (U.prefGet "wbKey" and "wbSpot"); the word after
+       Alerts is the default */
+    var webKey = null, webLast = U.prefGet("wbSpot", "alerts") === "last";
+    if (ui.allowed("web")) webKey = U.prefGet("wbKey", "word") === "spiral"
+      ? ui.crestKey(22, { cls: "cl-spiral", id: "webBtn", title: t("top.webTip"), label: t("top.web"), flourish: "burst", onPress: function () { setTimeout(function () { ui.go("web"); }, 220); } })
+      : h("button.cl-key#webBtn", { type: "button", title: t("top.webTip"), onclick: function () { ui.go("web"); } }, t("top.web"));
+    if (webKey && !webLast) c.appendChild(webKey);
     /* the calculator moved to the side rail in Build 24, under the cart (20-rail.js) */
     c.appendChild(h("button.cl-key#displayBtn", { type: "button", title: t("top.display"), onclick: ui.displayPanel }, t("top.display")));
     c.appendChild(h("button.cl-key#guideBtn", { type: "button", title: t("room.guide"), onclick: function () { ui.go("guide"); } }, t("top.guide")));
     c.appendChild(h("button.cl-key#aboutBtn", { type: "button", title: t("top.about") + " " + E.appName(), onclick: ui.about }, t("top.about")));
+    if (webKey && webLast) c.appendChild(webKey);
     /* one key for the language, as Carpe Diem's: it shows the flag of the language it switches to */
     c.appendChild(h("button.cl-key.lang#langBtn", { type: "button", title: "Langue · Language · Lang: " + t("lang." + next), "aria-label": t("lang." + next), onclick: function () { E.setLang(next); ui.shell(); } }, ui.flag(next)));
     return c;

@@ -4,7 +4,7 @@
 (function () {
   var U = E.util, h = U.h, t = E.t, B = E.books, C = E.crypto, ui = E.ui, money = U.money;
 
-  var SET_EMO = { store: "🏪", tax: "🧾", pay: "💳", travel: "✈️", cats: "🗂️", display: "🎨", security: "🔐", backup: "💾", devices: "📲", verify: "🛡️", storage: "🗄️", own: "📜", about: "ℹ️", erase: "🧹" };
+  var SET_EMO = { store: "🏪", tax: "🧾", pay: "💳", travel: "✈️", cats: "🗂️", display: "🎨", security: "🔐", web: "🌐", backup: "💾", devices: "📲", verify: "🛡️", storage: "🗄️", own: "📜", about: "ℹ️", erase: "🧹" };
   function sec(id, titleKey, tipKey, children) {
     return h("section.card.set-sec", { id: id, "aria-labelledby": id + "-h" }, [h("div.card-head", null, [h("h2", { id: id + "-h" }, [ui.emo(SET_EMO[id.replace("set-", "")] || "⚙️"), t(titleKey)]), tipKey ? ui.tip(tipKey) : null]), children]);
   }
@@ -12,7 +12,7 @@
   ui.rooms.settings = function (main) {
     var st = B.state(), s = st.settings;
     main.appendChild(ui.roomHead("room.settings", null));
-    var nav = h("nav.set-nav", { "aria-label": t("set.sections") }, ["store", "tax", "pay", "cats", "display", "security", "backup", "devices", "verify", "storage", "own", "about", "erase"].map(function (k) {
+    var nav = h("nav.set-nav", { "aria-label": t("set.sections") }, ["store", "tax", "pay", "cats", "display", "security", "web", "backup", "devices", "verify", "storage", "own", "about", "erase"].map(function (k) {
       return h("button.chip", { type: "button", onclick: function () { var n = document.getElementById("set-" + k); if (n) n.scrollIntoView({ behavior: ui.still() ? "auto" : "smooth", block: "start" }); } }, [ui.emo(SET_EMO[k]), t("set." + k)]);
     }));
     main.appendChild(nav);
@@ -125,6 +125,14 @@
       h("p.hint", null, t("set.securityHint")),
       /* the Privacy notice, from Security (Build 26), as Ingenium's Settings, Security links to it */
       E.terms ? h("div.row-keys", null, [h("button.key.quiet#privacyLink", { type: "button", onclick: function () { E.terms.show("privacy"); } }, [ui.emo("🛡️"), t("set.privacyLink")])]) : null]));
+
+    /* Build 28: the browser. Her answer (17 December): each person's history is their own, sealed, with "the option to see the histories
+       built in as well": the owner's alone to choose; each person is told on their own History page (32-browser.js) */
+    if (B.isOwner()) {
+      var seeSel = ui.select([["none", t("set.webSee.none")], ["sites", t("set.webSee.sites")], ["pages", t("set.webSee.pages")]], s.webSee === "sites" || s.webSee === "pages" ? s.webSee : "none", { id: "setWebSee" });
+      seeSel.addEventListener("change", function () { B.updateSettings({ webSee: seeSel.value }).then(function () { ui.toast(t("set.saved"), "good"); }, ui.failed); });
+      main.appendChild(sec("set-web", "set.web", null, [ui.field("set.webSee", seeSel, { hint: t("set.webSeeHint") })]));
+    }
 
     /* backups */
     var lastB = U.prefGet("lastBackup", "");

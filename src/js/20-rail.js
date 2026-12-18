@@ -181,7 +181,13 @@
       var ids = exact.concat(v ? E.find.search({ q: v, show: "active" }).filter(function (id) { return exact.indexOf(id) < 0; }) : []).slice(0, 8);
       var hits = ids.map(function (id) { return st.items[id]; });
       if (!v) { list.appendChild(h("li.rp-none", null, t("find.hint", { n: E.find.search({ show: "active" }).length }))); return; }
-      if (!hits.length) { list.appendChild(h("li.rp-none", null, t("find.none"))); return; }
+      if (!hits.length) {
+        list.appendChild(h("li.rp-none", null, t("find.none")));
+        /* Build 28: the words may go to Clavis, in Lakay's browser, but only when this key is pressed (32-browser.js) */
+        if (E.web && E.web.search && B.can("web")) list.appendChild(h("li.rp-web", null, h("button.key.sm#findWeb", { type: "button", title: t("web.withClavisTip"),
+          onclick: function () { var w = q.value.trim(); closePop(); E.web.search(w); } }, [U.icon("search"), t("web.withClavis")])));
+        return;
+      }
       hits.forEach(function (it) {
         list.appendChild(itemRow(it, [
           B.can("sell") ? h("button.key.sm.primary", { type: "button", title: t("find.sellTip"), onclick: function () { closePop(); toSale(it.id); } }, ["🛒 ", t("find.sell")]) : null,

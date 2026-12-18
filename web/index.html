@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aUBoDUKx0ueR6jzUJLF+y1rZqrs7LkjsERtBLd81gFA='; style-src 'unsafe-inline'; img-src data: blob: 'self'; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HPQhMweFGqiKIannr/DlTvW3XQCVZ5OdeIiPhsqpY9g='; style-src 'unsafe-inline'; img-src data: blob: 'self'; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5f4f8">
@@ -1127,7 +1127,7 @@ button.hx-item:hover { transform: translateY(-1px); box-shadow: var(--pill); }
 .rp-head h3 { margin: 0; font: 600 17px/1.2 var(--serif); }
 .rp-emo { font-size: 22px; }
 .rp-form { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-.rp-form input, .rp-form textarea { width: 100%; box-sizing: border-box; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--input-bg, #fff); color: var(--ink); font: 14px/1.4 var(--sans); }
+.rp-form input, .rp-form textarea { width: 100%; box-sizing: border-box; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--ink); font: 14px/1.4 var(--sans); }
 .rp-form textarea { resize: vertical; min-height: 64px; }
 .rp-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .rp-row input[type="datetime-local"] { flex: 1; min-width: 0; }
@@ -2018,6 +2018,333 @@ span.pay-toggle { cursor: default; }
 @media (max-width: 480px) { .tv-two { grid-template-columns: 1fr; } .tv-route { font-size: 1.2rem; } .tv-money b { font-size: 1.02rem; } .tv-money > span { padding: 0 8px; } }
 :root[data-theme="night"] .tv-card.is-cancelled { opacity: .7; }
 @media print { .tv-keys, #tvNew { display: none; } .tv-card { box-shadow: none; } }
+
+/* LAKAY | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. See LICENCE.txt.
+   Build 28: the browser's own dress (32-browser.js). Lakay's own, as its rules ask: the strip and the address on a white slab
+   with the periwinkle woven along its edge; sharp acrylic keys, never glossy, that rise under the hand and press in; the open
+   tab a pearl key with an enamel line along its top; the day in champagne gold; round medals and round site keys on the start
+   pages, in white slabs. By Day the pearl and periwinkle of the seashell; by Night its indigo, in the dark academia of the
+   house. Never green. No scroll bar anywhere. Calm, and the system's "reduce motion", keep every part still. */
+:root {
+  --wb-face-hi: #ffffff; --wb-face-lo: #f3f2fc; --wb-line: rgba(34, 28, 60, .13); --wb-priv: #343a8c; --wb-priv-soft: rgba(67, 74, 166, .10);
+  --wb-pop: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 -1.5px 0 rgba(34, 28, 60, .08), 0 2px 0 rgba(34, 28, 60, .12), 0 5px 10px rgba(34, 28, 60, .09), 0 11px 20px rgba(34, 28, 60, .06);
+  --wb-pop-hi: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -1.5px 0 rgba(34, 28, 60, .08), 0 4px 0 rgba(34, 28, 60, .11), 0 9px 15px rgba(34, 28, 60, .13), 0 18px 32px rgba(34, 28, 60, .09);
+  --wb-press: inset 0 2px 6px rgba(34, 28, 60, .22), 0 1px 0 rgba(34, 28, 60, .08);
+}
+:root[data-theme="night"] {
+  --wb-face-hi: #2c2b45; --wb-face-lo: #22223a; --wb-line: rgba(214, 210, 255, .14); --wb-priv: #b9bdf6; --wb-priv-soft: rgba(150, 157, 236, .13);
+  --wb-pop: inset 0 1px 0 rgba(255, 255, 255, .09), inset 0 -1.5px 0 rgba(0, 0, 0, .30), 0 2px 0 rgba(0, 0, 0, .45), 0 6px 12px rgba(0, 0, 0, .42), 0 13px 24px rgba(0, 0, 0, .34);
+  --wb-pop-hi: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 -1.5px 0 rgba(0, 0, 0, .30), 0 4px 0 rgba(0, 0, 0, .46), 0 10px 18px rgba(0, 0, 0, .48), 0 22px 38px rgba(0, 0, 0, .40);
+  --wb-press: inset 0 2px 6px rgba(0, 0, 0, .55), 0 1px 0 rgba(0, 0, 0, .3);
+}
+
+/* ---------- the room: the whole window while it is open ---------- */
+#page-web { display: flex; flex-direction: column; min-height: 70vh; }
+.wb-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+html.wb-full, html.wb-full body { overflow: hidden; }
+html.wb-full .dock, html.wb-full #topCluster { display: none !important; }
+html.wb-full #page-web { position: fixed; inset: 0; z-index: 115; min-height: 0; max-width: none; margin: 0; background: var(--page-bg); background-attachment: fixed;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px); }
+
+/* ---------- the strip and the address, on a white slab with the periwinkle woven along its foot ---------- */
+.wb-top { position: relative; z-index: 2; flex: none; display: flex; flex-direction: column; gap: 6px; padding: 6px 12px 8px; background: var(--slab-face); border-bottom: 1px solid var(--line);
+  box-shadow: inset 0 -1px 0 rgba(var(--pri-rgb), .26), 0 1px 0 rgba(34, 28, 60, .05), 0 8px 18px rgba(34, 28, 60, .06); }
+:root[data-theme="night"] .wb-top { box-shadow: inset 0 -1px 0 rgba(var(--pri-rgb), .22), 0 1px 0 rgba(0, 0, 0, .4), 0 8px 18px rgba(0, 0, 0, .3); }
+.wb-strip { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.wb-brand { flex: none; display: flex; align-items: center; gap: 4px; padding-right: 10px; border-right: 1px solid var(--line-soft); }
+.wb-bseal { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.wb-bseal:focus-visible, .wb-bname:focus-visible { outline: 2.5px solid var(--pri-ring); outline-offset: 2px; }
+.wb-bname { padding: 3px 4px; border: 0; border-radius: 8px; background: transparent; color: var(--ink); font: 600 1.06rem/1 var(--serif); letter-spacing: .05em; cursor: pointer; transition: color .15s ease; }
+.wb-bname:hover { color: var(--pri-text); }
+
+.wb-tabs { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 4px; padding: 5px 2px 7px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.wb-tabs::-webkit-scrollbar, .wb-favbar::-webkit-scrollbar, .wb-start::-webkit-scrollbar, .wb-histv::-webkit-scrollbar, .wb-menu::-webkit-scrollbar { display: none; }
+.wb-tab { position: relative; flex: 0 1 196px; min-width: 104px; max-width: 220px; height: 32px; display: flex; align-items: center; border-radius: 10px; border: 1px solid transparent; color: var(--ink-2);
+  transition: transform .16s var(--spring), box-shadow .16s ease, background-color .16s ease; }
+.wb-tab:hover { background: var(--pri-soft); }
+.wb-tab.on { background: linear-gradient(180deg, var(--wb-face-hi), var(--wb-face-lo)); border-color: rgba(var(--pri-rgb), .34); color: var(--ink); box-shadow: inset 0 2px 0 var(--pri), var(--wb-pop); }
+.wb-tab.on:hover { transform: translateY(-1px); box-shadow: inset 0 2px 0 var(--pri), var(--wb-pop-hi); }
+.wb-tab.priv { background: var(--wb-priv-soft); }
+.wb-tab.priv.on { box-shadow: inset 0 2px 0 var(--wb-priv), var(--wb-pop); border-color: rgba(var(--pri-rgb), .4); }
+.wb-tab.own.home { flex: 0 0 auto; min-width: 0; }
+.wb-tm { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 7px; padding: 0 4px 0 10px; border: 0; border-radius: 10px; background: transparent; color: inherit;
+  font: 500 .8rem/1 var(--sans); text-align: left; cursor: pointer; }
+.wb-tm:focus-visible { outline: 2.5px solid var(--pri-ring); outline-offset: 1px; }
+.wb-tt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wb-tab.on .wb-tt { font-weight: 600; }
+.wb-tab.err .wb-tt { color: var(--danger); }
+.wb-tab .wb-x { flex: none; width: 22px; height: 22px; margin-right: 5px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: var(--muted); display: grid; place-items: center; cursor: pointer;
+  opacity: 0; transition: opacity .12s ease, background-color .12s ease; }
+.wb-tab:hover .wb-x, .wb-tab.on .wb-x, .wb-tab .wb-x:focus-visible { opacity: 1; }
+.wb-tab .wb-x:hover { background: rgba(var(--pri-rgb), .13); color: var(--ink); }
+.wb-tab .wb-x .ico { width: 13px; height: 13px; }
+.wb-tab.loading .wb-tm > :first-child { animation: wbBreath 1.1s ease-in-out infinite; }
+@keyframes wbBreath { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* a site's own mark, or its first letter on one of the seashell's inks; the browser's own pages wear their own marks */
+.wb-fav { width: 16px; height: 16px; flex: none; border-radius: 4px; object-fit: contain; }
+.wb-ic { width: 16px; height: 16px; flex: none; display: inline-block; border-radius: 5px; color: #ffffff; font: 700 10px/16px var(--sans); text-align: center; }
+.wb-ti { width: 16px; height: 16px; flex: none; display: grid; place-items: center; color: var(--pri-text); }
+.wb-ti .ico { width: 15px; height: 15px; }
+.wb-ti.wb-clavis { color: var(--brass-ink); }
+.wb-tab.priv .wb-ti { color: var(--wb-priv); }
+
+/* the keys: sharp acrylic, each rising under the hand and pressing in */
+.wb-k { flex: none; width: 34px; height: 34px; padding: 0; display: inline-grid; place-items: center; border-radius: 10px; border: 1px solid var(--wb-line); color: var(--ink-2); cursor: pointer;
+  background: linear-gradient(180deg, var(--wb-face-hi), var(--wb-face-lo)); box-shadow: var(--wb-pop); transition: transform .14s var(--spring), box-shadow .14s ease, color .14s ease; }
+.wb-k:hover:not(:disabled) { transform: translateY(-2px); box-shadow: var(--wb-pop-hi); color: var(--pri-text); }
+.wb-k:active:not(:disabled) { transform: translateY(1px); box-shadow: var(--wb-press); transition-duration: .06s; }
+.wb-k:disabled { opacity: .36; cursor: default; background: transparent; box-shadow: none; }
+.wb-k:focus-visible { outline: 2.5px solid var(--pri-ring); outline-offset: 2px; }
+.wb-k .ico { width: 17px; height: 17px; }
+.wb-k .ico.dots { stroke-width: 3.4; }
+.wb-k[aria-pressed="true"] { color: var(--pri-text); border-color: rgba(var(--pri-rgb), .42); box-shadow: inset 0 -2px 0 var(--pri), var(--wb-pop); }
+.wb-new, .wb-privk { width: 32px; height: 32px; border-radius: 50%; }
+.wb-privk[aria-pressed="true"] { color: var(--wb-priv); box-shadow: inset 0 -2px 0 var(--wb-priv), var(--wb-pop); }
+
+.wb-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.wb-addr { position: relative; flex: 1 1 auto; min-width: 0; height: 36px; display: flex; align-items: center; gap: 6px; padding: 0 6px 0 11px; border-radius: 11px;
+  background: var(--field); border: 1px solid var(--field-line); box-shadow: var(--well); transition: border-color .15s ease, box-shadow .15s ease; }
+.wb-addr:focus-within { border-color: var(--pri); box-shadow: var(--well), 0 0 0 3px var(--pri-soft); }
+.wb-addr .wb-in { flex: 1; min-width: 0; width: auto; height: 100%; min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--ink); font: 400 .875rem/1 var(--sans); outline: none; }
+.wb-addr .wb-in:focus { border: 0; box-shadow: none; }
+.wb-addr .wb-in::-webkit-search-cancel-button { display: none; }
+.wb-lock { flex: none; display: grid; place-items: center; color: var(--muted); }
+.wb-lock .ico { width: 15px; height: 15px; }
+.wb-lock.mask { color: var(--wb-priv); }
+.wb-lock.eng { color: var(--brass-ink); }
+.wb-insecure { flex: none; padding: 3px 8px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); font: 600 .7rem/1 var(--sans); white-space: nowrap; }
+.wb-zoom { flex: none; padding: 3px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink-2); font: 600 .7rem/1 var(--sans); cursor: pointer; }
+.wb-star { flex: none; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--muted); display: grid; place-items: center; cursor: pointer;
+  transition: color .14s ease, transform .2s var(--spring); }
+.wb-star:hover { color: var(--brass); transform: scale(1.1); }
+.wb-star[aria-pressed="true"] { color: var(--brass); }
+.wb-star[aria-pressed="true"] .ico { fill: currentColor; }
+.wb-prog { position: absolute; left: 10px; bottom: 2px; height: 2px; max-width: calc(100% - 20px); border-radius: 2px; background: linear-gradient(90deg, var(--pri), var(--brass)); transition: width .25s ease; pointer-events: none; }
+
+.wb-favbar { display: flex; align-items: center; gap: 4px; min-width: 0; padding: 0 2px; overflow-x: auto; scrollbar-width: none; }
+.wb-fb { flex: none; max-width: 200px; height: 26px; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px 0 7px; border: 1px solid transparent; border-radius: 999px; background: transparent;
+  color: var(--ink-2); font: 500 .76rem/1 var(--sans); cursor: pointer; transition: background-color .14s ease, transform .14s var(--spring); }
+.wb-fb:hover { background: var(--pri-soft); border-color: rgba(var(--pri-rgb), .2); color: var(--ink); transform: translateY(-1px); }
+.wb-fb span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.wb-find { align-self: flex-end; width: min(470px, 100%); display: flex; align-items: center; gap: 6px; padding: 4px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); }
+.wb-find .wb-addr { height: 32px; }
+.wb-find.none .wb-addr { border-color: var(--danger); }
+.wb-fn { flex: none; min-width: 66px; color: var(--muted); font-size: .76rem; text-align: center; }
+.wb-find .wb-k { width: 30px; height: 30px; }
+
+/* ---------- where the site lies ---------- */
+.wb-hole { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.wb-snap { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; object-fit: cover; object-position: left top; display: none; }
+.wb-hole.lowered .wb-snap[src] { display: block; }
+.wb-start, .wb-histv { position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; scrollbar-width: none;
+  padding: 26px calc(80px + env(safe-area-inset-right, 0px)) 56px clamp(16px, 4vw, 56px); }
+/* the Mac: the page clear where the site shows, its ground painted everywhere else (Ingenium 8.27's) */
+#wbGround { position: fixed; inset: 0; z-index: -1; pointer-events: none; display: none; }
+html.wb-clear, html.wb-clear body { background: transparent !important; }
+html.wb-clear #wbGround { display: block; }
+html.wb-clear #page-web { background: transparent !important; }
+html.wb-clear #page-web .wb-hole { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
+
+/* ---------- Home: a calm hall ---------- */
+.wb-pg { max-width: 1040px; margin: 0 auto; }
+.nh-hall { display: flex; flex-direction: column; align-items: center; gap: 26px; padding-top: clamp(4px, 3.5vh, 36px); }
+.nh-hero { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; animation: rise .5s var(--ease) both; }
+.nh-seal { margin-bottom: 4px; }
+.nt-day { font: 600 .7rem/1.2 var(--serif); letter-spacing: .3em; color: var(--brass-ink); white-space: nowrap; }
+.nh-title { font: 600 clamp(1.5rem, 2.6vw, 2.05rem)/1.15 var(--serif); letter-spacing: .03em; color: var(--ink); }
+.nh-sub { max-width: 48ch; margin: 0; color: var(--muted); font-size: .9rem; }
+.nh-ways { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; animation: rise .55s var(--ease) .06s both; }
+.nh-way { width: 108px; display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 0; border: 0; background: transparent; color: var(--ink-2); font: 600 .8rem/1.25 var(--sans); cursor: pointer; }
+.nh-way:focus { outline: none; }
+.nh-way:focus-visible .nh-way-medal { outline: 2.5px solid var(--pri-ring); outline-offset: 3px; }
+.nh-way-medal { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; color: var(--pri-text); background: linear-gradient(180deg, var(--wb-face-hi), var(--wb-face-lo));
+  border: 1px solid rgba(var(--pri-rgb), .30); box-shadow: inset 0 -2px 0 rgba(var(--pri-rgb), .5), var(--wb-pop); transition: transform .2s var(--spring), box-shadow .2s ease; }
+.nh-way:hover .nh-way-medal { transform: translateY(-3px); box-shadow: inset 0 -2px 0 rgba(var(--pri-rgb), .5), var(--wb-pop-hi); }
+.nh-way:hover { color: var(--pri-text); }
+.nh-way:active .nh-way-medal { transform: translateY(1px); box-shadow: var(--wb-press); transition-duration: .06s; }
+.nh-way-medal .ico { width: 26px; height: 26px; stroke-width: 1.6; }
+.nh-way.clavis .nh-way-medal { color: var(--brass-ink); border-color: rgba(192, 139, 47, .42); box-shadow: inset 0 -2px 0 var(--brass), var(--wb-pop); }
+.nh-way.clavis:hover .nh-way-medal { box-shadow: inset 0 -2px 0 var(--brass), var(--wb-pop-hi); }
+.nh-way-t { text-align: center; }
+.nh-pick, .nh-store { width: 100%; max-width: 860px; padding: 16px 18px 18px; border-radius: 18px; background: var(--slab-face); border: 1px solid var(--line); box-shadow: var(--slab); animation: rise .6s var(--ease) .1s both; }
+.nh-pick-h { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; color: var(--ink); font: 600 .95rem/1.2 var(--serif); letter-spacing: .05em; }
+.nh-store-mark { display: grid; place-items: center; color: var(--brass-ink); }
+.nh-store-mark .ico { width: 16px; height: 16px; }
+
+/* ---------- the start pages' parts ---------- */
+.nt-head { display: flex; align-items: center; gap: 10px; margin: 0 0 20px; }
+.nt-fill { flex: 1; }
+.nt-shelf { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 14px; }
+.nt-tilewrap, .nt-stilewrap { position: relative; min-width: 0; }
+.nt-tile { width: 92px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent; color: var(--ink-2); font: 500 .76rem/1.25 var(--sans); cursor: pointer; }
+.nt-tile:focus { outline: none; }
+.nt-tile:focus-visible .nt-plate { outline: 2.5px solid var(--pri-ring); outline-offset: 3px; }
+.nt-plate { width: 58px; height: 58px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--wb-line); background: linear-gradient(180deg, var(--wb-face-hi), var(--wb-face-lo));
+  box-shadow: var(--wb-pop); transition: transform .2s var(--spring), box-shadow .2s ease; }
+.nt-plate .wb-fav { width: 28px; height: 28px; border-radius: 7px; }
+.nt-plate .wb-ic { width: 30px; height: 30px; border-radius: 50%; font: 600 15px/30px var(--serif); }
+.nt-tile:hover .nt-plate { transform: translateY(-3px); box-shadow: var(--wb-pop-hi); }
+.nt-tile:hover { color: var(--pri-text); }
+.nt-tile:active .nt-plate { transform: translateY(1px); box-shadow: var(--wb-press); transition-duration: .06s; }
+.nt-name { max-width: 100%; text-align: center; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.nt-fav .nt-plate { border-color: rgba(192, 139, 47, .45); box-shadow: inset 0 -2px 0 var(--brass), var(--wb-pop); }
+.nt-fav .nt-tile:hover .nt-plate { box-shadow: inset 0 -2px 0 var(--brass), var(--wb-pop-hi); }
+.nt-x { position: absolute; top: -4px; right: 12px; width: 20px; height: 20px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: var(--surface);
+  color: var(--muted); font: 600 13px/1 var(--sans); cursor: pointer; box-shadow: var(--pill); opacity: 0; transition: opacity .14s ease, color .14s ease; }
+.nt-stilewrap .nt-x { top: -7px; right: -7px; }
+.nt-tilewrap:hover .nt-x, .nt-stilewrap:hover .nt-x, .nt-x:focus-visible { opacity: 1; }
+.nt-x:hover { color: var(--danger); }
+@media (hover: none) { .nt-x { opacity: .9; } .wb-tab .wb-x { opacity: 1; } }
+.nt-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 10px; }
+.nt-stile { width: 100%; height: 100%; display: grid; grid-template-columns: 20px minmax(0, 1fr); align-content: start; column-gap: 9px; row-gap: 3px; padding: 10px 12px; border-radius: 12px;
+  border: 1px solid var(--wb-line); background: linear-gradient(180deg, var(--wb-face-hi), var(--wb-face-lo)); color: var(--ink); font: inherit; text-align: left; cursor: pointer; box-shadow: var(--wb-pop);
+  transition: transform .16s var(--spring), box-shadow .16s ease; }
+.nt-stile:hover { transform: translateY(-2px); box-shadow: var(--wb-pop-hi); }
+.nt-stile:active { transform: translateY(1px); box-shadow: var(--wb-press); transition-duration: .06s; }
+.nt-stile > .wb-fav, .nt-stile > .wb-ic { grid-row: 1 / span 2; width: 20px; height: 20px; margin-top: 1px; }
+.nt-stile > .wb-ic { font: 700 11px/20px var(--sans); }
+.nt-stile b { font: 600 .8rem/1.3 var(--sans); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.nt-stile small { color: var(--muted); font-size: .72rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nt-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 24px; }
+.nt-sec { min-width: 0; padding: 14px 16px 16px; border-radius: 16px; background: var(--slab-face); border: 1px solid var(--line); box-shadow: var(--slab); }
+.nt-sh { display: flex; align-items: center; justify-content: space-between; margin: 0 0 10px; }
+.nt-h2 { font: 600 .92rem/1.2 var(--serif); letter-spacing: .05em; }
+.nt-sec .nt-tiles { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.nt-none { margin: 6px 0; color: var(--muted); font-size: .82rem; text-align: center; }
+.wb-apart, .wb-privnote { max-width: 560px; margin: 0 auto 14px; padding: 9px 14px; border-radius: 12px; background: var(--pri-soft); color: var(--ink-2); }
+.wb-privnote { background: var(--wb-priv-soft); }
+.nt-last { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 12px; padding: 8px 10px 8px 14px; border-radius: 12px; background: var(--pri-soft); color: var(--ink-2); font-size: .8rem; }
+.nt-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 24px; }
+.nt-chip { height: 28px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border: 1px solid rgba(var(--pri-rgb), .5); border-radius: 999px; background: transparent; color: var(--ink-2);
+  font: 500 .76rem/1 var(--sans); white-space: nowrap; cursor: pointer;
+  box-shadow: inset 0 -1.5px 0 rgba(30, 28, 70, .14), 0 1px 0 rgba(30, 28, 70, .26), 0 3px 3px rgba(30, 28, 70, .14), 0 6px 8px rgba(30, 28, 70, .08); transition: transform .14s var(--spring), color .14s ease; }
+:root[data-theme="night"] .nt-chip { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), inset 0 -1.5px 0 rgba(0, 0, 0, .4), 0 1px 0 rgba(0, 0, 0, .5), 0 3px 3px rgba(0, 0, 0, .35), 0 6px 8px rgba(0, 0, 0, .25); }
+.nt-chip:hover { transform: translateY(-2px); color: var(--pri-text); }
+.nt-chip:active { transform: translateY(1px); }
+.nt-chip .ico { width: 14px; height: 14px; color: var(--pri-text); }
+.nt-ck { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 9px; color: var(--ink); font-size: .82rem; cursor: pointer; }
+.nt-ck:hover { background: var(--pri-soft); }
+.nt-ck input { width: 16px; height: 16px; flex: none; accent-color: var(--pri); }
+
+/* ---------- the history ---------- */
+.wb-hh { max-width: 760px; margin: 0 auto 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.wb-hh h2 { flex: none; font: 600 1.25rem/1.2 var(--serif); }
+.wb-hh .wb-hq { flex: 1 1 220px; width: auto; min-height: 36px; }
+.wb-hlist { max-width: 760px; margin: 0 auto; padding: 8px 14px 14px; border-radius: 18px; background: var(--slab-face); border: 1px solid var(--line); box-shadow: var(--slab); }
+.wb-day { margin: 16px 6px 6px; color: var(--brass-ink); font: 600 .7rem/1.2 var(--serif); letter-spacing: .22em; text-transform: uppercase; }
+.wb-day:first-child { margin-top: 6px; }
+.wb-hr { display: flex; align-items: center; gap: 8px; border-radius: 10px; transition: background-color .12s ease; }
+.wb-hr:hover { background: var(--pri-soft); }
+.wb-site { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 7px 8px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.wb-site .wb-fav, .wb-site .wb-ic { width: 18px; height: 18px; }
+.wb-site .wb-ic { font: 700 10px/18px var(--sans); }
+.wb-sn { min-width: 0; display: flex; flex-direction: column; font-size: .84rem; }
+.wb-sn, .wb-sn small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wb-sn small { color: var(--muted); font-size: .72rem; }
+.wb-hr time { flex: none; color: var(--muted); font-size: .74rem; font-variant-numeric: tabular-nums; }
+.wb-hr .wb-x { flex: none; width: 26px; height: 26px; margin-right: 4px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--muted); display: grid; place-items: center; cursor: pointer; opacity: 0; }
+.wb-hr:hover .wb-x, .wb-hr .wb-x:focus-visible { opacity: 1; }
+.wb-hr .wb-x:hover { color: var(--danger); background: var(--danger-soft); }
+.wb-hr .wb-x .ico { width: 14px; height: 14px; }
+.wb-empty { padding: 22px; color: var(--muted); text-align: center; }
+
+/* ---------- menus and the clearing sheet: a slab over the site ---------- */
+.wb-menu { position: fixed; z-index: 1250; min-width: 236px; max-width: min(340px, calc(100vw - 12px)); max-height: calc(100vh - 12px); overflow-y: auto; scrollbar-width: none; padding: 6px;
+  border-radius: 14px; background: linear-gradient(180deg, var(--slab-top) 0%, var(--slab-bot) 100%); border: 1px solid var(--line); color: var(--ink);
+  box-shadow: inset 0 1.5px 0 var(--slab-hi), inset 0 -2px 0 var(--slab-lo), 0 0 0 1px var(--slab-edge), 0 2px 4px var(--slab-sh1), 0 12px 26px var(--slab-sh2), 0 26px 56px var(--slab-sh3);
+  animation: wbMenu .16s cubic-bezier(.34, 1.3, .64, 1) both; }
+@keyframes wbMenu { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: none; } }
+.wb-mi { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 7px 10px; border: 0; border-radius: 9px; background: transparent; color: var(--ink);
+  font: 500 .82rem/1.3 var(--sans); text-align: left; cursor: pointer; }
+.wb-mi:hover:not(:disabled), .wb-mi:focus-visible { background: var(--pri-soft); color: var(--pri-text); outline: none; }
+.wb-mi:disabled { opacity: .42; cursor: default; }
+.wb-mi kbd { flex: none; color: var(--muted); font: 500 .7rem/1 var(--mono); letter-spacing: .02em; }
+.wb-sep { height: 1px; margin: 5px 6px; border: 0; background: var(--line); }
+.wb-veil { position: fixed; inset: 0; z-index: 1240; background: rgba(24, 22, 34, .34); animation: fadeIn .18s ease both; }
+:root[data-theme="night"] .wb-veil { background: rgba(4, 4, 8, .58); }
+.wb-menu.wb-sheet { left: 50% !important; top: 50% !important; width: min(440px, calc(100vw - 24px)); max-width: none; padding: 20px 22px 18px; border-radius: 16px; transform: translate(-50%, -50%);
+  animation: wbSheet .28s cubic-bezier(.22, .8, .3, 1) both; }
+@keyframes wbSheet { from { opacity: 0; transform: translate(-50%, -46%) scale(.96); } to { opacity: 1; transform: translate(-50%, -50%); } }
+.wb-sheet h3 { margin: 0 0 4px; font: 600 1.12rem/1.25 var(--serif); letter-spacing: .02em; }
+.wb-sheet p { margin: 0 0 12px; color: var(--ink-2); font-size: .84rem; }
+.wb-sheet label { display: flex; align-items: center; gap: 10px; padding: 8px 4px; font-size: .86rem; cursor: pointer; }
+.wb-sheet label input { width: 16px; height: 16px; flex: none; accent-color: var(--pri); }
+.wb-sheet label span { flex: 1; }
+.wb-sheet .sel { width: auto; min-width: 150px; min-height: 34px; }
+.wb-sk { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+
+/* ---------- narrow windows and phones ---------- */
+@media (max-width: 780px) {
+  .wb-top { padding: 5px 8px 7px; }
+  .wb-bname, .wb-findk, .wb-printk { display: none; }
+  .wb-brand { padding-right: 6px; }
+  .wb-tab { flex-basis: 150px; min-width: 88px; }
+  .wb-start, .wb-histv { padding: 18px calc(16px + env(safe-area-inset-right, 0px)) 72px 16px; }
+}
+@media (max-width: 520px) {
+  .wb-home { display: none; }
+  .nh-ways { gap: 12px; }
+  .nh-way { width: 76px; font-size: .74rem; }
+  .nh-way-medal { width: 56px; height: 56px; }
+  .nt-tiles, .nt-sec .nt-tiles { grid-template-columns: 1fr 1fr; }
+}
+
+/* Price check's empty answer: its words may go to Clavis (20-rail.js) */
+.rp-list li.rp-web { justify-content: center; padding: 4px 10px 8px; background: transparent; }
+.rp-web .key .ico { width: 14px; height: 14px; }
+
+/* ---------- her answers (17 December) ---------- */
+/* the head with the store's name under Lakay's (one of the two heads she asked to see) */
+.wb-bname.two { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; padding: 3px 6px 3px 4px; text-align: left; }
+.wb-bword { font: 600 1.06rem/1 var(--serif); letter-spacing: .05em; }
+.wb-bstore { max-width: 168px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--brass-ink); font: 600 .6rem/1.1 var(--serif); letter-spacing: .16em; text-transform: uppercase; }
+
+/* the downloads key: hidden until a page offers a file; while files come, their count on a periwinkle pill and the arrow breathing */
+.wb-dlk { position: relative; }
+.wb-dl-n { position: absolute; top: -6px; right: -6px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px; background: var(--pri); color: var(--on-pri);
+  font: 700 .62rem/17px var(--sans); text-align: center; box-shadow: 0 0 0 2px var(--slab-face), 0 2px 4px rgba(34, 28, 60, .25); pointer-events: none; }
+.wb-dl-n:empty { display: none; }
+.wb-dlk.busy .ico { animation: wbDl 1.3s ease-in-out infinite; }
+@keyframes wbDl { 0%, 100% { transform: translateY(-1.5px); } 50% { transform: translateY(1.5px); } }
+.wb-menu.wb-dlmenu { min-width: 264px; max-width: min(360px, calc(100vw - 12px)); }
+.wb-dl-row { display: flex; flex-direction: column; gap: 3px; padding: 7px 10px; border-radius: 9px; }
+.wb-dl-row b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); font: 600 .8rem/1.3 var(--sans); }
+.wb-dl-row small { color: var(--muted); font-size: .72rem; }
+.wb-dl-row.bad small { color: var(--danger); }
+.wb-dl-none { margin: 0; padding: 9px 10px 7px; color: var(--muted); font-size: .8rem; line-height: 1.4; }
+
+/* the Home: the store's sites and her own favourites side by side, then the exchange rates on a smaller slab */
+.nh-duo { width: 100%; max-width: 860px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.nh-duo > .nh-store { max-width: none; min-width: 0; }
+.nh-favs { animation-delay: .14s; }
+.nh-store-mark.fav .ico { fill: currentColor; }
+.nh-fx { width: 100%; max-width: 600px; padding: 16px 18px 18px; border-radius: 18px; background: var(--slab-face); border: 1px solid var(--line); box-shadow: var(--slab); animation: rise .6s var(--ease) .18s both; }
+.nh-fx .nh-pick-h { margin-bottom: 6px; }
+.nh-store-mark.fx .emo { font-size: 15px; line-height: 1; }
+.nh-fx-lead { margin: 0 0 12px; color: var(--muted); font-size: .8rem; line-height: 1.45; }
+.nh-fx-row { justify-content: flex-start; margin-top: 0; }
+.nh-fx-k { height: 30px; padding: 0 14px; }
+
+/* the history: whose it is (the owner, when she has chosen to see), and what each person is told */
+.wb-whose { flex: none; display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font: 500 .8rem/1 var(--sans); }
+.wb-whose .sel { min-width: 150px; min-height: 36px; }
+.wb-seen { max-width: 760px; margin: 0 auto 14px; display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 12px; background: var(--brass-soft); color: var(--ink-2); font-size: .82rem; line-height: 1.4; }
+.wb-seen .ico { width: 16px; height: 16px; flex: none; color: var(--brass-ink); }
+.wb-hsite .wb-site { padding-top: 8px; padding-bottom: 8px; }
+
+/* the capsule's key as Lakay's small Spiral (one of the two keys she asked to see): the mark alone, never a ring around it */
+.cl-cluster .cl-spiral { width: 23px; height: 23px; flex: none; margin: 0 1px; transition: transform .12s var(--spring); }
+.cl-cluster .cl-spiral:hover { transform: translateY(-2px); }
+.cl-cluster .cl-spiral:active { transform: translateY(1px) scale(.94); transition-duration: .05s; }
+
+/* Calm, and the system's "reduce motion": the browser's parts stay still under the pointer */
+:root[data-calm="1"] .wb-k, :root[data-calm="1"] .wb-tab, :root[data-calm="1"] .nh-way-medal, :root[data-calm="1"] .nt-plate, :root[data-calm="1"] .nt-stile,
+:root[data-calm="1"] .nt-chip, :root[data-calm="1"] .wb-fb, :root[data-calm="1"] .wb-star, :root[data-calm="1"] .cl-cluster .cl-spiral { transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .wb-k, .wb-tab, .nh-way-medal, .nt-plate, .nt-stile, .nt-chip, .wb-fb, .wb-star, .cl-cluster .cl-spiral { transform: none !important; }
+}
 
 /* LAKAY | Schedae (22-schedae.js): Carpe Diem's sticky notes, made Lakay's own. The shapes keep Carpe Diem's measured
    values (the size, the head, the tools, the corner, the edges, the tilt and the lift). The colours are Lakay's: six
@@ -3188,7 +3515,15 @@ var ICONS = {
   /* earnings (Build 21): two stacks of coins */
   coins: "M9 4c3.6 0 6.5 1.1 6.5 2.5S12.6 9 9 9 2.5 7.9 2.5 6.5 5.4 4 9 4zM2.5 6.5V11c0 1.4 2.9 2.5 6.5 2.5M15.5 6.5V9M2.5 11v4.5C2.5 16.9 5.4 18 9 18M15 11c3.6 0 6.5 1.1 6.5 2.5S18.6 16 15 16s-6.5-1.1-6.5-2.5S11.4 11 15 11zM8.5 13.5V18c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5v-4.5",
   /* the Author Studio's colours (Build 18): a painter's palette */
-  palette: "M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 1.9-1 1.5-2.1-.5-1.3.4-2.6 1.8-2.6h1.6a3.6 3.6 0 0 0 3.6-3.6C20.5 7.3 16.7 3.5 12 3.5zM7.6 12.2h.01M9.2 8.2h.01M13.7 7.4h.01M16.9 10h.01"
+  palette: "M12 3.5a8.5 8.5 0 1 0 0 17c1.3 0 1.9-1 1.5-2.1-.5-1.3.4-2.6 1.8-2.6h1.6a3.6 3.6 0 0 0 3.6-3.6C20.5 7.3 16.7 3.5 12 3.5zM7.6 12.2h.01M9.2 8.2h.01M13.7 7.4h.01M16.9 10h.01",
+  /* Build 28: the browser's own (32-browser.js), drawn as Ingenium's and Clavis's browsers draw theirs */
+  wbBack: "M14.5 6l-6 6 6 6", wbFwd: "M9.5 6l6 6-6 6", wbUp: "M6.5 14.5l5.5-5.5 5.5 5.5",
+  reload: "M19.2 12.4a7.2 7.2 0 1 1-2.1-5.3M19.4 4.6v3.7h-3.7",
+  mask: "M3 9.6c0-1.5 1.3-2.6 2.8-2.3 2.1.4 4.1.9 6.2.9s4.1-.5 6.2-.9c1.5-.3 2.8.8 2.8 2.3 0 3.2-2.3 5.6-5.1 5.6-1.6 0-3-.8-3.9-2.1-.9 1.3-2.3 2.1-3.9 2.1C5.3 15.2 3 12.8 3 9.6zM6.9 10.7h2.6M14.5 10.7h2.6",
+  more: "M6 12h.01M12 12h.01M18 12h.01",
+  star: "M12 3.8l2.5 5.1 5.6.8-4.05 3.95.95 5.6L12 16.6l-5 2.65.95-5.6L3.9 9.7l5.6-.8z",
+  tabNew: "M6 5h12a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 18 19H6a2.5 2.5 0 0 1-2.5-2.5v-9A2.5 2.5 0 0 1 6 5zM12 9.2v5.6M9.2 12h5.6",
+  wbShield: "M12 3l7 3v5.5c0 4.4-3 7.9-7 9.5-4-1.6-7-5.1-7-9.5V6z"
 };
 function icon(name, cls) {
   var ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");
@@ -5486,6 +5821,133 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
     ["about.licence", "Licence", "Licence", "Lisans"],
     ["set.privacyLink", "Read the Privacy notice", "Lire l'avis de confidentialité", "Li avi sou vi prive a"]);
 
+  /* Build 28: Lakay's own browser, and Clavis inside it (32-browser.js). The French and the Kreyòl follow Clavis's own words
+     wherever Clavis already says the same thing (Clavis src/tabs.js and src/browser.js), so the family speaks one way. */
+  add(
+    ["nav.g.web", "The web", "Le Web", "Wèb la"], ["room.web", "Browser", "L'Internet", "Entenet"], ["room.clavis", "Clavis", "Clavis", "Clavis"],
+    ["top.web", "Browser", "L'Internet", "Entenet"], ["top.webTip", "Lakay's browser, with Clavis, your search engine", "L'Internet, dans Lakay, avec Clavis, votre moteur de recherche", "Entenet, nan Lakay, ak Clavis, motè rechèch ou"],
+    ["access.web.s", "Browser", "L'Internet", "Entenet"],
+    ["access.web.d", "Lakay's browser and Clavis, the search engine: websites open inside Lakay. On for everyone at first; turn it off here for this person.", "L'Internet et Clavis, le moteur de recherche : les sites s'ouvrent dans Lakay. Ouvert à tous au départ ; décochez-le ici pour cette personne.", "Entenet ak Clavis, motè rechèch la: sit yo louvri anndan Lakay. Li louvri pou tout moun an premye; retire l isit la pou moun sa a."],
+    ["web.name", "Browser", "L'Internet", "Entenet"],
+    ["web.ph", "Search, or type an address", "Rechercher, ou saisir une adresse", "Chèche, oswa tape yon adrès"],
+    ["web.phPriv", "Private: search, or type an address", "Privé : rechercher, ou saisir une adresse", "Prive: chèche, oswa tape yon adrès"],
+    ["web.leadPriv", "A private tab keeps nothing: no history, no cookies, nothing in its cache. Search, or type an address, in the bar above.", "Un onglet privé ne garde rien : ni historique, ni cookies, rien dans son cache. Recherchez, ou saisissez une adresse, dans la barre ci-dessus.", "Yon onglè prive pa kenbe anyen: ni istwa, ni bonbon, anyen nan kach li. Chèche, oswa tape yon adrès, nan ba ki anwo a."],
+    ["web.apart", "Lakay's browser opens inside the Lakay program on a Mac or a PC, each site in a tab of its own. Here, a page opens in a new tab of your own browser.", "L'Internet s'ouvre dans le programme Lakay, sur Mac ou sur PC, chaque site dans un onglet à lui. Ici, une page s'ouvre dans un nouvel onglet de votre propre navigateur.", "Entenet louvri anndan pwogram Lakay la, sou yon Mac oswa yon PC, chak sit nan yon onglè pa l. Isit la, yon paj louvri nan yon nouvo onglè nan pwòp navigatè ou."],
+    ["web.viewer", "Each page opens over Lakay, one at a time; Close brings you back here.", "Chaque page s'ouvre par-dessus Lakay, une à la fois ; Fermer vous ramène ici.", "Chak paj louvri sou Lakay, youn apre lòt; Fèmen mennen ou tounen isit la."],
+    ["web.starting", "The browser is starting.", "L'Internet s'ouvre.", "Entenet ap louvri."],
+    ["web.newtab", "New tab (Ctrl or ⌘ T)", "Nouvel onglet (Ctrl ou ⌘ T)", "Nouvo onglè (Ctrl oswa ⌘ T)"],
+    ["web.newPriv", "New private tab: it keeps no history, no cookies and nothing in its cache", "Nouvel onglet privé : il ne garde ni historique, ni cookies, ni rien dans son cache", "Nouvo onglè prive: li pa kenbe ni istwa, ni bonbon, ni anyen nan kach li"],
+    ["web.privOff", "A private tab needs this computer's web engine to keep nothing; it cannot here", "Un onglet privé demande que le moteur web de cet ordinateur ne garde rien ; il ne le peut pas ici", "Yon onglè prive bezwen motè wèb òdinatè sa a pa kenbe anyen; li pa kapab isit la"],
+    ["web.privApart", "Private tabs open in the Lakay program on a Mac or a PC", "Les onglets privés s'ouvrent dans le programme Lakay, sur Mac ou sur PC", "Onglè prive yo louvri nan pwogram Lakay la, sou yon Mac oswa yon PC"],
+    ["web.back", "Back", "Retour", "Retou"], ["web.fwd", "Forward", "Avancer", "Avanse"], ["web.reload", "Reload", "Actualiser", "Rechaje"],
+    ["web.stop", "Stop loading", "Arrêter le chargement", "Sispann chaje"], ["web.home", "The browser's Home", "L'accueil", "Akèy la"],
+    ["web.find", "Find on this page (Ctrl or ⌘ F)", "Rechercher dans la page (Ctrl ou ⌘ F)", "Chèche nan paj la (Ctrl oswa ⌘ F)"],
+    ["web.print", "Print this page (Ctrl or ⌘ P)", "Imprimer cette page (Ctrl ou ⌘ P)", "Enprime paj sa a (Ctrl oswa ⌘ P)"],
+    ["web.more", "More for this page", "Plus pour cette page", "Plis pou paj sa a"], ["web.close", "Close this tab", "Fermer cet onglet", "Fèmen onglè sa a"],
+    ["web.tabs", "Your tabs", "Vos onglets", "Onglè ou yo"],
+    ["web.addr", "The address: type another, or words to search, and press Enter", "L'adresse : tapez-en une autre, ou des mots à chercher, puis Entrée", "Adrès la: tape yon lòt, oswa mo pou chèche, epi peze Antre"],
+    ["web.secure", "Encrypted (https), the site's certificate checked", "Chiffré (https), le certificat du site vérifié", "Chifre (https), sètifika sit la verifye"],
+    ["web.insecure", "Not secure", "Non sécurisé", "Pa an sekirite"],
+    ["web.insecureTip", "This page came without encryption (http): what you type on it can be read on the way.", "Cette page arrive sans chiffrement (http) : ce que vous y tapez peut être lu en chemin.", "Paj sa a vini san chifreman (http): sa ou tape ladan l ka li sou wout la."],
+    ["web.star", "Keep this page among your favourites", "Garder cette page parmi vos favoris", "Kenbe paj sa a nan favori ou yo"],
+    ["web.unstar", "Take this page out of your favourites", "Retirer cette page de vos favoris", "Retire paj sa a nan favori ou yo"],
+    ["web.zoom", "Actual size (press to go back to 100 %)", "Taille réelle (appuyez pour revenir à 100 %)", "Gwosè nòmal (peze pou tounen nan 100 %)"],
+    ["web.mFind", "Find on this page", "Rechercher dans la page", "Chèche nan paj la"], ["web.mPrint", "Print…", "Imprimer…", "Enprime…"],
+    ["web.zIn", "Zoom in", "Agrandir", "Grosi"], ["web.zOut", "Zoom out", "Réduire", "Rapetise"], ["web.z0", "Actual size", "Taille réelle", "Gwosè nòmal"],
+    ["web.mPriv", "New private tab", "Nouvel onglet privé", "Nouvo onglè prive"], ["web.mHist", "History", "Historique", "Istwa"],
+    ["web.mClear", "Clear browsing data…", "Effacer les données de navigation…", "Efase done navigasyon yo…"],
+    ["web.mCopy", "Copy link", "Copier le lien", "Kopye lyen an"], ["web.mOut", "Open in your own browser", "Ouvrir dans votre propre navigateur", "Louvri l nan pwòp navigatè ou"],
+    ["web.copied", "Link copied", "Lien copié", "Lyen an kopye"], ["web.notCopied", "The link could not be copied.", "Le lien n'a pas pu être copié.", "Lyen an pa t ka kopye."],
+    ["web.fPrev", "Previous match", "Occurrence précédente", "Sa ki anvan an"], ["web.fNext", "Next match", "Occurrence suivante", "Sa ki vin apre a"],
+    ["web.fClose", "Close the search on this page", "Fermer la recherche dans la page", "Fèmen rechèch nan paj la"], ["web.fNone", "Not on this page", "Absent de la page", "Pa nan paj la"],
+    ["web.fOne", "1 on the page", "1 dans la page", "1 nan paj la"], ["web.fMany", "{n} on the page", "{n} dans la page", "{n} nan paj la"],
+    ["web.histPh", "Find in your history", "Chercher dans votre historique", "Chèche nan istwa ou"],
+    ["web.histNone", "No page yet: every page opened in a tab, except a private one, is kept here, on this device, sealed with your sign in.", "Aucune page pour l'instant : chaque page ouverte dans un onglet, sauf un privé, est gardée ici, sur cet appareil, scellée avec votre connexion.", "Poko gen paj: chak paj ou louvri nan yon onglè, eksepte yon onglè prive, rete isit la, sou aparèy sa a, sele ak koneksyon ou."],
+    ["web.histGone", "Take this page out of the history", "Retirer cette page de l'historique", "Retire paj sa a nan istwa a"],
+    ["web.favs", "Favourites", "Favoris", "Favori"], ["web.closed", "Recently closed", "Fermés récemment", "Fèmen dènyèman"],
+    ["web.cTitle", "Clear browsing data", "Effacer les données de navigation", "Efase done navigasyon yo"],
+    ["web.cLead", "What this device keeps of the pages you opened. Nothing of it ever leaves this device.", "Ce que cet appareil garde des pages que vous avez ouvertes. Rien n'en quitte jamais cet appareil.", "Sa aparèy sa a kenbe nan paj ou louvri yo. Anyen ladan l pa janm kite aparèy sa a."],
+    ["web.cHist", "The history", "L'historique", "Istwa a"], ["web.cCookies", "Cookies and what sites keep on this device", "Les cookies et ce que les sites gardent sur cet appareil", "Bonbon yo ak sa sit yo kenbe sou aparèy sa a"],
+    ["web.cCache", "Pictures and pages kept so they load faster", "Les images et les pages gardées pour s'ouvrir plus vite", "Foto ak paj yo kenbe pou yo louvri pi vit"],
+    ["web.cHour", "The last hour", "La dernière heure", "Dènye èdtan an"], ["web.cDay", "Today", "Aujourd'hui", "Jodi a"], ["web.cWeek", "The last 7 days", "Les 7 derniers jours", "7 dènye jou yo"], ["web.cAll", "Everything", "Tout", "Tout"],
+    ["web.cGo", "Clear", "Effacer", "Efase"], ["web.cDone", "Cleared.", "Effacé.", "Efase."],
+    ["web.tDup", "Duplicate", "Dupliquer", "Double l"], ["web.tOthers", "Close the other tabs", "Fermer les autres onglets", "Fèmen lòt onglè yo"],
+    ["web.tRight", "Close the tabs to the right", "Fermer les onglets à droite", "Fèmen onglè ki sou bò dwat yo"],
+    ["web.tReopen", "Reopen the tab you closed", "Rouvrir l'onglet fermé", "Relouvri onglè ou te fèmen an"],
+    ["web.dlStart", "Downloading {name}…", "Téléchargement de {name}…", "N ap telechaje {name}…"], ["web.dlDone", "Downloaded: {name}", "Téléchargé : {name}", "Telechaje: {name}"],
+    ["web.dlFail", "The download did not finish: {name}", "Le téléchargement n'a pas abouti : {name}", "Telechajman an pa fini: {name}"],
+    ["web.refused", "That address cannot open in a tab.", "Cette adresse ne peut pas s'ouvrir dans un onglet.", "Adrès sa a pa ka louvri nan yon onglè."],
+    ["web.homeT", "Home", "Accueil", "Akèy"], ["web.backTo", "Back to Lakay: {room}", "Retour à Lakay : {room}", "Retounen nan Lakay: {room}"],
+    ["web.mDay", "Switch to day", "Passer au jour", "Pase nan jou"], ["web.mNight", "Switch to night", "Passer à la nuit", "Pase nan lannwit"],
+    ["web.newT", "New tab", "Nouvel onglet", "Nouvo onglè"], ["web.newPrivT", "Private tab", "Onglet privé", "Onglè prive"],
+    ["web.hSub", "Lakay's browser. Type an address or words in the bar above, or begin here.", "L'Internet, dans Lakay. Tapez une adresse ou des mots dans la barre ci-dessus, ou commencez ici.", "Entenet, nan Lakay. Tape yon adrès oswa kèk mo nan ba ki anwo a, oswa kòmanse isit la."],
+    ["web.dNew", "A new tab", "Un nouvel onglet", "Yon nouvo onglè"], ["web.dWeb", "Search the web", "Chercher sur le web", "Chèche sou entènèt"],
+    ["web.dHist", "History", "Historique", "Istwa"], ["web.dClear", "Clear browsing data", "Effacer les données de navigation", "Efase done navigasyon yo"],
+    ["web.pick", "Pick up where you left off", "Reprendre là où vous en étiez", "Kontinye kote ou te rive a"],
+    ["web.pickNone", "The pages you open will wait here, the latest first.", "Les pages que vous ouvrez vous attendront ici, la plus récente d'abord.", "Paj ou louvri yo ap tann ou isit la, dènye a an premye."],
+    ["web.lastOne", "From last time: 1 tab", "De la dernière fois : 1 onglet", "Depi dènye fwa a: 1 onglè"], ["web.lastMany", "From last time: {n} tabs", "De la dernière fois : {n} onglets", "Depi dènye fwa a: {n} onglè"],
+    ["web.reopenAll", "Reopen them", "Les rouvrir", "Relouvri yo"],
+    ["web.read", "Reading list", "Liste de lecture", "Lis lekti"],
+    ["web.noRead", "More (the three dots), then Add to the reading list, keeps a page here to read later.", "Plus (les trois points), puis Ajouter à la liste de lecture, garde une page ici pour la lire plus tard.", "Plis (twa pwen yo), epi Mete l nan lis lekti a, kenbe yon paj isit la pou li pita."],
+    ["web.readAdd", "Add to the reading list", "Ajouter à la liste de lecture", "Mete l nan lis lekti a"], ["web.readOut", "Take it out of the reading list", "La retirer de la liste de lecture", "Retire l nan lis lekti a"],
+    ["web.readAdded", "Added to your reading list.", "Ajoutée à votre liste de lecture.", "Li nan lis lekti ou kounye a."], ["web.readGone", "Taken out of your reading list.", "Retirée de votre liste de lecture.", "Li soti nan lis lekti ou."],
+    ["web.readX", "Take this page out of the reading list", "Retirer cette page de la liste de lecture", "Retire paj sa a nan lis lekti a"],
+    ["web.favsNone", "Press the star in the address of any page to keep it here.", "Appuyez sur l'étoile dans l'adresse d'une page pour la garder ici.", "Peze etwal la nan adrès nenpòt paj pou kenbe l isit la."],
+    ["web.freq", "Frequently visited", "Souvent visités", "Sit ou vizite souvan"], ["web.hideSite", "Put this site away", "Ranger ce site", "Sere sit sa a"],
+    ["web.closedNone", "No tab closed yet.", "Aucun onglet fermé pour l'instant.", "Poko gen onglè ki fèmen."], ["web.priv", "Privacy", "Confidentialité", "Vi prive"],
+    ["web.allHist", "All the history", "Tout l'historique", "Tout istwa a"], ["web.custom", "Customise", "Personnaliser", "Pèsonalize"],
+    ["web.favBar", "The favourites bar under the address", "La barre des favoris sous l'adresse", "Ba favori yo anba adrès la"], ["web.startPage", "Start page", "Page de départ", "Paj kòmansman"],
+    ["web.privSum", "{marks} tracking marks cut · {sites} sites visited, kept on this device", "{marks} marques de pistage retirées · {sites} sites visités, gardés sur cet appareil", "{marks} mak swivi retire · {sites} sit ou vizite, ki rete sou aparèy sa a"],
+    ["web.justNow", "just now", "à l'instant", "kounye a"], ["web.minAgo", "{n} min ago", "il y a {n} min", "sa gen {n} min"], ["web.hAgo", "{n} h ago", "il y a {n} h", "sa gen {n} è"],
+    /* the store's own sites: a shelf the owner fills for everyone (links only) */
+    ["web.store", "The store's sites", "Les sites du magasin", "Sit magazen an"],
+    ["web.storeNone", "The owner adds here the sites the whole store uses: a supplier, the bank, the card machine's service. More, then Add to the store's sites.", "Le propriétaire ajoute ici les sites que tout le magasin utilise : un fournisseur, la banque, le service du terminal de paiement. Plus, puis Ajouter aux sites du magasin.", "Mèt la mete isit la sit tout magazen an itilize: yon founisè, bank lan, sèvis machin kat la. Plis, epi Mete l nan sit magazen an."],
+    ["web.storeAdd", "Add to the store's sites", "Ajouter aux sites du magasin", "Mete l nan sit magazen an"], ["web.storeOut", "Take it out of the store's sites", "La retirer des sites du magasin", "Retire l nan sit magazen an"],
+    ["web.storeAdded", "Added to the store's sites, for everyone.", "Ajouté aux sites du magasin, pour tous.", "Li nan sit magazen an kounye a, pou tout moun."], ["web.storeGone", "Taken out of the store's sites.", "Retiré des sites du magasin.", "Li soti nan sit magazen an."],
+    ["web.storeX", "Take this site out of the store's sites", "Retirer ce site des sites du magasin", "Retire sit sa a nan sit magazen an"],
+    /* Clavis, the family's search engine, in a tab of its own */
+    ["web.engTip", "Clavis, your search engine", "Clavis, votre moteur de recherche", "Clavis, motè rechèch ou"],
+    ["web.engPh", "Search with Clavis, or type an address", "Chercher avec Clavis, ou saisir une adresse", "Chèche ak Clavis, oswa tape yon adrès"],
+    ["web.engDoor", "The search engine", "Le moteur de recherche", "Motè rechèch la"],
+    ["web.engDoorS", "Clavis, your own search engine, in a tab of its own.", "Clavis, votre propre moteur de recherche, dans un onglet à lui.", "Clavis, pwòp motè rechèch ou, nan yon onglè pa l."],
+    ["web.engWait", "Clavis is opening…", "Clavis s'ouvre…", "Clavis ap louvri…"],
+    ["web.engApart", "Clavis opens in a new tab of your own browser.", "Clavis s'ouvre dans un nouvel onglet de votre propre navigateur.", "Clavis louvri nan yon nouvo onglè nan pwòp navigatè ou."],
+    ["web.withClavis", "Search the web with Clavis", "Chercher sur le web avec Clavis", "Chèche sou entènèt ak Clavis"],
+    ["web.withClavisTip", "Nothing leaves this device until you press it: then your words go to Clavis, in Lakay's browser.", "Rien ne quitte cet appareil avant que vous appuyiez : vos mots vont alors à Clavis, dans L'Internet.", "Anyen pa kite aparèy sa a anvan ou peze l: lè sa a mo ou yo ale jwenn Clavis, nan Entenet."],
+    ["web.locked", "The browser closed its tabs when Lakay locked; your history waits, sealed, for your sign in.", "L'Internet a fermé ses onglets quand Lakay s'est verrouillé ; votre historique vous attend, scellé, à votre connexion.", "Entenet fèmen onglè li yo lè Lakay te fèmen; istwa ou ap tann ou, sele, lè ou konekte."],
+    ["web.off", "The browser is turned off for you. The owner can turn it on in Team.", "L'Internet est fermé pour vous. Le propriétaire peut l'ouvrir dans Équipe.", "Entenet fèmen pou ou. Mèt la ka louvri l nan Ekip."]);
+
+  /* Build 28, her answers of 17 December: Clavis beside the browser in the side menu; downloads listed as Clavis lists them (its own
+     words); the owner's choice of what may be seen of each person's browsing, told to each person; exchange rates through Clavis */
+  add(
+    ["web.clavisRoom", "Clavis, your search engine, in a tab of its own", "Clavis, votre moteur de recherche, dans un onglet à lui", "Clavis, motè rechèch ou, nan yon onglè pa l"],
+    ["web.engNot", "Clavis opens inside the Lakay program on a Mac or a PC.", "Clavis s'ouvre dans le programme Lakay, sur Mac ou sur PC.", "Clavis louvri anndan pwogram Lakay la, sou yon Mac oswa yon PC."],
+    ["web.dls", "Downloads", "Téléchargements", "Telechajman"], ["web.dlSaved", "Saved in Downloads", "Enregistré dans Téléchargements", "Anrejistre nan Telechajman"],
+    ["web.dlGoing", "Downloading…", "Téléchargement…", "N ap telechaje…"], ["web.dlFailed", "Did not finish", "Inachevé", "Pa t fini"],
+    ["web.dlFolder", "Show the Downloads folder", "Afficher le dossier Téléchargements", "Montre dosye Telechajman an"],
+    ["web.dlNone", "Files a page offers are saved in Downloads and listed here.", "Les fichiers qu'une page propose sont enregistrés dans Téléchargements et listés ici.", "Fichye yon paj ofri anrejistre nan Telechajman epi yo parèt isit la."],
+    /* what the owner may see (Settings, The browser); each person is told on their own History */
+    ["set.web", "The browser", "L'Internet", "Entenet"],
+    ["set.webSee", "What the owner may see of each person's browsing", "Ce que le propriétaire peut voir de la navigation de chacun", "Sa mèt la ka wè nan navigasyon chak moun"],
+    ["set.webSee.none", "Nothing: each person's history is their own, sealed", "Rien : l'historique de chacun est à lui, scellé", "Anyen: istwa chak moun se pa l, sele"],
+    ["set.webSee.sites", "The sites each person visits, never the pages", "Les sites que chacun visite, jamais les pages", "Sit chak moun vizite, janm paj yo"],
+    ["set.webSee.pages", "Every page each person visits", "Chaque page que chacun visite", "Chak paj chak moun vizite"],
+    ["set.webSeeHint", "Each person is told on their own History page. Private tabs keep nothing, for anyone. A history stays on the device where its pages were opened, so the owner reads it on that device.", "Chacun en est averti sur sa propre page Historique. Les onglets privés ne gardent rien, pour personne. Un historique reste sur l'appareil où ses pages ont été ouvertes ; le propriétaire le lit donc sur cet appareil.", "Chak moun jwenn avi sa a sou pwòp paj Istwa li. Onglè prive yo pa kenbe anyen, pou pèsonn. Yon istwa rete sou aparèy kote paj li yo te louvri, kidonk mèt la li l sou aparèy sa a."],
+    ["web.seenSites", "The owner of this store can see the sites you visit here, never the pages. Private tabs keep nothing.", "Le propriétaire de ce magasin peut voir les sites que vous visitez ici, jamais les pages. Les onglets privés ne gardent rien.", "Mèt magazen sa a ka wè sit ou vizite isit la, janm paj yo. Onglè prive yo pa kenbe anyen."],
+    ["web.seenPages", "The owner of this store can read this history. Private tabs keep nothing.", "Le propriétaire de ce magasin peut lire cet historique. Les onglets privés ne gardent rien.", "Mèt magazen sa a ka li istwa sa a. Onglè prive yo pa kenbe anyen."],
+    ["web.whose", "Whose history", "L'historique de qui", "Istwa ki moun"], ["web.yours", "Yours", "Le vôtre", "Pa w"],
+    ["web.visits1", "1 visit", "1 visite", "1 vizit"], ["web.visitsN", "{n} visits", "{n} visites", "{n} vizit"],
+    ["web.lastSeen", "last {d}", "dernière le {d}", "dènye a {d}"],
+    ["web.othersNone", "Nothing kept on this device for {name}.", "Rien de gardé sur cet appareil pour {name}.", "Anyen pa kenbe sou aparèy sa a pou {name}."],
+    /* exchange rates, through Clavis: nothing leaves until a pair is pressed */
+    ["web.fx", "Exchange rates, through Clavis", "Taux de change, avec Clavis", "To chanj, ak Clavis"],
+    ["web.fxLead", "Press a pair: Clavis finds today's rate, with its date and its source. Nothing leaves this device before.", "Appuyez sur une paire : Clavis trouve le taux du jour, avec sa date et sa source. Rien ne quitte cet appareil avant.", "Peze yon pè: Clavis jwenn to jodi a, ak dat li ak sous li. Anyen pa kite aparèy sa a anvan."],
+    ["web.fxPair", "{from} to {to}", "{from} en {to}", "{from} an {to}"],
+    ["web.fxAsk", "exchange rate {from} {to}", "taux de change {from} {to}", "to chanj {from} {to}"],
+    ["web.fxNoClavis", "Clavis is in the Lakay program on a Mac or a PC; here the rate is searched on the web.", "Clavis est dans le programme Lakay, sur Mac ou sur PC ; ici, le taux est cherché sur le web.", "Clavis nan pwogram Lakay la, sou yon Mac oswa yon PC; isit la, to a chèche sou entènèt."],
+    ["web.cur.USD", "US dollar", "dollar américain", "dola ameriken"], ["web.cur.CAD", "Canadian dollar", "dollar canadien", "dola kanadyen"],
+    ["web.cur.EUR", "euro", "euro", "ewo"], ["web.cur.HTG", "Haitian gourde", "gourde haïtienne", "goud ayisyen"]);
+
   E.t = function (key, vars) {
     var c = E.custom && E.custom.words && E.custom.words[E.lang], s = c && typeof c[key] === "string" && c[key] ? c[key] : DICT[E.lang][key];
     if (s === undefined) s = DICT.en[key];
@@ -5944,12 +6406,15 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
   function load(vault, key, userId) {
     ID = vault.storeId;
     return D.entries("rec").then(function (entries) {
-      var st = { settings: null, users: {}, cats: {}, items: {}, sales: [], moves: [], shifts: [], services: [], train: {}, plans: {}, course: null, slots: [], rota: null, swaps: [], provs: {}, settles: [], stmts: [], payset: null, rates: {}, paids: [], counters: {}, pad: {}, notes: {}, devices: {}, sync: null, stamps: {}, head: null, unreadable: [] };
+      var st = { settings: null, users: {}, cats: {}, items: {}, sales: [], moves: [], shifts: [], services: [], train: {}, plans: {}, course: null, slots: [], rota: null, swaps: [], provs: {}, settles: [], stmts: [], payset: null, rates: {}, paids: [], counters: {}, pad: {}, notes: {}, web: {}, devices: {}, sync: null, stamps: {}, head: null, unreadable: [] };
       /* each person's notes are their own: a sign-in opens only the notes of the one signing in (the practice store opens
          all of its sample people's, since it changes from one to another) */
       var mine = "notes:" + (userId || "owner"), practice = B.mode === "practice";
+      /* Build 28: the browser's record (history, favourites, reading list) is each person's own in the same way */
+      var mineWeb = "web:" + (userId || "owner");
       return Promise.all(entries.map(function (e) {
         if (!practice && /^notes:/.test(e[0]) && e[0] !== mine) return null;
+        if (!practice && /^web:/.test(e[0]) && e[0] !== mineWeb) return null;
         return C.open(key, e[1], aadRec(ID, e[0])).then(function (val) { return [e[0], val]; }, function () { st.unreadable.push(e[0]); return null; });
       })).then(function (rows) {
         rows.forEach(function (r) {
@@ -6015,6 +6480,7 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
     else if (kind === "sync") st.sync = v;
     else if (kind === "pad") st.pad[id] = v;
     else if (kind === "notes") st.notes[id] = (v && Array.isArray(v.notes)) ? v.notes : [];
+    else if (kind === "web") { st.web = st.web || {}; st.web[id] = (v && typeof v === "object" && !Array.isArray(v)) ? v : {}; }
   }
 
   /* the record kept under a key ("item:7xk2..."), as the books hold it now (the inverse of put) */
@@ -6032,7 +6498,7 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
 
   B.lock = function (why) {
     if (drill) { state = drill.state; drill = null; }
-    var flushed = writeNotes();
+    var flushed = writeNotes(); writeWeb();
     KEY = null; state = null; B.isOpen = false; B.user = null; E.settings = null; ID = null;
     emit("lock", why || "hand");
     return flushed;
@@ -6045,7 +6511,7 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
      it cannot be copied out of the browser; nothing in the practice store is real, and it never touches the store's
      own books, which stay sealed with the owner's password and the Master Key. */
   B.PRACTICE_DB = "emporium-practice";
-  function quietLock() { if (drill) { state = drill.state; drill = null; } writeNotes(); KEY = null; state = null; B.isOpen = false; B.user = null; E.settings = null; ID = null; }
+  function quietLock() { if (drill) { state = drill.state; drill = null; } writeNotes(); writeWeb(); KEY = null; state = null; B.isOpen = false; B.user = null; E.settings = null; ID = null; }
   B.useBooks = function (practice) {
     quietLock();
     D.use(practice ? B.PRACTICE_DB : "emporium");
@@ -6427,6 +6893,8 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
   B.can = function (what) {
     var u = B.user; if (!u) return false;
     if (u.role === "owner") return true;
+    /* Build 28: the browser (and Clavis in it) is on for every person unless it was turned off for them */
+    if (what === "web") return u.web !== false;
     return what !== "owner" && (u.access || []).indexOf(what) >= 0;
   };
   function need(what) { if (!B.can(what)) throw err("denied"); }
@@ -6515,9 +6983,10 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
           var now = clock().toISOString(), no = nextNo(st);
           var u = { id: id, no: no, name: name, role: "staff", preset: presetFor(f.preset, access), access: access, active: true,
             mustChange: true, created: now, updated: now };
+          if (f.web === false) u.web = false;
           var v = clone(hk.vault); v.people = v.people || {}; v.people[id] = env;
           var users = clone(st.users); users[id] = u;
-          return { type: "person.added", data: { id: id, no: no, name: name, preset: u.preset, access: access },
+          return { type: "person.added", data: { id: id, no: no, name: name, preset: u.preset, access: access, web: u.web !== false },
             recs: [{ kind: "user", id: id, value: u }], meta: [{ key: "vault", value: v }, { key: "door", value: doorWith({ people: peopleOf(users) }) }], result: u };
         });
       });
@@ -6537,6 +7006,10 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
         var a = cleanAccess(f.access), p = presetFor(f.preset, a);
         if (JSON.stringify(a) !== JSON.stringify(u.access)) { needGrant(a); diff.access = [u.access, a]; u.access = a; }
         if (p !== u.preset) { diff.preset = [u.preset, p]; u.preset = p; }
+      }
+      if (f.web !== undefined) {
+        var webWas = u.web !== false, webNow = f.web !== false;
+        if (webWas !== webNow) { diff.web = [webWas, webNow]; if (webNow) delete u.web; else u.web = false; }
       }
       if (!Object.keys(diff).length) return null;
       u.updated = clock().toISOString();
@@ -6724,8 +7197,58 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
     return notesWriting;
   }
   B.flushNotes = writeNotes;
+
+  /* ---------- Build 28: each person's browser (32-browser.js) ----------
+     Their history, favourites, reading list, the sites they put away, their Customise choices, the tracking marks cut day by
+     day, and the tabs open when they last left: sealed with the Store Key as the notes are, and kept per person. Like the notes
+     it is not the store's books: never a ledger line, never sent to the relays. Unlike the notes it is never in a backup either:
+     what a person visits stays on this device (as in Ingenium, Phaistos and Clavis). */
+  var webWait = null, webDue = null, webWriting = Promise.resolve(true);
+  B.webData = function () {
+    if (!state) return null;
+    var u = noteOwner();
+    if (!state.web) state.web = {};
+    if (!state.web[u] || typeof state.web[u] !== "object" || Array.isArray(state.web[u])) state.web[u] = {};
+    return state.web[u];
+  };
+  B.saveWeb = function (now) {
+    if (!state || !KEY) return Promise.resolve(false);
+    var u = noteOwner();
+    webDue = { key: KEY, id: ID, db: D.NAME, u: u, data: B.webData() };
+    clearTimeout(webWait); webWait = null;
+    if (now) return writeWeb();
+    webWait = setTimeout(writeWeb, 500);
+    return Promise.resolve(true);
+  };
+  function writeWeb() {
+    var p = webDue; webDue = null; clearTimeout(webWait); webWait = null;
+    if (!p) return webWriting;
+    var value = clone(p.data);
+    webWriting = webWriting.then(function () {
+      return C.seal(p.key, value, aadRec(p.id, "web:" + p.u));
+    }).then(function (sealed) {
+      return D.writeTo(p.db, [{ store: "rec", key: "web:" + p.u, value: sealed }]);
+    }).then(function () { return true; }, function (e) { console.error(e); return false; });
+    return webWriting;
+  }
+  B.flushWeb = writeWeb;
+  /* Her answer (17 December): "I want the option to see the histories built in as well". When the owner has chosen so in Settings, The
+     browser (webSee: "sites" or "pages"; "none", each person's own and sealed, is the default), the owner may read another person's
+     browser record kept on this device: the owner alone, never a manager. Each person is told on their own History page. Private tabs
+     keep nothing anywhere, so nothing of them can be read. */
+  B.webOf = function (userId) {
+    var see = state && state.settings ? state.settings.webSee : "";
+    if (!state || !KEY || !B.isOwner() || (see !== "sites" && see !== "pages")) return Promise.resolve(null);
+    if (!userId || userId === noteOwner()) return Promise.resolve(B.webData());
+    if (state.web && state.web[userId] && typeof state.web[userId] === "object") return Promise.resolve(state.web[userId]);
+    var k = "web:" + userId, key = KEY, id = ID;
+    return D.get("rec", k).then(function (sealed) { return sealed ? C.open(key, sealed, aadRec(id, k)) : {}; }).then(function (v) {
+      if (v && typeof v === "object" && v["~s"] && Object.prototype.hasOwnProperty.call(v, "~v")) v = v["~v"];
+      return v && typeof v === "object" && !Array.isArray(v) ? v : {};
+    });
+  };
   /* Wiping or replacing the books waits for this, so no note sealed with the old key lands in the new books. */
-  function notesSettled() { return notesWriting.then(function () { return true; }, function () { return true; }); }
+  function notesSettled() { return Promise.all([notesWriting, webWriting]).then(function () { return true; }, function () { return true; }); }
   B.notesSettled = notesSettled;
 
   /* ---------- writing: one change at a time, each worked out from the books as they stand at that moment ---------- */
@@ -6753,7 +7276,7 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
   B.drillStart = function (onLine) {
     if (drill || !state || !KEY) return false;
     var copy = clone(state);
-    copy.notes = state.notes; copy.pad = state.pad;
+    copy.notes = state.notes; copy.pad = state.pad; copy.web = state.web;
     drill = { state: state, onLine: onLine || null };
     state = copy; E.settings = state.settings;
     emit("drill", true);
@@ -8192,7 +8715,8 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
     if (B.user && !B.can("backup")) return Promise.reject(err("denied"));
     return Promise.all([D.get("meta", "vault"), D.get("meta", "door"), D.entries("rec"), D.entries("journal"), D.get("meta", "custom")]).then(function (r) {
       var body = { format: "emporium-backup", v: 1, build: E.BUILD.number, at: new Date().toISOString(), door: r[1], vault: r[0], custom: r[4] || null, device: B.device,
-        rec: r[2].map(function (e) { return [e[0], U.b64e(e[1].iv), U.b64e(e[1].ct)]; }),
+        /* Build 28: a person's browser record stays on this device, never in a backup */
+        rec: r[2].filter(function (e) { return !/^web:/.test(e[0]); }).map(function (e) { return [e[0], U.b64e(e[1].iv), U.b64e(e[1].ct)]; }),
         journal: r[3].map(function (e) { return [e[0], U.b64e(e[1].iv), U.b64e(e[1].ct)]; }) };
       return U.sha256hex(U.canon(body)).then(function (sum) { body.sum = sum; return JSON.stringify(body); });
     });
@@ -8604,7 +9128,7 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
           .concat(newRecs.map(function (r) { return C.seal(key, wrapRec(r[1], { "": stamp }), aadRec(v.storeId, r[0])); }))
           .concat(src.lines.map(function (l) { return C.seal(key, l, aadPeer(v.storeId, srcDev, l.seq)); })));
       }).then(function (sealed) {
-        var outRec = rec.filter(function (e) { return e[0] !== "head:main" && e[0] !== "sync:main" && !/^notes:/.test(e[0]); });
+        var outRec = rec.filter(function (e) { return e[0] !== "head:main" && e[0] !== "sync:main" && !/^(notes|web):/.test(e[0]); });
         outRec.push(["head:main", sealed[1]], ["sync:main", sealed[2]]);
         newRecs.forEach(function (r, i) { outRec = outRec.filter(function (e) { return e[0] !== r[0]; }); outRec.push([r[0], sealed[3 + i]]); });
         var outJournal = [[1, sealed[0]]];
@@ -9299,7 +9823,7 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
 
   /* ---------- emojis (drawn by the device's own emoji font; hidden from screen readers, the words carry the meaning) ---------- */
   ui.emo = function (ch, cls) { return h("span.emo" + (cls ? "." + cls : ""), { "aria-hidden": "true" }, ch); };
-  ui.ROOM_EMO = { home: "🏠", register: "🛒", inventory: "📦", travel: "✈️", reports: "📊", team: "👥", schedule: "🗓️", earnings: "💰", learn: "🎓", guide: "📖", settings: "⚙️", studio: "⚒️" };
+  ui.ROOM_EMO = { home: "🏠", register: "🛒", inventory: "📦", travel: "✈️", reports: "📊", team: "👥", schedule: "🗓️", earnings: "💰", web: "🌐", learn: "🎓", guide: "📖", settings: "⚙️", studio: "⚒️" };
   /* the departments' signs: no fruit or food as decoration (the owner, 13 November 2026), only what each one holds */
   ui.CAT_EMO = { music: "🎵", movies: "🎬", perfume: "🌸", grocery: "🧺", drinks: "🥤", food: "🍽️", services: "💱", other: "🛍️" };
   ui.catEmo = function (c) { return ui.CAT_EMO[c] || "🏷️"; };
@@ -9489,6 +10013,9 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
 
   /* ---------- the shell, after Ingenium's (the side menu of plain words) with Carpe Diem's capsule of top keys ---------- */
   var GROUPS = [["nav.g.store", [["home", "home"], ["register", "register"], ["inventory", "box"], ["travel", "plane"], ["reports", "chart"], ["team", "people"], ["schedule", "calendar"], ["earnings", "coins"]]],
+                /* Build 28: Lakay's own browser, with Clavis inside it (32-browser.js); Clavis has its own entry beside it (her answer, 17
+                   December): the browser, with Clavis's tab in front */
+                ["nav.g.web", [["web", "globe"], ["clavis", "key"]]],
                 ["nav.g.learn", [["learn", "cap"], ["guide", "book"], ["settings", "gear"]]],
                 ["nav.g.owner", [["studio", "edit"]]]];
   ui.rooms = {};
@@ -9524,6 +10051,7 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
   ui.allowed = function (room) {
     if (room === "register" || room === "travel") return B.can("sell");
     if (room === "reports") return B.can("reports");
+    if (room === "web" || room === "clavis") return B.can("web");
     if (room === "settings") return B.can("owner");
     /* Build 24: the Author Studio is the owner's alone, in the store's own books. The practice store opens with no
        sign-in (on the website too, for anyone who visits), so the Studio is neither shown nor opened there. */
@@ -9531,6 +10059,8 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
     return true;
   };
   ui.go = function (room, quiet) {
+    /* Build 28: Clavis's entry is the browser with Clavis's own tab in front (32-browser.js) */
+    var clavis = room === "clavis" && ui.allowed("clavis"); if (clavis) room = "web";
     if (!ui.rooms[room] || !ui.allowed(room)) room = "home";
     ui.current = room;
     if (location.hash !== "#" + room) history.replaceState(null, "", "#" + room);
@@ -9542,7 +10072,10 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
     /* a room may say what a scanned code does there (the Register adds it, Inventory opens it): 23-scan.js */
     ui.onScan = null;
     ui.rooms[room](main);
-    ui.roomFoot(main, !quiet);
+    /* Build 28: the browser fills the window; its sites need the whole room, so it has no tip strip and no footer */
+    if (room !== "web") ui.roomFoot(main, !quiet);
+    if (E.web && E.web.seen) E.web.seen();
+    if (clavis && E.web && E.web.engineShow) E.web.engineShow("");
     if (!quiet && E.sound) E.sound.play("page");
     if (!quiet) { try { main.focus({ preventScroll: true }); } catch (e) { } window.scrollTo(0, 0); }
   };
@@ -9553,7 +10086,8 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
     ui.refreshTop();
     var a = document.activeElement, room = document.getElementById("room");
     var typing = a && room && room.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
-    if (!typing && !document.querySelector(".layer .dialog") && ui.current !== "register") ui.refresh();
+    /* Build 28: nor in the browser, where a site is open (the browser draws the store's sites again itself) */
+    if (!typing && !document.querySelector(".layer .dialog") && ui.current !== "register" && ui.current !== "web") ui.refresh();
   };
   /* The end of every room: its tip (Build 17, 24-learn.js; fresh: a new visit shows the next one), then the footer. */
   ui.roomFoot = function (main, fresh) {
@@ -9616,10 +10150,20 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
     if (relaySign) c.appendChild(relaySign);
     c.appendChild(h("button.cl-key#alertsBtn", { type: "button", title: t("top.alertsTip"), "aria-label": t("top.alerts") + (alertsN ? " (" + alertsN + ")" : ""), onclick: ui.alertsPanel },
       [t("top.alerts"), alertsN ? h("span.cnt", { "aria-hidden": "true" }) : null]));
+    /* Build 28: the browser (her answer, 17 December 2026: from both the side menu and the capsule). She asked to see both looks and
+       both places live before choosing: the word, as every capsule key is, or Lakay's small living Spiral with a name tip; after Alerts,
+       or last, just before the flag. Until she chooses, the live preview sets them (U.prefGet "wbKey" and "wbSpot"); the word after
+       Alerts is the default */
+    var webKey = null, webLast = U.prefGet("wbSpot", "alerts") === "last";
+    if (ui.allowed("web")) webKey = U.prefGet("wbKey", "word") === "spiral"
+      ? ui.crestKey(22, { cls: "cl-spiral", id: "webBtn", title: t("top.webTip"), label: t("top.web"), flourish: "burst", onPress: function () { setTimeout(function () { ui.go("web"); }, 220); } })
+      : h("button.cl-key#webBtn", { type: "button", title: t("top.webTip"), onclick: function () { ui.go("web"); } }, t("top.web"));
+    if (webKey && !webLast) c.appendChild(webKey);
     /* the calculator moved to the side rail in Build 24, under the cart (20-rail.js) */
     c.appendChild(h("button.cl-key#displayBtn", { type: "button", title: t("top.display"), onclick: ui.displayPanel }, t("top.display")));
     c.appendChild(h("button.cl-key#guideBtn", { type: "button", title: t("room.guide"), onclick: function () { ui.go("guide"); } }, t("top.guide")));
     c.appendChild(h("button.cl-key#aboutBtn", { type: "button", title: t("top.about") + " " + E.appName(), onclick: ui.about }, t("top.about")));
+    if (webKey && webLast) c.appendChild(webKey);
     /* one key for the language, as Carpe Diem's: it shows the flag of the language it switches to */
     c.appendChild(h("button.cl-key.lang#langBtn", { type: "button", title: "Langue · Language · Lang: " + t("lang." + next), "aria-label": t("lang." + next), onclick: function () { E.setLang(next); ui.shell(); } }, ui.flag(next)));
     return c;
@@ -11742,7 +12286,7 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
 (function () {
   var U = E.util, h = U.h, t = E.t, B = E.books, C = E.crypto, ui = E.ui, money = U.money;
 
-  var SET_EMO = { store: "🏪", tax: "🧾", pay: "💳", travel: "✈️", cats: "🗂️", display: "🎨", security: "🔐", backup: "💾", devices: "📲", verify: "🛡️", storage: "🗄️", own: "📜", about: "ℹ️", erase: "🧹" };
+  var SET_EMO = { store: "🏪", tax: "🧾", pay: "💳", travel: "✈️", cats: "🗂️", display: "🎨", security: "🔐", web: "🌐", backup: "💾", devices: "📲", verify: "🛡️", storage: "🗄️", own: "📜", about: "ℹ️", erase: "🧹" };
   function sec(id, titleKey, tipKey, children) {
     return h("section.card.set-sec", { id: id, "aria-labelledby": id + "-h" }, [h("div.card-head", null, [h("h2", { id: id + "-h" }, [ui.emo(SET_EMO[id.replace("set-", "")] || "⚙️"), t(titleKey)]), tipKey ? ui.tip(tipKey) : null]), children]);
   }
@@ -11750,7 +12294,7 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
   ui.rooms.settings = function (main) {
     var st = B.state(), s = st.settings;
     main.appendChild(ui.roomHead("room.settings", null));
-    var nav = h("nav.set-nav", { "aria-label": t("set.sections") }, ["store", "tax", "pay", "cats", "display", "security", "backup", "devices", "verify", "storage", "own", "about", "erase"].map(function (k) {
+    var nav = h("nav.set-nav", { "aria-label": t("set.sections") }, ["store", "tax", "pay", "cats", "display", "security", "web", "backup", "devices", "verify", "storage", "own", "about", "erase"].map(function (k) {
       return h("button.chip", { type: "button", onclick: function () { var n = document.getElementById("set-" + k); if (n) n.scrollIntoView({ behavior: ui.still() ? "auto" : "smooth", block: "start" }); } }, [ui.emo(SET_EMO[k]), t("set." + k)]);
     }));
     main.appendChild(nav);
@@ -11863,6 +12407,14 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
       h("p.hint", null, t("set.securityHint")),
       /* the Privacy notice, from Security (Build 26), as Ingenium's Settings, Security links to it */
       E.terms ? h("div.row-keys", null, [h("button.key.quiet#privacyLink", { type: "button", onclick: function () { E.terms.show("privacy"); } }, [ui.emo("🛡️"), t("set.privacyLink")])]) : null]));
+
+    /* Build 28: the browser. Her answer (17 December): each person's history is their own, sealed, with "the option to see the histories
+       built in as well": the owner's alone to choose; each person is told on their own History page (32-browser.js) */
+    if (B.isOwner()) {
+      var seeSel = ui.select([["none", t("set.webSee.none")], ["sites", t("set.webSee.sites")], ["pages", t("set.webSee.pages")]], s.webSee === "sites" || s.webSee === "pages" ? s.webSee : "none", { id: "setWebSee" });
+      seeSel.addEventListener("change", function () { B.updateSettings({ webSee: seeSel.value }).then(function () { ui.toast(t("set.saved"), "good"); }, ui.failed); });
+      main.appendChild(sec("set-web", "set.web", null, [ui.field("set.webSee", seeSel, { hint: t("set.webSeeHint") })]));
+    }
 
     /* backups */
     var lastB = U.prefGet("lastBackup", "");
@@ -13050,7 +13602,13 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
       var ids = exact.concat(v ? E.find.search({ q: v, show: "active" }).filter(function (id) { return exact.indexOf(id) < 0; }) : []).slice(0, 8);
       var hits = ids.map(function (id) { return st.items[id]; });
       if (!v) { list.appendChild(h("li.rp-none", null, t("find.hint", { n: E.find.search({ show: "active" }).length }))); return; }
-      if (!hits.length) { list.appendChild(h("li.rp-none", null, t("find.none"))); return; }
+      if (!hits.length) {
+        list.appendChild(h("li.rp-none", null, t("find.none")));
+        /* Build 28: the words may go to Clavis, in Lakay's browser, but only when this key is pressed (32-browser.js) */
+        if (E.web && E.web.search && B.can("web")) list.appendChild(h("li.rp-web", null, h("button.key.sm#findWeb", { type: "button", title: t("web.withClavisTip"),
+          onclick: function () { var w = q.value.trim(); closePop(); E.web.search(w); } }, [U.icon("search"), t("web.withClavis")])));
+        return;
+      }
       hits.forEach(function (it) {
         list.appendChild(itemRow(it, [
           B.can("sell") ? h("button.key.sm.primary", { type: "button", title: t("find.sellTip"), onclick: function () { closePop(); toSale(it.id); } }, ["🛒 ", t("find.sell")]) : null,
@@ -13259,7 +13817,7 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
               h("td", null, owner ? h("span", null, [ui.emo("👑"), u.name]) : B.canManage(u) ? h("button.row-key", { type: "button", onclick: function () { T.person(u.id); } }, [ui.emo("🙂"), h("span", null, u.name)])
                 : h("span.row-fixed", { title: t("people.notYours") }, [ui.emo("🙂"), h("span", null, u.name)])),
               h("td", null, String(B.numberOf(u))), h("td", null, ui.levelName(u)),
-              h("td.access-cell", null, owner ? t("people.everything") : (u.access || []).map(function (a) { return t("access." + a + ".s"); }).join(" · ") || "—"),
+              h("td.access-cell", null, owner ? t("people.everything") : (u.access || []).map(function (a) { return t("access." + a + ".s"); }).concat(u.web === false ? [] : [t("access.web.s")]).join(" · ") || "—"),
               h("td", null, gone ? h("span.badge", null, t("people.retired")) : u.mustChange ? h("span.badge.warn", null, t("people.firstPw")) : h("span.badge.ok", null, t("people.active")))]);
           }))])),
         h("p.hint", null, t(B.isOwner() ? "people.ownerOnly" : "people.limitP"))]));
@@ -13305,6 +13863,10 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
       if (p && !p.every(function (a) { return can.indexOf(a) >= 0; })) { b.disabled = true; b.setAttribute("aria-disabled", "true"); b.title = t("people.notGiven"); }
     });
     var onboard = null;
+    /* Build 28: the browser, and Clavis in it, on for everyone unless it is turned off here, by the owner or by whoever the
+       owner lets set access (the people access), the same way as every other right */
+    var webBox = h("input", { type: "checkbox", id: "acc-web", "data-access": "web" }); webBox.checked = u ? u.web !== false : true;
+    acc.node.appendChild(h("label.access-row.web-row", { for: "acc-web" }, [webBox, h("span", null, [h("b", null, t("access.web.s")), h("small", null, t("access.web.d"))])]));
     var body = [ui.field("people.name", name, { required: true, hint: t("people.nameHint") }),
       h("div.field", null, [h("div.label-row", null, h("span.lbl", null, t("people.level"))), level]),
       acc.node, h("p.hint", null, t(B.isOwner() ? "people.ownerOnly" : "people.limitHint"))];
@@ -13339,7 +13901,7 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
       var access = acc.value(), preset = levelOf(access);
       if (u) {
         btn.disabled = true;
-        B.editPerson(u.id, { name: name.value, access: access, preset: preset }).then(function () { close(); ui.toast(t("people.saved"), "good"); ui.refresh(); }, function (e) {
+        B.editPerson(u.id, { name: name.value, access: access, preset: preset, web: webBox.checked }).then(function () { close(); ui.toast(t("people.saved"), "good"); ui.refresh(); }, function (e) {
           btn.disabled = false; if (ERR[e && e.code] && e.code !== "denied") ui.fieldError(name, t(ERR[e.code])); else ui.failed(e);
         });
         return false;
@@ -13350,7 +13912,7 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
       if (own && !own.value) { ui.fieldError(own, t("door.needPassword")); return false; }
       btn.disabled = true; btn.textContent = t("people.making");
       var start = onboard && onboard.checked;
-      B.addPerson({ name: name.value, access: access, preset: preset, password: pw.value }, own ? own.value : null).then(function (p) {
+      B.addPerson({ name: name.value, access: access, preset: preset, password: pw.value, web: webBox.checked }, own ? own.value : null).then(function (p) {
         close();
         return (start && E.train ? E.train.onboard(p.id, true).then(function () { return true; }, function (e) { console.error(e); return false; }) : Promise.resolve(false)).then(function (started) {
           ui.refresh();
@@ -16950,6 +17512,1090 @@ E.util = { h: h, add: add, clear: clear, icon: icon, parseMoney: parseMoney, mon
     check();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch); else watch();
+})();
+
+/* LAKAY | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. See LICENCE.txt.
+   Build 28: Lakay's own browser, with Clavis, the family's search engine, inside it.
+   Her words (17 December 2026): "give Lakay its own web browser matching that of Clavis, Ingenium and Phaistos with full and
+   exact parity but customised and personalised for the Lakay app and its logo, identity and functions and also wire Clavis's
+   search engine into the app and its browser in the same way".
+   - The family's browser, as Ingenium 8.55 and Phaistos 3.47 carry it (their modules/r428.js, after Clavis 200's src/tabs.js and
+     src/browser.js), written again to Lakay's own rules: every node built with E.util.h, no markup parsed, no eval, no outside
+     address in the code; its words in Lakay's languages; its look Lakay's own, by Day and by Night.
+   - Each site opens in a web view of its own inside Lakay's window, under the strip and the address drawn here: the family's tab
+     host (ing_tabs.py, beside desktop/emporium_app.py). Lakay's page keeps its strict policy (no eval, no frame, nothing fetched):
+     it speaks to the host on the window's own message channel, and the host answers through E.web.answer and tells of its tabs
+     through window.AppTabs.native, as it does in Ingenium. Lakay's page itself never loads a site.
+   - Clavis opens in a tab of its own (its own web view, its own address), never inside Lakay's page, so Clavis never reaches the
+     store's books, and the store's books never reach Clavis. Words typed in the address go to Clavis; a private tab's words go to
+     DuckDuckGo in a private tab, which keeps nothing.
+   - Who may use it: everyone, unless the owner (or whoever the owner lets set access) turned it off for a person (Team). Each
+     person's history, favourites and reading list are their own, sealed in the books with the Store Key (04-books.js, B.webData),
+     never in a backup, never sent to the store's other devices. When Lakay locks, every tab closes.
+   - Her rule (8 December 2026), and of the notes over a site (2 December 2026, in Ingenium): the notes, the calculator and the side
+     keys float over a live site and never stop it, never a column: the Mac's page is made clear over the site, Windows cuts Lakay's
+     parts out of the site's window. A site is set aside under its still picture only under a sheet over all of it. */
+"use strict";
+(function () {
+  var U = E.util, h = U.h, t = E.t, B = E.books, ui = E.ui, W = window, D = document;
+  var WB = E.web = {};
+  function T(k, v) { return t("web." + k, v); }
+
+  /* ---------- small helpers ---------- */
+  function key(ic, label, fn, cls) {
+    var b = h("button.wb-k" + (cls ? "." + cls.split(" ").join(".") : ""), { type: "button", "aria-label": label, title: label, onclick: function (e) { e.preventDefault(); e.stopPropagation(); fn(b, e); } },
+      U.icon(ic, ic === "more" ? "dots" : null));
+    return b;
+  }
+  function setIcon(b, ic) { var old = b.querySelector("svg.ico"); var n = U.icon(ic, ic === "more" ? "dots" : null); if (old) b.replaceChild(n, old); else b.appendChild(n); }
+  function say(text, kind) { try { ui.toast(text, kind); } catch (e) { } }
+  function trunc(s, n) { s = String(s || ""); return s.length > n ? s.slice(0, n - 1) + "…" : s; }
+  function sound(name) { try { if (E.sound) E.sound.play(name); } catch (e) { } }
+  function night() { return D.documentElement.getAttribute("data-theme") === "night"; }
+  function mac() { return PLATFORM === "darwin" || /Mac|iPhone|iPad/.test(navigator.platform || ""); }
+
+  /* ---------- addresses ---------- */
+  /* the search on the web, for words Clavis is not there to take: build.json's, put in by build.py after its checks (the code
+     itself names no address outside Lakay); the desktop program may name its own */
+  var ENGINE = "https://duckduckgo.com/?q=";
+  function safe(u) { try { var x = new URL(u); if (x.protocol !== "https:" && x.protocol !== "http:") return ""; if (x.username || x.password) return ""; return x.href; } catch (e) { return ""; } }
+  function asAddress(v) {
+    v = String(v || "").trim(); if (!v || /\s/.test(v)) return "";
+    if (/^https?:\/\//i.test(v)) return safe(v);
+    if (/^(localhost|\d{1,3}(\.\d{1,3}){3})(:\d+)?([\/?#]|$)/i.test(v)) return safe("http://" + v);
+    if (/^[a-z][a-z0-9+.\-]*:/i.test(v) && !/^[^\/?#:]+\.[a-z]{2,}:\d+/i.test(v)) return "";   /* another scheme (javascript:, file:, data:) never opens */
+    if (/^[^\/?#:@]+\.[a-z][a-z0-9\-]{1,62}(:\d+)?([\/?#]|$)/i.test(v)) return safe("https://" + v);
+    return "";
+  }
+  function searchUrl(q) { return ENGINE + encodeURIComponent(String(q || "").trim()); }
+  /* the tracking marks taken off an address before it is opened (Clavis's own list, src/core.js cleanUrl), counted day by day for
+     the New tab's privacy summary; an address with none is left exactly as it was */
+  var MARKS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id", "fbclid", "gclid", "dclid", "msclkid", "mc_cid", "mc_eid", "igshid", "ref_src", "_hsenc", "_hsmi", "yclid", "spm",
+    "gbraid", "wbraid", "twclid", "ttclid", "li_fat_id", "irclickid", "clickid", "click_id", "cjevent", "sscid", "awc", "ranMID", "ranEAID", "ranSiteID", "_branch_match_id", "mkt_tok", "oly_enc_id", "oly_anon_id",
+    "vero_id", "__hstc", "__hssc", "__hsfp", "s_cid", "epik", "rb_clickid", "affid", "aff_id", "affiliate_id"];
+  var AMAZON = ["tag", "linkCode", "linkId", "ascsubtag", "creative", "creativeASIN", "camp", "ref_"];
+  function clean(u, priv) {
+    if (!u) return ""; var x; try { x = new URL(u); } catch (e) { return u; } var n = 0;
+    MARKS.forEach(function (k) { if (x.searchParams.has(k)) { x.searchParams.delete(k); n++; } });
+    if (/(^|\.)amazon\.[a-z.]+$/.test(x.hostname)) AMAZON.forEach(function (k) { if (x.searchParams.has(k)) { x.searchParams.delete(k); n++; } });
+    if (!n) return u; if (!priv) countMark(n); return x.href;
+  }
+  function hostOf(u) { try { return new URL(u).hostname.replace(/^www\d*\./i, "").toLowerCase(); } catch (e) { return ""; } }
+  function siteName(host) { var p = String(host || "").split("."); if (p.length < 2) return p[0] || ""; p.pop(); if (p.length >= 2 && /^(co|ac|gov|org|com|edu|net|or|ne|go)$/.test(p[p.length - 1])) p.pop(); return p[p.length - 1] || ""; }
+  function nameOf(host) { var n = siteName(host) || host; return n.split("-").filter(Boolean).map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(" ") || n; }
+  /* a site with no logo of its own wears its first letter on one of Lakay's own inks (the seashell's: periwinkle, indigo, plum,
+     slate, blush; never green) */
+  var INKS = ["#5f67cc", "#434aa6", "#7a5c96", "#56628f", "#8a5a7d", "#6b73d6", "#4f5d95", "#93647a"];
+  function isPic(v) { return typeof v === "string" && v.length < 600000 && /^data:image\/(png|jpeg|gif|webp|x-icon|vnd\.microsoft\.icon|svg\+xml);base64,[A-Za-z0-9+\/=]+$/.test(v); }
+  function face(url, icon) {
+    var host = hostOf(url || ""), src = icon || ICONS[host] || "";
+    if (src && isPic(src)) {
+      var im = h("img.wb-fav", { alt: "", "aria-hidden": "true", draggable: "false" }); im.src = src;
+      im.addEventListener("error", function () { if (im.parentNode) im.parentNode.replaceChild(letter(host), im); });
+      return im;
+    }
+    return letter(host);
+  }
+  function letter(host) {
+    var n = siteName(host) || host, c = (n.charAt(0) || "·").toUpperCase(), s = 0;
+    for (var i = 0; i < n.length; i++) s = (s * 31 + n.charCodeAt(i)) >>> 0;
+    var e = h("span.wb-ic", { "aria-hidden": "true" }, c); e.style.background = INKS[s % INKS.length]; return e;
+  }
+
+  /* ---------- the route to Lakay's desktop program (desktop/lakay_web.py, with the family's tab host, ing_tabs.py) ----------
+     pywebview's own bridge builds its calls with new Function and answers with eval, both refused by Lakay's policy; so the page
+     posts each call on the window's own message channel (WebView2's chrome.webview on Windows, WebKit's jsBridge on the Mac),
+     under the one name lakay.web, and the program answers through E.web.answer with run_js, as the clipboard already does. */
+  var CALLS = {}, callN = 0;
+  function channel() {
+    try { if (W.chrome && W.chrome.webview && typeof W.chrome.webview.postMessage === "function") return "win"; } catch (e) { }
+    try { if (W.webkit && W.webkit.messageHandlers && W.webkit.messageHandlers.jsBridge) return "mac"; } catch (e) { }
+    return "";
+  }
+  function post(fn, args) {
+    var ch = channel(); if (!ch) return Promise.resolve(null);
+    var id = ++callN, msg = { fn: String(fn), args: args || [], id: id };
+    return new Promise(function (res) {
+      var tm = setTimeout(function () { if (CALLS[id]) { delete CALLS[id]; res(null); } }, fn === "hello" ? 9000 : 20000);
+      CALLS[id] = function (ok, v) { clearTimeout(tm); delete CALLS[id]; res(ok ? v : null); };
+      try {
+        if (ch === "win") W.chrome.webview.postMessage(["lakay.web", JSON.stringify(msg), String(id)]);
+        else W.webkit.messageHandlers.jsBridge.postMessage(JSON.stringify({ funcName: "lakay.web", params: msg, id: String(id) }));
+      } catch (e) { clearTimeout(tm); delete CALLS[id]; res(null); }
+    });
+  }
+  WB.answer = function (id, ok, v) { var f = CALLS[id]; if (f) f(!!ok, v); };
+  function call(name) { var args = [].slice.call(arguments, 1); return post(name, args).then(null, function () { return null; }); }
+  /* Lakay's desktop program answers the clipboard's mailbox a few times a second (window.__lakayDesk): only there are tabs asked for */
+  function hostable() { return !!channel() && !!W.__lakayDesk; }
+  /* on iPhone, iPad and the Fire tablet: the shell's own browser view over Lakay, one page at a time (as Clavis's on phones) */
+  function viewer() {
+    try { if (W.webkit && W.webkit.messageHandlers && W.webkit.messageHandlers.lakayBrowse) return function (u) { W.webkit.messageHandlers.lakayBrowse.postMessage(JSON.stringify({ url: u, night: night(), lang: E.lang })); return true; }; } catch (e) { }
+    try { if (W.LakayShell && typeof W.LakayShell.browse === "function") return function (u) { return W.LakayShell.browse(u, night() ? "night" : "day", E.lang) !== false; }; } catch (e) { }
+    return null;
+  }
+  var NATIVE = false, FEAT = {}, PLATFORM = "", HELLO = null, CLAVIS = "";
+  /* a record of how the browser fares (Ingenium 8.27's), shown in About under what is running: only the site's name, in memory */
+  var REC = [], HELLO_MS = -1, HELLO_FAIL = 0;
+  function recOpen(u) { var r = { host: hostOf(u) || "a site", t0: Date.now(), id: 0, t1: 0, t2: 0, t3: 0, err: "", low: false }; REC.unshift(r); if (REC.length > 12) REC.pop(); return r; }
+  function recBy(id) { for (var i = 0; i < REC.length; i++) if (REC[i].id === id) return REC[i]; return null; }
+  function secs(ms) { return ms < 1000 ? ms + " ms" : (ms / 1000).toFixed(1) + " s"; }
+  function browserLines() {
+    var now = Date.now(), out = ["The browser's tab host: " + (NATIVE ? "answering" + (HELLO_MS >= 0 ? " (in " + secs(HELLO_MS) + ")" : "") : hostable() ? (HELLO_FAIL ? "did not answer (" + HELLO_FAIL + " times)" : "not asked yet") : "none here (sites open " + (viewer() ? "in the device's browser view" : "in the device's own browser") + ")")];
+    REC.slice(0, 6).forEach(function (r) { out.push("The browser, " + r.host + ": " + (r.apart ? "opened outside Lakay's tabs" : r.err ? "did not open (" + r.err + ")" : r.t3 ? "opened in " + secs(r.t3 - r.t0) : r.t1 ? "still opening after " + secs(now - r.t0) : "the tab host has not answered") + (r.low ? ", resting under its still picture" : "")); });
+    return out;
+  }
+  /* the desktop program marks itself a moment after the page opens: the browser waits for it, eight seconds at most */
+  var BRIDGE = null;
+  function bridge(ms) {
+    if (hostable()) return Promise.resolve(true); if (!channel()) return Promise.resolve(false); if (BRIDGE) return BRIDGE;
+    BRIDGE = new Promise(function (res) {
+      var t0 = Date.now();
+      (function poll() { if (hostable()) { BRIDGE = null; return res(true); } if (Date.now() - t0 > ms) { BRIDGE = null; return res(false); } setTimeout(poll, 150); })();
+    });
+    return BRIDGE;
+  }
+  function hello() {
+    if (NATIVE) return Promise.resolve(true); if (HELLO) return HELLO;
+    if (!hostable()) { if (!channel()) return Promise.resolve(false); return bridge(8000).then(function (ok) { return ok ? hello() : false; }); }
+    var h0 = Date.now();
+    HELLO = whoKey().then(function (who) { return call("hello", { who: who, night: night(), lang: E.lang }); }).then(function (s) {
+      HELLO = null; if (!s || !s.ok) { HELLO_FAIL++; return false; }
+      HELLO_MS = Date.now() - h0; NATIVE = true; FEAT = s.features || {}; PLATFORM = s.platform || "";
+      if (typeof s.engine === "string" && /^https:\/\/[A-Za-z0-9.-]+\/[A-Za-z0-9._~\/?&=%-]*$/.test(s.engine)) ENGINE = s.engine;
+      CLAVIS = typeof s.clavis === "string" && /^http:\/\/127\.0\.0\.1:\d{2,5}\/[A-Za-z0-9._\/-]*$/.test(s.clavis) ? s.clavis : "";
+      sync(s); theme(); paint(); return true;
+    });
+    return HELLO;
+  }
+  /* each person's sites are kept apart (their own sign ins and cookies): the host names the store's profile for the person by a
+     fingerprint of the store and the person, never by their name */
+  function whoKey() {
+    if (!B.user) return Promise.resolve("");
+    if (B.mode === "practice") return Promise.resolve("practice");
+    var sid = B.storeId ? B.storeId() || "" : "";
+    try { return U.sha256hex("lakay-web|" + sid + "|" + B.user.id).then(function (x) { return String(x).slice(0, 24); }, function () { return ""; }); } catch (e) { return Promise.resolve(""); }
+  }
+
+  /* ---------- what is open ----------
+     Besides the sites' own tabs (the host's ids, above 0), the browser's own pages are tabs too, as Clavis's are: its Home (one, -1)
+     and each New tab (-10 and below). Clavis has a tab of its own when used: a site's tab (the host's) at Lakay's own address for
+     Clavis, marked as Clavis's. VIEW is what the view shows: "site", "home", "newtab" or "history". */
+  var list = [], active = 0, VIEW = "home", privNext = false, shut = [], ICONS = {}, editing = false;
+  /* the files pages offered in this sitting, as Clavis lists them (its downloads key): saved in Downloads by the program */
+  var DLS = [];
+  var HOME = -1, nextNew = -10, ENGTAB = 0;
+  function byId(id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+  function cur() { return active ? byId(active) : null; }
+  function natives() { return list.filter(function (t) { return !t.internal; }); }
+  function isEng(t) { return !!t && !t.internal && ENGTAB > 0 && t.id === ENGTAB; }
+  function upsert(t) {
+    var o = byId(t.id);
+    if (!o) { o = { id: t.id, url: "", title: "", loading: false, back: false, fwd: false, err: "", progress: 0, private: false, icon: "", zoom: 1 }; list.push(o); }
+    if (t.url !== undefined && o.url && hostOf(t.url || "") !== hostOf(o.url)) o.icon = "";
+    ["url", "title", "loading", "back", "fwd", "err", "progress", "private", "zoom"].forEach(function (k) { if (t[k] !== undefined) o[k] = t[k]; });
+    /* Clavis's tab that went to another site is a site's tab like any other from then on */
+    if (o.id === ENGTAB && o.url && !clavisUrl(o.url)) ENGTAB = 0;
+    return o;
+  }
+  function addInt(kind, priv) {
+    var id = kind === "home" ? HOME : nextNew--, o = byId(id); if (o) return o;
+    o = { id: id, internal: kind, url: "", title: "", private: !!priv, loading: false, back: false, fwd: false, err: "", progress: 0, icon: "", zoom: 1 };
+    if (kind === "home") list.unshift(o); else list.push(o);
+    return o;
+  }
+  function label(t) {
+    if (t.internal === "home") return T("homeT"); if (isEng(t)) return "Clavis";
+    if (t.internal === "newtab") return t.private ? T("newPrivT") : T("newT");
+    return String(t.title || "").trim() || hostOf(t.url || "") || T("newT");
+  }
+  function sync(s) {
+    var nat = {}; (s.tabs || []).forEach(function (t) { nat[t.id] = 1; });
+    list = list.filter(function (t) { return t.internal || nat[t.id]; }); (s.tabs || []).forEach(function (t) { upsert(t); });
+    if (ENGTAB && !byId(ENGTAB)) ENGTAB = 0;
+    var a = byId(s.active); if (a && !a.internal) { active = a.id; VIEW = "site"; } else if (VIEW === "site" || !byId(active)) fallback();
+  }
+  function fallback() { var hm = addInt("home"); active = hm.id; VIEW = "home"; privNext = false; }
+  function frame() { var t = cur(); return NATIVE && VIS && VIEW === "site" && !!t && !t.internal; }
+
+  /* ---------- the room ---------- */
+  var sec = null, strip = null, tabsEl = null, row = null, addr = null, hole = null, snap = null, startEl = null, histEl = null, findEl = null, R = {}, VIS = false, builtLang = "";
+  function build() {
+    builtLang = E.lang;
+    sec = h("section#page-web.wb", { "aria-label": T("name") }, h("h1.wb-title", null, T("name")));
+    var top = h("div.wb-top");
+    strip = h("div.wb-strip"); strip.appendChild(brand());
+    tabsEl = h("div.wb-tabs", { role: "tablist", "aria-label": T("tabs") }); tabsEl.addEventListener("keydown", stripKeys); strip.appendChild(tabsEl);
+    R.newk = key("plus", T("newtab"), function () { newTab(false); }, "wb-new");
+    R.priv = key("mask", T("newPriv"), function () { var c = cur(); if (c && c.internal === "newtab" && c.private) { focusAddr(); return; } newTab(true); }, "wb-privk");
+    strip.appendChild(R.newk); strip.appendChild(R.priv); top.appendChild(strip);
+    row = h("div.wb-row");
+    R.back = key("wbBack", T("back"), function () { nav("back"); }, "wb-back"); R.fwd = key("wbFwd", T("fwd"), function () { nav("forward"); }, "wb-fwd");
+    R.reload = key("reload", T("reload"), function () { nav(R.reload.getAttribute("data-stop") ? "stop" : "reload"); }, "wb-reload");
+    R.home = key("home", T("home"), function () { home(); }, "wb-home");
+    R.addr = h("div.wb-addr");
+    R.lock = h("span.wb-lock", null, U.icon("globe"));
+    R.ins = h("span.wb-insecure", { title: T("insecureTip") }, T("insecure")); R.ins.hidden = true;
+    addr = h("input.wb-in", { type: "text", spellcheck: "false", autocomplete: "off", autocapitalize: "off", "aria-label": T("addr"), placeholder: T("ph") });
+    addr.addEventListener("focus", function () { try { addr.select(); } catch (e) { } });
+    addr.addEventListener("keydown", function (e) {
+      e.stopPropagation();
+      if (e.key === "Enter") { e.preventDefault(); var v = addr.value; if (String(v).trim()) goTo(v); }
+      else if (e.key === "Escape") { e.preventDefault(); var c = cur(); addr.value = c && VIEW === "site" && !isEng(c) ? c.url || "" : ""; addr.blur(); }
+    });
+    addr.addEventListener("blur", function () { var c = cur(); if (c && VIEW === "site") addr.value = isEng(c) ? "" : c.url || ""; });
+    R.zoom = h("button.wb-zoom", { type: "button", title: T("zoom"), "aria-label": T("zoom"), onclick: function () { zoom("zoom0"); } }); R.zoom.hidden = true;
+    R.star = h("button.wb-star", { type: "button", "aria-pressed": "false", title: T("star"), "aria-label": T("star"), onclick: function () { var c = cur(); if (c && c.url) favToggle(c.url, c.title); } }, U.icon("star"));
+    R.prog = h("span.wb-prog", { "aria-hidden": "true" });
+    [R.lock, R.ins, addr, R.zoom, R.star, R.prog].forEach(function (e) { R.addr.appendChild(e); });
+    R.find = key("search", T("find"), function () { find(); }, "wb-findk"); R.print = key("print", T("print"), function () { printPage(); }, "wb-printk");
+    R.more = key("more", T("more"), function (b) { moreMenu(b); }, "wb-more");
+    R.dl = key("download", T("dls"), function (b) { dlMenu(b); }, "wb-dlk"); R.dlN = h("b.wb-dl-n", { "aria-hidden": "true" }); R.dl.appendChild(R.dlN); R.dl.hidden = true;
+    [R.back, R.fwd, R.reload, R.home, R.addr, R.dl, R.find, R.print, R.more].forEach(function (e) { row.appendChild(e); }); top.appendChild(row);
+    R.favbar = h("div.wb-favbar", { role: "toolbar", "aria-label": T("favs") }); R.favbar.hidden = true; top.appendChild(R.favbar); fbSig = "";
+    findEl = h("div.wb-find", { role: "search" }); findEl.hidden = true; top.appendChild(findEl);
+    hole = h("div.wb-hole"); snap = h("img.wb-snap", { alt: "" }); hole.appendChild(snap);
+    startEl = h("div.wb-start.wb-pages"); histEl = h("div.wb-histv"); histEl.hidden = true; hole.appendChild(startEl); hole.appendChild(histEl);
+    if (!byId(active)) fallback();
+    sec.appendChild(top); sec.appendChild(hole);
+    try { new ResizeObserver(function () { layout(); }).observe(hole); } catch (e) { }
+    lastSig = ""; lastKind = "";
+  }
+  /* the strip's head: Lakay's living Spiral and its name, the way back to the room she came from (Ingenium 8.27: "The logo engine
+     button already takes me back to the main app"); pressed, the Spiral plays first */
+  var CAME = "", seal = null;
+  function backTip() { var r = CAME && CAME !== "web" ? CAME : "home"; return T("backTo", { room: t("room." + r) }); }
+  function toApp() { var r = CAME && CAME !== "web" && ui.allowed(r) ? CAME : "home"; ui.go(r); }
+  function brand() {
+    seal = ui.crest(34);
+    var sl = h("button.wb-bseal", { type: "button", title: backTip(), "aria-label": backTip(), onclick: function () { try { E.crest.play(seal, "burst"); } catch (e) { } setTimeout(toApp, 300); } }, seal);
+    /* she asked to see both heads before choosing (17 December): Lakay's name alone, or the store's name under it. Until she chooses,
+       the live preview sets which (U.prefGet "wbHead"); Lakay's name alone is the default */
+    var app = E.appName ? E.appName() : "Lakay", shop = U.prefGet("wbHead", "name") === "store" && E.settings ? String(E.settings.storeName || "") : "";
+    var nm = h("button.wb-bname" + (shop ? ".two" : ""), { type: "button", title: backTip(), "aria-label": backTip(), onclick: function (e) { e.preventDefault(); toApp(); } },
+      shop ? [h("span.wb-bword", null, app), h("small.wb-bstore", null, shop)] : app);
+    var b = h("div.wb-brand", null, [sl, nm]);
+    b.addEventListener("pointerenter", backTitle);
+    return b;
+  }
+  function backTitle() { if (!sec) return; var tip = backTip(); Array.prototype.forEach.call(sec.querySelectorAll(".wb-bname,.wb-bseal"), function (n) { if (n.title !== tip) { n.title = tip; n.setAttribute("aria-label", tip); } }); }
+  ui.rooms.web = function (main) {
+    if (!B.can("web")) { main.appendChild(h("p.hint", null, T("off"))); return; }
+    var fresh = !sec || builtLang !== E.lang; if (fresh) build();
+    main.appendChild(sec); if (fresh) paint();
+  };
+
+  /* ---------- drawn again when anything changes ---------- */
+  function paint() { if (!sec) return; renderTabs(); renderRow(); renderFavBar(); renderView(); layout(); }
+  function renderTabs() {
+    U.clear(tabsEl); list.forEach(function (tb) { tabsEl.appendChild(tabEl(tb)); });
+    R.priv.setAttribute("aria-pressed", privNext ? "true" : "false"); R.newk.setAttribute("aria-pressed", VIEW === "newtab" && !privNext ? "true" : "false");
+    var can = NATIVE ? !!FEAT.private : false; R.priv.disabled = (NATIVE && !can) || (!NATIVE && !hostable());
+    R.priv.title = NATIVE ? (can ? T("newPriv") : T("privOff")) : hostable() ? T("newPriv") : T("privApart"); R.priv.setAttribute("aria-label", R.priv.title);
+    var on = tabsEl.querySelector(".wb-tab.on"); if (on && on.scrollIntoView) try { on.scrollIntoView({ block: "nearest", inline: "nearest" }); } catch (e) { }
+  }
+  function tabEl(tb) {
+    var on = tb.id === active && VIEW !== "history";
+    var w = h("div.wb-tab" + (on ? ".on" : "") + (tb.private ? ".priv" : "") + (tb.loading ? ".loading" : "") + (tb.err ? ".err" : "") + (tb.internal ? ".own." + tb.internal : "") + (isEng(tb) ? ".eng" : ""), { "data-id": String(tb.id) });
+    var m = h("button.wb-tm", { type: "button", role: "tab", "aria-selected": on ? "true" : "false", tabindex: on ? "0" : "-1",
+      title: isEng(tb) ? T("engTip") : tb.internal === "home" ? T("home") : label(tb) + (tb.url ? " · " + tb.url : "") + (tb.private ? " · " + T("mPriv") : ""),
+      onclick: function () { showTab(tb.id); } }, [faceOf(tb), h("span.wb-tt", null, label(tb))]);
+    w.appendChild(m);
+    var x = h("button.wb-x", { type: "button", tabindex: "-1", title: T("close"), "aria-label": T("close") + ": " + label(tb), onclick: function (e) { e.stopPropagation(); closeTab(tb.id); } }, U.icon("x"));
+    w.appendChild(x);
+    w.addEventListener("auxclick", function (e) { if (e.button === 1) { e.preventDefault(); closeTab(tb.id); } });
+    w.addEventListener("contextmenu", function (e) { e.preventDefault(); if (!tb.internal) tabMenu(tb.id, e.clientX, e.clientY); });
+    return w;
+  }
+  function ti(ic) { return h("span.wb-ti", { "aria-hidden": "true" }, U.icon(ic)); }
+  /* a tab's face: the site's own logo; Home's house, a New tab's plus (a private one's mask), and Clavis's own key */
+  function faceOf(tb) {
+    if (isEng(tb)) return clavisFace();
+    if (tb.internal === "home") return ti("home"); if (tb.internal === "newtab") return ti(tb.private ? "mask" : "plus");
+    return face(tb.url, tb.icon);
+  }
+  function clavisFace() { return h("span.wb-ti.wb-clavis", { "aria-hidden": "true" }, U.icon("key")); }
+  function stripKeys(e) {
+    var ks = [].slice.call(tabsEl.querySelectorAll(".wb-tm")), i = ks.indexOf(D.activeElement); if (i < 0) return;
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); ks[(i + (e.key === "ArrowRight" ? 1 : -1) + ks.length) % ks.length].focus(); }
+    else if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); closeTab(+ks[i].parentNode.getAttribute("data-id")); }
+  }
+  function renderRow() {
+    var c = cur(), site = VIEW === "site" && !!c, eng = site && isEng(c);
+    R.back.disabled = !site || !c.back; R.fwd.disabled = !site || !c.fwd; R.reload.disabled = !site; R.find.disabled = !site || !NATIVE; R.print.disabled = !site || !NATIVE;
+    R.home.setAttribute("aria-pressed", VIEW === "home" ? "true" : "false");
+    if (site && c.loading) { setIcon(R.reload, "x"); R.reload.setAttribute("data-stop", "1"); R.reload.title = T("stop"); R.reload.setAttribute("aria-label", T("stop")); }
+    else { setIcon(R.reload, "reload"); R.reload.removeAttribute("data-stop"); R.reload.title = T("reload"); R.reload.setAttribute("aria-label", T("reload")); }
+    var http = site && !eng && /^http:\/\//i.test(c.url || ""), https = site && /^https:\/\//i.test(c.url || ""), tp = site ? !!c.private : privNext;
+    R.ins.hidden = !http; R.lock.hidden = http; R.lock.className = "wb-lock" + (tp ? " mask" : "") + (eng ? " eng" : "");
+    U.clear(R.lock).appendChild(eng ? U.icon("key") : U.icon(tp ? "mask" : https ? "lock" : "globe")); R.lock.title = https ? T("secure") : "";
+    addr.placeholder = tp ? T("phPriv") : engOk() ? T("engPh") : T("ph");
+    if (D.activeElement !== addr) addr.value = site && !eng ? c.url || "" : "";
+    R.star.hidden = !site || eng;
+    if (site && !eng) { var f = isFav(c.url); R.star.setAttribute("aria-pressed", f ? "true" : "false"); R.star.title = f ? T("unstar") : T("star"); R.star.setAttribute("aria-label", R.star.title); }
+    var z = site ? Math.round((c.zoom || 1) * 100) : 100; R.zoom.hidden = z === 100; R.zoom.textContent = z + " %";
+    var p = site && c.loading && c.progress > 0 && c.progress < 1 ? Math.round(c.progress * 100) : 0; R.prog.style.width = p + "%"; R.prog.hidden = !p;
+    var busy = DLS.filter(function (d) { return d.state === "start"; }).length; R.dl.hidden = !DLS.length; R.dl.classList.toggle("busy", !!busy); R.dlN.textContent = busy ? String(busy) : "";
+  }
+  function renderView() {
+    var pg = VIEW === "home" || VIEW === "newtab"; startEl.hidden = !pg; histEl.hidden = VIEW !== "history";
+    if (pg) drawPage(); else { lastSig = ""; if (VIEW === "history") drawHist(); }
+  }
+
+  /* ---------- the browser's Home and its New tab, as Ingenium and Clavis draw theirs, in Lakay's own dress ---------- */
+  var lastSig = "", lastKind = "";
+  function pageSig() {
+    var d = data(), h0 = d.hist[0], f0 = d.favs[0], r0 = d.read[0], ss = storeSites();
+    return [VIEW, active, privNext, NATIVE, hostable(), !!viewer(), editing, E.lang, new Date().getHours(), new Date().getDate(), d.hist.length, h0 ? h0.url + "|" + h0.title : "", d.favs.length, f0 ? f0.url + "|" + f0.title : "",
+      d.read.length, r0 ? r0.url : "", d.hide.length, JSON.stringify(d.ui || {}), shut.length, lastLeft().length, Object.keys(ICONS).length, cut30(), PLATFORM, JSON.stringify(ss), engOk(), B.user ? B.user.id : ""].join("\u0001");
+  }
+  function drawPage() {
+    var sig = pageSig(); if (sig === lastSig && startEl.firstChild) return; lastSig = sig;
+    var y = lastKind === VIEW + active ? startEl.scrollTop : 0; lastKind = VIEW + active; U.clear(startEl);
+    var wrap = h("div.wb-pg"); startEl.appendChild(wrap); startEl.setAttribute("aria-label", VIEW === "home" ? T("home") : T("startPage"));
+    if (VIEW === "home") drawHome(wrap); else drawNew(wrap);
+    startEl.scrollTop = y;
+  }
+  function shows(k) { var s = (data().ui && data().ui.show) || {}; return s[k] !== false; }
+  /* the day in Latin, as all her apps write it (Inkwell's form: II · DECEMBRIS · MMXXVI) */
+  var LAT_MON = ["IANVARII", "FEBRVARII", "MARTII", "APRILIS", "MAII", "IVNII", "IVLII", "AVGVSTI", "SEPTEMBRIS", "OCTOBRIS", "NOVEMBRIS", "DECEMBRIS"];
+  function roman(n) { var v = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1], s = ["M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"], o = ""; for (var i = 0; i < v.length; i++) while (n >= v[i]) { o += s[i]; n -= v[i]; } return o; }
+  function dayLine() { var d = new Date(); return roman(d.getDate()) + " · " + LAT_MON[d.getMonth()] + " · " + roman(d.getFullYear()); }
+  /* Lakay greets each person by name, as its own Home does */
+  function greet() { var hr = new Date().getHours(), nm = B.user ? String(B.user.name || "").split(" ")[0] : ""; return t(hr >= 5 && hr < 12 ? "home.morning" : hr >= 12 && hr < 18 ? "home.afternoon" : "home.evening", { name: nm }).replace(/,\s*$/, ""); }
+  function ago(at) {
+    var s = (Date.now() - (at || 0)) / 1000; if (s < 60) return T("justNow"); if (s < 3600) return T("minAgo", { n: Math.round(s / 60) }); if (s < 86400) return T("hAgo", { n: Math.round(s / 3600) });
+    try { return E.fmtDate(new Date(at), "short"); } catch (e) { return ""; }
+  }
+  function sec2(k, title, extra) { return h("section.nt-sec.nt-s-" + k, null, h("div.nt-sh", null, [h("h2.nt-h2", null, title), extra || null])); }
+  /* a site's own name. First the part of its titles that its address spells ("Banque du Morne" for banque-du-morne.example);
+     then the part its different pages' titles share; with one page alone, the part after its separator; else its address's */
+  var SEP = /\s+[|\-–—·:]\s+/;
+  function flat(s) { s = String(s || "").toLowerCase(); try { s = s.normalize("NFD"); } catch (e) { } return s.replace(/[^a-z0-9]/g, ""); }
+  function siteLabel(titles, host) {
+    var once = {}, list = [];
+    (titles || []).forEach(function (x) { x = String(x || "").trim(); if (!x || /^[^\s]+\.[a-z]{2,}$/i.test(x) || once[x]) return; once[x] = 1; list.push(x); });
+    var hn = flat(siteName(host)), pick = "", score = 0;
+    if (hn.length >= 3) list.forEach(function (x) {
+      var parts = x.split(SEP); if (parts.length > 1) parts.push(x);
+      parts.forEach(function (p) {
+        p = p.trim(); var pn = flat(p), s = 0; if (p.length < 2 || p.length > 30 || pn.length < 3) return;
+        if (pn === hn) s = 3; else if (pn.indexOf(hn) === 0 || (hn.length >= 5 && pn.indexOf(hn) > 0)) s = 2; else if (pn.length >= 5 && hn.indexOf(pn) >= 0) s = 1;
+        if (s > score || (s && s === score && p.length < pick.length)) { score = s; pick = p; }
+      });
+    });
+    if (pick) return pick;
+    var count = {}; list.forEach(function (x) { var seen = {}; x.split(SEP).forEach(function (p) { p = p.trim(); if (p.length < 2 || p.length > 30 || seen[p]) return; seen[p] = 1; count[p] = (count[p] || 0) + 1; }); });
+    var best = "", n = 0; Object.keys(count).forEach(function (k) { if (count[k] > n) { n = count[k]; best = k; } });
+    if (list.length > 1 && n >= 2) return best;
+    if (list.length === 1) { var ps = list[0].split(SEP); if (ps.length > 1) { var last = ps[ps.length - 1].trim(); if (last.length >= 2 && last.length <= 24) return last; } }
+    return nameOf(host);
+  }
+  /* a site as a round key (its logo on a raised plate, its name under it) */
+  function tile(url, title, big, onRemove, xLabel) {
+    var host = hostOf(url), w = h("div.nt-tilewrap");
+    var name = big ? trunc(title || nameOf(host), 30) : Array.isArray(title) ? siteLabel(title, host) : siteLabel([title], host);
+    var b = h("button.nt-tile" + (big ? ".big" : ""), { type: "button", title: name + " · " + url, onclick: function (e) { e.preventDefault(); if (editing && big) return; openHere(url); } },
+      [h("span.nt-plate", null, face(url)), h("span.nt-name", null, name)]);
+    b.addEventListener("auxclick", function (e) { if (e.button === 1) { e.preventDefault(); openUrl(url, { active: false }); } });
+    w.appendChild(b);
+    if (onRemove) w.appendChild(h("button.nt-x", { type: "button", title: xLabel || (big ? T("unstar") : T("hideSite")), "aria-label": (xLabel || (big ? T("unstar") : T("hideSite"))) + ": " + name, onclick: function (e) { e.preventDefault(); e.stopPropagation(); onRemove(); } }, "×"));
+    return w;
+  }
+  /* a short tile: the site's mark, its title on two lines at most, and its site or when she was there (no long, wide row) */
+  function stile(e, onRemove, xLabel, when) {
+    var host = hostOf(e.url || ""), w = h("div.nt-stilewrap");
+    var b = h("button.nt-stile", { type: "button", title: (e.title || host) + " · " + (e.url || ""), onclick: function (ev) { ev.preventDefault(); openHere(e.url); } },
+      [face(e.url), h("b", null, trunc(e.title || nameOf(host) || e.url, 70)), h("small", null, when && e.at ? ago(e.at) : host)]);
+    b.addEventListener("auxclick", function (ev) { if (ev.button === 1) { ev.preventDefault(); openUrl(e.url, { active: false }); } });
+    w.appendChild(b);
+    if (onRemove) w.appendChild(h("button.nt-x", { type: "button", title: xLabel || T("hideSite"), "aria-label": xLabel || T("hideSite"), onclick: function (ev) { ev.preventDefault(); ev.stopPropagation(); onRemove(); } }, "×"));
+    return w;
+  }
+  function chip(text, fn, icon) {
+    return h("button.nt-chip", { type: "button", onclick: function (e) { e.preventDefault(); e.stopPropagation(); fn(this, e); } }, [icon ? U.icon(icon) : null, text]);
+  }
+  /* a round way to begin: a medal with its mark, and its name beneath */
+  function way(ic, title, go2, id, cls) {
+    var c = h("button.nh-way" + (cls ? "." + cls : ""), { type: "button", title: title, onclick: function (e) { e.preventDefault(); go2(); } }, [h("span.nh-way-medal", { "aria-hidden": "true" }, ic === "clavis" ? U.icon("key") : U.icon(ic)), h("span.nh-way-t", null, title)]);
+    if (id) c.id = id;
+    return c;
+  }
+  /* the sites she visits most, over the last ninety days, her favourites' and those she put away left out */
+  function freq() {
+    var d = data(), hid = {}, by = {}, since = Date.now() - 90 * 864e5, favd = {};
+    (d.hide || []).forEach(function (x) { hid[x] = 1; }); d.favs.forEach(function (f) { favd[hostOf(f.url)] = 1; });
+    d.hist.forEach(function (e) {
+      if (!e || !e.url || e.at < since) return; var host = hostOf(e.url); if (!host || hid[host] || favd[host]) return;
+      var o = by[host] || (by[host] = { host: host, n: 0, url: e.url, title: e.title, at: 0, titles: [] }); o.n++;
+      if (o.titles.length < 20 && e.title) o.titles.push(e.title); if (e.at > o.at) { o.at = e.at; o.url = e.url; o.title = e.title; }
+    });
+    return Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return b.n - a.n || b.at - a.at; }).slice(0, 12);
+  }
+  function hideHost(host) { var d = data(), hd = (d.hide || []).slice(); if (hd.indexOf(host) < 0) hd.push(host); d.hide = hd.slice(-200); store(); paint(); }
+  /* the tabs open last time and not open now */
+  function lastLeft() { var open = {}; natives().forEach(function (tb) { open[tb.url] = 1; }); return (LAST || []).filter(function (tb) { return tb && tb.url && !open[tb.url]; }); }
+  function lastBar(left) {
+    return h("div.nt-last", null, [h("span", null, left.length === 1 ? T("lastOne") : T("lastMany", { n: left.length })),
+      h("button.key.sm.wb-wide", { type: "button", onclick: reopenLast }, T("reopenAll"))]);
+  }
+  function reopenLast() {
+    var left = lastLeft(); LAST = []; if (!left.length) { paint(); return; } var first = 0;
+    left.reduce(function (p, tb) { return p.then(function () { return openUrl(tb.url, { active: false }).then(function (id) { if (!first && id) first = id; }); }); }, Promise.resolve())
+      .then(function () { if (first) showTab(first); else paint(); });
+  }
+  /* the store's own sites (her answer: a shelf the owner fills for everyone): links only, kept in the store's settings */
+  function storeSites() { var s = E.settings && Array.isArray(E.settings.webSites) ? E.settings.webSites : []; return s.filter(function (x) { return x && safe(x.url); }).slice(0, 24); }
+  function isStoreSite(u) { return storeSites().some(function (x) { return x.url === u; }); }
+  function storeToggle(u, title) {
+    if (!B.isOwner()) return;
+    var s = storeSites().slice(), i = -1; s.forEach(function (x, j) { if (x.url === u) i = j; });
+    if (i >= 0) s.splice(i, 1); else s.push({ url: u, title: trunc(title || nameOf(hostOf(u)), 80) });
+    B.updateSettings({ webSites: s }).then(function () { say(i >= 0 ? T("storeGone") : T("storeAdded"), "good"); lastSig = ""; paint(); }, ui.failed);
+  }
+  /* the Home: a calm hall, as Clavis's and Ingenium's (Clavis build 169, which she chose). The welcome first and alone in the middle
+     (Lakay's Spiral, the day, the greeting, one line); four round ways to begin; where she left off; then the store's own sites */
+  function drawHome(wrap) {
+    var hall = h("div.nh-hall"); wrap.appendChild(hall);
+    var hero = h("div.nh-hero", null, [ui.crestKey(72, { cls: "nh-seal", title: T("home"), flourish: "burst" }), h("div.nt-day", null, dayLine()), h("h2.nh-title", null, greet()), h("p.nh-sub", null, T("hSub"))]);
+    hall.appendChild(hero);
+    var ways = h("div.nh-ways");
+    ways.appendChild(way("tabNew", T("dNew"), function () { newTab(false); }, "nh-new"));
+    ways.appendChild(engOk() ? way("clavis", "Clavis", function () { engShow(""); }, "nh-search", "clavis") : way("search", T("dWeb"), function () { focusAddr(); }, "nh-search"));
+    ways.appendChild(way("clock", T("dHist"), function () { showHistory(); }, "nh-hist"));
+    ways.appendChild(way("wbShield", T("dClear"), function () { clearSheet(); }, "nh-clear"));
+    hall.appendChild(ways);
+    if (!NATIVE) hall.appendChild(h("p.nt-none.wb-apart", null, hostable() ? T("starting") : viewer() ? T("viewer") : T("apart")));
+    var ps = h("section.nh-pick", null, h("h3.nh-pick-h", null, T("pick"))); hall.appendChild(ps);
+    var left = lastLeft(); if (left.length) ps.appendChild(lastBar(left));
+    var rowEl = h("div.nt-tiles"), seen = {}, n = 0;
+    data().hist.forEach(function (e) { if (n >= 4 || !e || !e.url || seen[e.url]) return; seen[e.url] = 1; n++; rowEl.appendChild(stile(e, null, null, true)); });
+    if (n) ps.appendChild(rowEl); else if (!left.length) ps.appendChild(h("p.nt-none", null, T("pickNone")));
+    /* her answers (17 December): the store's sites, a shelf the owner fills for everyone, and each person's own favourites, side by
+       side; then the exchange rates, through Clavis */
+    var duo = h("div.nh-duo"), ss = storeSites(), owner = B.isOwner();
+    if (ss.length || owner) {
+      var sh = h("section.nh-store", null, h("h3.nh-pick-h", null, [h("span.nh-store-mark", { "aria-hidden": "true" }, U.icon("tag")), T("store")]));
+      if (ss.length) { var shelf = h("div.nt-shelf"); ss.forEach(function (x) { shelf.appendChild(tile(x.url, x.title, true, owner ? function () { storeToggle(x.url); } : null, T("storeX"))); }); sh.appendChild(shelf); }
+      else sh.appendChild(h("p.nt-none", null, T("storeNone")));
+      duo.appendChild(sh);
+    }
+    var fv = h("section.nh-store.nh-favs", null, h("h3.nh-pick-h", null, [h("span.nh-store-mark.fav", { "aria-hidden": "true" }, U.icon("star")), T("favs")])), fl = data().favs.slice(0, 8);
+    if (fl.length) { var fs = h("div.nt-shelf"); fl.forEach(function (f) { var tl = tile(f.url, f.title, true, function () { favToggle(f.url); }); tl.classList.add("nt-fav"); fs.appendChild(tl); }); fv.appendChild(fs); }
+    else fv.appendChild(h("p.nt-none", null, T("favsNone")));
+    duo.appendChild(fv); hall.appendChild(duo);
+    hall.appendChild(fxShelf());
+  }
+  /* exchange rates, through Clavis (her answer): a pair for each of Lakay's other moneys, from the store's own. Nothing leaves this device
+     until a pair is pressed; then Clavis answers in its own tab, with the rate's date and source (the European Central Bank's
+     reference rates through Frankfurter, and, for the gourde, which the Bank does not publish, ExchangeRate-API's open rates) */
+  var CURS = ["USD", "HTG", "EUR", "CAD"];
+  function cap(x) { x = String(x || ""); return x.charAt(0).toUpperCase() + x.slice(1); }
+  function fxShelf() {
+    var base = (E.settings && E.settings.currency) || "USD"; if (CURS.indexOf(base) < 0) base = "USD";
+    var fx = h("section.nh-fx", null, [h("h3.nh-pick-h", null, [h("span.nh-store-mark.fx", { "aria-hidden": "true" }, ui.emo("💱")), T("fx")]), h("p.nh-fx-lead", null, engOk() ? T("fxLead") : T("fxNoClavis"))]);
+    var rw = h("div.nt-chips.nh-fx-row");
+    CURS.filter(function (c) { return c !== base; }).forEach(function (c) {
+      var k = chip(cap(T("fxPair", { from: T("cur." + base), to: T("cur." + c) })), function () { engShow(T("fxAsk", { from: base, to: c })); });
+      k.classList.add("nh-fx-k"); k.setAttribute("data-pair", base + c); rw.appendChild(k);
+    });
+    fx.appendChild(rw); return fx;
+  }
+  /* the New tab (Clavis's start page, as she chose it for Ingenium: "option A - the one shelf look"): the day and Customise; one
+     shelf of round keys, her favourites first and then the sites she visits most; the reading list and the tabs she closed side by
+     side, as short tiles; the privacy summary, History and Clear browsing data as small chips beneath */
+  function drawNew(wrap) {
+    var cust = chip(T("custom"), function (b) { customise(b); }); cust.classList.add("nt-custom");
+    wrap.appendChild(h("div.nt-head", null, [h("div.nt-day", null, dayLine()), h("span.nt-fill"), cust]));
+    if (privNext) wrap.appendChild(h("p.nt-none.wb-privnote", null, T("leadPriv")));
+    if (!NATIVE) wrap.appendChild(h("p.nt-none.wb-apart", null, hostable() ? T("starting") : viewer() ? T("viewer") : T("apart")));
+    var d = data(), shelf = h("div.nt-shelf"), n = 0;
+    if (shows("fav")) d.favs.slice(0, 8).forEach(function (f) { var tl = tile(f.url, f.title, true, function () { favToggle(f.url); }); tl.classList.add("nt-fav"); shelf.appendChild(tl); n++; });
+    if (shows("freq")) freq().slice(0, Math.max(0, 10 - n)).forEach(function (q) { shelf.appendChild(tile(q.url, q.titles, false, function () { hideHost(q.host); })); n++; });
+    if (n) wrap.appendChild(shelf); else if (shows("fav")) wrap.appendChild(h("p.nt-none", null, T("favsNone")));
+    var cols = h("div.nt-cols.nt-cols2");
+    if (shows("read")) {
+      var rs = sec2("read", T("read")), rg = h("div.nt-tiles"); rs.appendChild(rg); cols.appendChild(rs); var rl = d.read.slice(0, 4);
+      if (rl.length) rl.forEach(function (l) { rg.appendChild(stile(l, function () { readToggle(l.url); }, T("readX"))); }); else rs.appendChild(h("p.nt-none", null, T("noRead")));
+    }
+    if (shows("closed")) {
+      var cs = sec2("closed", T("closed")), cg = h("div.nt-tiles"); cs.appendChild(cg); cols.appendChild(cs); var sh = shut.slice(-4).reverse();
+      if (sh.length) sh.forEach(function (x) { cg.appendChild(stile(x)); }); else cs.appendChild(h("p.nt-none", null, T("closedNone")));
+      var left = lastLeft(); if (left.length) cs.appendChild(lastBar(left));
+    }
+    if (cols.children.length) wrap.appendChild(cols);
+    var ft = h("div.nt-chips");
+    if (shows("priv")) {
+      var since = Date.now() - 30 * 864e5, sites = {}; d.hist.forEach(function (e) { if (e && e.url && e.at >= since) sites[hostOf(e.url)] = 1; });
+      var pc = chip(T("privSum", { marks: cut30(), sites: Object.keys(sites).length }), function () { clearSheet(); }, "wbShield"); pc.title = T("cTitle"); ft.appendChild(pc);
+    }
+    ft.appendChild(chip(T("allHist"), function () { showHistory(); })); ft.appendChild(chip(T("cTitle"), function () { clearSheet(); })); wrap.appendChild(ft);
+  }
+  /* Customise: what the New tab shows, and the favourites bar under the address */
+  function customise(anchor) {
+    closeMenu(); menuEl = h("div.wb-menu.nt-cust", { role: "dialog", "aria-label": T("custom") });
+    var d = data(), u0 = d.ui || (d.ui = {}), items = [["fav", T("favs")], ["freq", T("freq")], ["read", T("read")], ["priv", T("priv")], ["closed", T("closed")]];
+    items.forEach(function (it) {
+      var c = h("input", { type: "checkbox" }); c.checked = shows(it[0]);
+      c.addEventListener("change", function () { var s = Object.assign({}, u0.show || {}); s[it[0]] = c.checked; u0.show = s; store(); paint(); });
+      menuEl.appendChild(h("label.nt-ck", null, [c, h("span", null, it[1])]));
+    });
+    menuEl.appendChild(h("hr.wb-sep"));
+    var fb = h("input", { type: "checkbox" }); fb.checked = u0.favBar !== false;
+    fb.addEventListener("change", function () { u0.favBar = fb.checked; store(); paint(); });
+    menuEl.appendChild(h("label.nt-ck", null, [fb, h("span", null, T("favBar"))]));
+    var r = anchor.getBoundingClientRect(); place(r.right, r.bottom + 6, true);
+  }
+  /* the favourites bar under the address: with no favourite yet it does not stand (nothing empty is shown) */
+  var fbSig = "";
+  function renderFavBar() {
+    if (!R.favbar) return; var d = data(), on = (d.ui || {}).favBar !== false && d.favs.length > 0;
+    var k = on ? JSON.stringify(d.favs.map(function (f) { return [f.url, f.title]; })) + Object.keys(ICONS).length : "";
+    if (k === fbSig && R.favbar.hidden === !on) return; fbSig = k; R.favbar.hidden = !on; U.clear(R.favbar); if (!on) { layout(); return; }
+    d.favs.slice(0, 40).forEach(function (f) {
+      var b = h("button.wb-fb", { type: "button", title: (f.title || hostOf(f.url)) + " · " + f.url, onclick: function () { openHere(f.url); } }, [face(f.url), h("span", null, trunc(f.title || nameOf(hostOf(f.url)), 28))]);
+      b.addEventListener("auxclick", function (e) { if (e.button === 1) { e.preventDefault(); openUrl(f.url, { active: false }); } });
+      R.favbar.appendChild(b);
+    });
+    layout();
+  }
+  function site(url, title) {
+    var host = hostOf(url);
+    var b = h("button.wb-site", { type: "button", title: (title || host) + " · " + url, onclick: function () { openUrl(url, {}); } }, [face(url), h("span.wb-sn", null, [trunc(title || host, 40), h("small", null, host)])]);
+    b.addEventListener("auxclick", function (e) { if (e.button === 1) { e.preventDefault(); openUrl(url, { active: false }); } });
+    return b;
+  }
+
+  /* ---------- the history ----------
+     Each person's own, sealed. Her answer (17 December): "I want the option to see the histories built in as well". The owner chooses
+     in Settings, The browser, what may be seen of each person's browsing: nothing (the default), the sites, or every page; each person
+     is told on their own History page. The owner then picks whose history to read; it is the one kept on this device. */
+  var HQ = "", WHO = "", HSEQ = 0;
+  function see() { var v = E.settings && E.settings.webSee; return v === "sites" || v === "pages" ? v : "none"; }
+  function people() {
+    var st = null; try { st = B.state(); } catch (e) { st = null; } var us = st && st.users ? st.users : {}, me = B.user ? B.user.id : "";
+    return Object.keys(us).map(function (k) { return us[k]; }).filter(function (u) { return u && u.id !== me && u.role !== "owner" && u.active !== false; })
+      .sort(function (a, b) { return String(a.name || "").localeCompare(String(b.name || "")); });
+  }
+  function whoName() { var u = people().filter(function (x) { return x.id === WHO; })[0]; return u ? String(u.name || "") : ""; }
+  function drawHist() {
+    U.clear(histEl); var owner = B.isOwner(), mode = see(); if (!owner || mode === "none") WHO = "";
+    var q = h("input.wb-hq", { type: "search", placeholder: T("histPh"), "aria-label": T("histPh") }); q.value = HQ;
+    q.addEventListener("input", function () { HQ = q.value; listHist(); }); q.addEventListener("keydown", function (e) { e.stopPropagation(); });
+    var head = [h("h2", null, T("mHist"))], ps = owner && mode !== "none" ? people() : [];
+    if (ps.length) {
+      var pick = ui.select([["", T("yours")]].concat(ps.map(function (u) { return [u.id, String(u.name || "")]; })), WHO, { "aria-label": T("whose"), id: "wbWhose" });
+      pick.addEventListener("change", function () { WHO = pick.value || ""; drawHist(); });
+      head.push(h("label.wb-whose", null, [h("span", null, T("whose")), pick]));
+    }
+    head.push(q);
+    if (!WHO) head.push(h("button.key.sm.wb-wide", { type: "button", onclick: function () { clearSheet(); } }, T("mClear")));
+    histEl.appendChild(h("div.wb-hh", null, head));
+    /* each person is told what the owner may see of it (never the owner, who chose it) */
+    if (!owner && mode !== "none") histEl.appendChild(h("p.wb-seen", null, [U.icon("shield"), h("span", null, mode === "sites" ? T("seenSites") : T("seenPages"))]));
+    histEl.appendChild(h("div.wb-hlist")); listHist();
+  }
+  function listHist() {
+    var box = histEl.querySelector(".wb-hlist"); if (!box) return; var n = ++HSEQ;
+    if (!WHO) { histRows(box, data().hist, true); return; }
+    U.clear(box); box.appendChild(h("p.wb-empty", null, "…"));
+    var nm = whoName(), mode = see();
+    (B.webOf ? B.webOf(WHO) : Promise.resolve(null)).then(function (rec) {
+      if (n !== HSEQ) return; var hs = rec && Array.isArray(rec.hist) ? rec.hist : [];
+      if (mode === "sites") histSites(box, hs, nm); else histRows(box, hs, false, nm);
+    }, function () { if (n === HSEQ) { U.clear(box); box.appendChild(h("p.wb-empty", null, T("othersNone", { name: nm }))); } });
+  }
+  function histRows(box, all, mine, nm) {
+    U.clear(box);
+    var q = HQ.trim().toLowerCase(), rows = all.filter(function (e) { return e && e.url && (!q || (String(e.title || "") + " " + e.url).toLowerCase().indexOf(q) >= 0); }).slice(0, 400);
+    if (!rows.length) { box.appendChild(h("p.wb-empty", null, mine ? T("histNone") : T("othersNone", { name: nm || "" }))); return; }
+    var day = "";
+    rows.forEach(function (e) {
+      var d = new Date(e.at), k = d.toDateString();
+      if (k !== day) { day = k; box.appendChild(h("div.wb-day", null, E.fmtDate(d, "long"))); }
+      var cells = [site(e.url, e.title), h("time", null, E.fmtTime(d))];
+      if (mine) cells.push(h("button.wb-x", { type: "button", title: T("histGone"), "aria-label": T("histGone"), onclick: function () { var hs = data().hist, i = hs.indexOf(e); if (i >= 0) { hs.splice(i, 1); store(); listHist(); } } }, U.icon("x")));
+      box.appendChild(h("div.wb-hr", null, cells));
+    });
+  }
+  /* the owner's view when only the sites may be seen: each site once, how often and when last, never a page */
+  function histSites(box, all, nm) {
+    U.clear(box);
+    var by = {}, q = HQ.trim().toLowerCase();
+    all.forEach(function (e) { if (!e || !e.url) return; var host = hostOf(e.url); if (!host) return; var o = by[host] || (by[host] = { host: host, n: 0, at: 0 }); o.n++; if (e.at > o.at) o.at = e.at; });
+    var rows = Object.keys(by).map(function (k) { return by[k]; }).filter(function (o) { return !q || o.host.indexOf(q) >= 0; }).sort(function (a, b) { return b.at - a.at; }).slice(0, 400);
+    if (!rows.length) { box.appendChild(h("p.wb-empty", null, T("othersNone", { name: nm || "" }))); return; }
+    rows.forEach(function (o) {
+      var u = "https://" + o.host + "/";
+      box.appendChild(h("div.wb-hr.wb-hsite", null, [h("button.wb-site", { type: "button", title: o.host, onclick: function () { openUrl(u, {}); } }, [face(u), h("span.wb-sn", null, [o.host, h("small", null, (o.n === 1 ? T("visits1") : T("visitsN", { n: o.n })) + " · " + T("lastSeen", { d: E.fmtDate(new Date(o.at), "long") }))])])]));
+    });
+  }
+  function showHistory() { if (!sec) return; VIEW = "history"; hideTab(); paint(); if (!VIS) ui.go("web"); }
+
+  /* ---------- going somewhere ----------
+     An address opens in the tab it was typed in (a site's, or a New tab, which it becomes); words are searched in Clavis's own tab
+     where Clavis is carried, else on DuckDuckGo; a private tab's words go to DuckDuckGo in a private tab, which keeps nothing */
+  function goTo(v) {
+    var a = asAddress(v), c = cur(), priv = !!(c && c.private && c.internal !== "home");
+    if (!a) {
+      var q = String(v || "").trim(); if (!q) return;
+      if (engOk() && !priv) { var nt = c && c.internal === "newtab" ? c.id : 0; engShow(q); if (nt) dropInt(nt); addr.blur(); return; }
+      a = searchUrl(q);
+    }
+    if (NATIVE && c && !c.internal && VIEW === "site" && !isEng(c)) { a = clean(a, c.private); upsert({ id: c.id, url: a, loading: true, err: "" }); call("load", c.id, a); saveSession(); paint(); addr.blur(); return; }
+    openUrl(a, { private: priv, replace: c && c.internal === "newtab" ? c.id : 0 }); addr.blur();
+  }
+  function openHere(u) {
+    var c = cur(); if (!safe(u)) return;
+    if (NATIVE && c && !c.internal && VIEW === "site" && !isEng(c)) { var cu = clean(safe(u), c.private); upsert({ id: c.id, url: cu, loading: true, err: "" }); call("load", c.id, cu); saveSession(); paint(); return; }
+    openUrl(u, { private: !!(c && c.private && c.internal === "newtab"), replace: c && c.internal === "newtab" ? c.id : 0 });
+  }
+  function openUrl(u, o) {
+    o = o || {}; u = o.raw ? u : safe(u); if (!u) { say(T("refused"), "warn"); return Promise.resolve(0); } var rec = o.__rec || recOpen(u);
+    if (!NATIVE) { o.__rec = rec; return hello().then(function (ok) { if (ok) return openUrl(u, o); rec.apart = true; apart(o.raw ? u : clean(u, o.private || privNext), o.private || privNext); return 0; }); }
+    var priv = !!o.private && !!FEAT.private; if (!o.raw) u = clean(u, priv);
+    return call("open", u, o.active !== false, priv).then(function (id) {
+      rec.t1 = Date.now(); rec.id = id || 0; if (!id) { rec.err = "the tab host refused it"; say(T("refused"), "warn"); return 0; }
+      var at = -1, r = o.replace ? byId(o.replace) : null; if (r && r.internal === "newtab") { at = list.indexOf(r); list.splice(at, 1); }
+      var tb = upsert({ id: id, url: u, loading: true, private: priv }); if (at >= 0) { list.splice(list.indexOf(tb), 1); list.splice(Math.min(at, list.length), 0, tb); }
+      if (o.active !== false) { active = id; VIEW = "site"; privNext = false; call("show", id); }
+      saveSession(); paint(); return id;
+    });
+  }
+  /* where there is no tab host: the phone's own browser view over Lakay, else a new tab of the device's own browser */
+  function apart(u, priv) {
+    if (!priv && !privNext) remember({ url: u, title: hostOf(u) });
+    var v = viewer(); if (v) { try { if (v(u)) return; } catch (e) { } }
+    try { W.open(u, "_blank", "noopener"); } catch (e) { }
+  }
+  function apartOnly(u) { if (NATIVE) { call("outside", u); return; } try { W.open(u, "_blank", "noopener"); } catch (e) { } }
+  function showTab(id) {
+    var tb = byId(id); if (!tb) return; active = id; closeFind();
+    if (tb.internal) { VIEW = tb.internal; privNext = tb.internal === "newtab" && !!tb.private; hideTab(); paint(); setTimeout(focusAddr, 30); return; }
+    VIEW = "site"; privNext = false; call("show", id); paint();
+  }
+  function hideTab() { if (NATIVE) call("show", 0); setLowered(false); }
+  function home() { showTab(addInt("home").id); }
+  function newTab(priv) { var p = !!priv && (NATIVE ? !!FEAT.private : false); if (priv && !p && NATIVE) say(T("privOff"), "warn"); showTab(addInt("newtab", p).id); }
+  function dropInt(id) { var tb = byId(id); if (!tb || !tb.internal || tb.internal === "home") return; list.splice(list.indexOf(tb), 1); if (active === id) fallback(); paint(); }
+  function closeTab(id) {
+    var tb = byId(id); if (!tb) return; var i = list.indexOf(tb); list.splice(i, 1);
+    if (!tb.internal && tb.url && !tb.private && !isEng(tb)) { shut.push({ url: tb.url, title: tb.title }); if (shut.length > 25) shut.shift(); }
+    if (isEng(tb)) ENGTAB = 0;
+    var was = active === id;
+    if (was) { var n = list[i] || list[i - 1] || null; if (!n) fallback(); else { active = n.id; VIEW = n.internal || "site"; privNext = n.internal === "newtab" && !!n.private; } }
+    var c = cur(), show = VIEW === "site" && c && !c.internal ? c.id : 0;
+    if (!tb.internal) call("close", id, show); else if (was && show) call("show", show);
+    if (!tb.internal) saveSession(); paint();
+  }
+  function reopen() { var s = shut.pop(); if (s) openUrl(s.url, {}); else paint(); }
+  function nav(what) { var c = cur(); if (!c || VIEW !== "site") return; call("go", c.id, what); }
+  function cycle(d) { if (!list.length) return; var i = list.indexOf(cur()); var n = list[(i + d + list.length) % list.length]; if (n) showTab(n.id); }
+  function focusAddr() { if (addr && addr.offsetParent) { addr.focus(); try { addr.select(); } catch (e) { } } }
+  function zoom(how) { var c = cur(); if (!c || VIEW !== "site") return; call("zoom", c.id, how).then(function (z) { if (typeof z === "number" && z > 0) { c.zoom = z; renderRow(); } }); }
+  function printPage() { var c = cur(); if (c && VIEW === "site") call("print", c.id); }
+  function copyLink(u) {
+    if (!u) return;
+    if (E.clip && typeof E.clip.write === "function") { Promise.resolve(E.clip.write(u)).then(function (ok) { say(ok === false ? T("notCopied") : T("copied"), ok === false ? "warn" : "good"); }, function () { say(T("notCopied"), "warn"); }); return; }
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(u).then(function () { say(T("copied"), "good"); }, function () { say(T("notCopied"), "warn"); }); return; } } catch (e) { }
+    say(T("notCopied"), "warn");
+  }
+
+  /* ---------- find on the page ---------- */
+  var findIn = null, findN = null, findQ = "";
+  function find() {
+    var c = cur(); if (!c || VIEW !== "site" || !NATIVE) return;
+    if (!findEl.hidden && findIn) { findIn.focus(); findIn.select(); return; } U.clear(findEl);
+    findIn = h("input.wb-in", { type: "search", spellcheck: "false", placeholder: T("mFind"), "aria-label": T("mFind") });
+    findN = h("span.wb-fn", { "aria-live": "polite" });
+    var run = function (back) {
+      var tt = cur(), q = findIn.value; if (!tt) return; findQ = q;
+      if (!q) { findN.textContent = ""; findEl.classList.remove("none"); call("find", tt.id, "", false); return; }
+      call("find", tt.id, q, !!back).then(function (r) {
+        if (findQ !== q) return; var n = r && typeof r.count === "number" ? r.count : -1; findEl.classList.toggle("none", n === 0);
+        findN.textContent = n < 0 ? "" : n === 0 ? T("fNone") : n === 1 ? T("fOne") : T("fMany", { n: n });
+      });
+    };
+    var tm = 0;
+    findIn.addEventListener("input", function () { clearTimeout(tm); tm = setTimeout(function () { run(false); }, 180); });
+    findIn.addEventListener("keydown", function (e) { e.stopPropagation(); if (e.key === "Enter") { e.preventDefault(); run(e.shiftKey); } else if (e.key === "Escape") { e.preventDefault(); closeFind(); } });
+    findEl.appendChild(h("div.wb-addr", null, findIn)); findEl.appendChild(findN);
+    findEl.appendChild(key("wbUp", T("fPrev"), function () { run(true); })); findEl.appendChild(key("chevron", T("fNext"), function () { run(false); }));
+    findEl.appendChild(key("x", T("fClose"), closeFind)); findEl.hidden = false; layout(); setTimeout(function () { findIn.focus(); }, 20);
+  }
+  function closeFind() { if (!findEl || findEl.hidden) return; findEl.hidden = true; U.clear(findEl); var c = cur(); if (c && !c.internal && NATIVE) call("find", c.id, "", false); layout(); }
+
+  /* ---------- menus and the sheet: drawn on the body, over the site (cut out of it on Windows, floating on the Mac) ---------- */
+  var menuEl = null, veil = null;
+  function closeMenu() { if (menuEl) { menuEl.remove(); menuEl = null; } if (veil) { veil.remove(); veil = null; } D.removeEventListener("pointerdown", outside, true); D.removeEventListener("keydown", menuKeys, true); check(); }
+  function outside(e) { if (menuEl && !menuEl.contains(e.target) && !(veil && e.target === veil)) closeMenu(); }
+  function menuKeys(e) {
+    if (!menuEl || (e.key === "Escape" && D.querySelector(".sel-pop"))) return; var it = [].slice.call(menuEl.querySelectorAll("button:not([disabled]),input")), i = it.indexOf(D.activeElement);
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeMenu(); }
+    else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && menuEl.getAttribute("role") === "menu") { e.preventDefault(); var j = (i + (e.key === "ArrowDown" ? 1 : -1) + it.length) % it.length; if (it[j]) it[j].focus(); }
+  }
+  function item(text, fn, off, kbd) {
+    var b = h("button.wb-mi", { type: "button", role: "menuitem", onclick: function () { closeMenu(); fn(); } }, [h("span", null, text), kbd ? h("kbd", null, kbd) : null]);
+    if (off) b.disabled = true; return b;
+  }
+  function place(x, y, right) {
+    D.body.appendChild(menuEl); var r = menuEl.getBoundingClientRect(), vw = innerWidth, vh = innerHeight, left = right ? x - r.width : x;
+    menuEl.style.left = Math.max(6, Math.min(left, vw - r.width - 6)) + "px"; menuEl.style.top = Math.max(6, Math.min(y, vh - r.height - 6)) + "px";
+    setTimeout(function () { D.addEventListener("pointerdown", outside, true); D.addEventListener("keydown", menuKeys, true); var f = menuEl && menuEl.querySelector("button:not([disabled])"); if (f) f.focus(); }, 0);
+    check();
+  }
+  function moreMenu(b) {
+    closeMenu(); var c = cur(), st = VIEW === "site" && !!c && !isEng(c), sitev = VIEW === "site" && !!c, m = mac() ? "⌘" : "Ctrl ";
+    menuEl = h("div.wb-menu", { role: "menu", "aria-label": T("more") });
+    if (engOk()) { menuEl.appendChild(item(T("engTip"), function () { engShow(""); })); menuEl.appendChild(h("hr.wb-sep")); }
+    [item(T("mFind"), find, !sitev || !NATIVE, m + "F"), item(T("mPrint"), printPage, !sitev || !NATIVE || FEAT.print === false, m + "P"), h("hr.wb-sep"),
+      item(T("zIn"), function () { zoom("zoomin"); }, !sitev || !NATIVE, m + "+"), item(T("zOut"), function () { zoom("zoomout"); }, !sitev || !NATIVE, m + "−"), item(T("z0"), function () { zoom("zoom0"); }, !sitev || !NATIVE, m + "0"),
+      h("hr.wb-sep"), item(T("mPriv"), function () { newTab(true); }, !NATIVE || !FEAT.private, mac() ? "⇧⌘N" : "Ctrl Shift N"), h("hr.wb-sep"),
+      item(T("mHist"), showHistory, false, mac() ? "⌘Y" : "Ctrl H"), item(T("mClear"), clearSheet, false, mac() ? "⇧⌘⌫" : "Ctrl Shift Del"), h("hr.wb-sep"),
+      item(st && isRead(c.url) ? T("readOut") : T("readAdd"), function () { if (c && c.url) { var was = isRead(c.url); readToggle(c.url, c.title); say(was ? T("readGone") : T("readAdded"), "good"); } }, !st || !!(c && c.private)),
+      item(T("mCopy"), function () { copyLink(c && c.url); }, !st), item(T("mOut"), function () { if (c && c.url) apartOnly(c.url); }, !st)].forEach(function (e) { menuEl.appendChild(e); });
+    /* Lakay's own: the owner keeps a page among the store's sites, for everyone */
+    if (B.isOwner()) menuEl.appendChild(item(st && isStoreSite(c.url) ? T("storeOut") : T("storeAdd"), function () { if (c && c.url) storeToggle(c.url, c.title); }, !st || !!(c && c.private)));
+    /* with Lakay's capsule out of view, what she reaches for while reading: the notes, Day or Night, and the way back */
+    menuEl.appendChild(h("hr.wb-sep"));
+    var rn = D.getElementById("rail-notes"); if (rn) menuEl.appendChild(item(t("rail.notes"), function () { rn.click(); }));
+    menuEl.appendChild(item(night() ? T("mDay") : T("mNight"), function () { U.prefSet("theme", night() ? "day" : "night"); ui.applyLook(); ui.refreshTop(); sound("lamp"); }));
+    menuEl.appendChild(item(backTip(), toApp));
+    var r = b.getBoundingClientRect(); place(r.right, r.bottom + 6, true);
+  }
+  /* the downloads (Clavis's list, its own words): the last twelve files, each with how it went, then the Downloads folder */
+  function dlMenu(b) {
+    closeMenu(); menuEl = h("div.wb-menu.wb-dlmenu", { role: "menu", "aria-label": T("dls") });
+    var rows = DLS.slice().reverse().slice(0, 12);
+    if (!rows.length) menuEl.appendChild(h("p.wb-dl-none", null, T("dlNone")));
+    rows.forEach(function (d) { menuEl.appendChild(h("div.wb-dl-row" + (d.state === "failed" ? ".bad" : ""), null, [h("b", null, d.name), h("small", null, d.state === "done" ? T("dlSaved") : d.state === "failed" ? T("dlFailed") : T("dlGoing"))])); });
+    menuEl.appendChild(h("hr.wb-sep")); menuEl.appendChild(item(T("dlFolder"), function () { call("folder"); }, !NATIVE));
+    var r = b.getBoundingClientRect(); place(r.right, r.bottom + 6, true);
+  }
+  function tabMenu(id, x, y) {
+    var tb = byId(id); if (!tb) return; closeMenu(); var i = list.indexOf(tb), right = list.slice(i + 1), eng = isEng(tb);
+    menuEl = h("div.wb-menu", { role: "menu", "aria-label": label(tb) });
+    [item(T("reload"), function () { call("go", tb.id, "reload"); }), item(T("tDup"), function () { openUrl(tb.url, { private: tb.private }); }, !tb.url || eng), item(T("mCopy"), function () { copyLink(tb.url); }, !tb.url || eng), h("hr.wb-sep"),
+      item(t("close"), function () { closeTab(tb.id); }), item(T("tOthers"), function () { list.filter(function (o) { return o.id !== tb.id; }).forEach(function (o) { closeTab(o.id); }); }, list.length < 2),
+      item(T("tRight"), function () { right.forEach(function (o) { closeTab(o.id); }); }, !right.length), item(T("tReopen"), reopen, !shut.length)].forEach(function (e) { menuEl.appendChild(e); });
+    place(x, y, false);
+  }
+  function clearSheet() {
+    closeMenu(); veil = h("div.wb-veil", { onclick: closeMenu }); D.body.appendChild(veil);
+    menuEl = h("div.wb-menu.wb-sheet", { role: "dialog", "aria-modal": "true", "aria-label": T("cTitle") }, [h("h3", null, T("cTitle")), h("p", null, T("cLead"))]);
+    var c1 = h("input", { type: "checkbox" }); c1.checked = true;
+    var rg = ui.select([["hour", T("cHour")], ["day", T("cDay")], ["week", T("cWeek")], ["all", T("cAll")]], "hour", { "aria-label": T("cHist") });
+    menuEl.appendChild(h("label", null, [c1, h("span", null, T("cHist")), rg]));
+    var c2 = h("input", { type: "checkbox" }); c2.checked = NATIVE; c2.disabled = !NATIVE; menuEl.appendChild(h("label", null, [c2, h("span", null, T("cCookies"))]));
+    var c3 = h("input", { type: "checkbox" }); c3.checked = NATIVE; c3.disabled = !NATIVE; menuEl.appendChild(h("label", null, [c3, h("span", null, T("cCache"))]));
+    var go2 = h("button.key.sm.primary.wb-wide", { type: "button", onclick: function () {
+      var span = { hour: 36e5, day: 864e5, week: 7 * 864e5 }[rg.value], since = span ? Date.now() - span : 0, jobs = [];
+      if (c1.checked) { var d = data(); d.hist = d.hist.filter(function (e) { return since && e.at < since; }); store(); }
+      if (NATIVE && (c2.checked || c3.checked)) jobs.push(call("clear", { cookies: c2.checked, cache: c3.checked }));
+      Promise.all(jobs).then(function () { closeMenu(); say(T("cDone"), "good"); lastSig = ""; paint(); });
+    } }, T("cGo"));
+    menuEl.appendChild(h("div.wb-sk", null, [h("button.key.sm.wb-wide", { type: "button", onclick: closeMenu }, t("cancel")), go2]));
+    D.body.appendChild(menuEl);
+    setTimeout(function () { D.addEventListener("keydown", menuKeys, true); go2.focus(); }, 0); check();
+  }
+
+  /* ---------- each person's own: sealed in the books (04-books.js, B.webData), on this device only ---------- */
+  var EMPTY = null, LAST = null;
+  function data() {
+    var d = null; try { d = B.isOpen ? B.webData() : null; } catch (e) { d = null; }
+    if (!d) { if (!EMPTY) EMPTY = { hist: [], favs: [], read: [], hide: [], ui: {}, priv: {}, last: [] }; return EMPTY; }
+    if (!Array.isArray(d.hist)) d.hist = []; if (!Array.isArray(d.favs)) d.favs = []; if (!Array.isArray(d.read)) d.read = []; if (!Array.isArray(d.hide)) d.hide = [];
+    if (!d.ui || typeof d.ui !== "object") d.ui = {}; if (!d.priv || typeof d.priv !== "object") d.priv = {}; if (!Array.isArray(d.last)) d.last = [];
+    if (LAST === null) LAST = d.last.slice(0, 40);
+    return d;
+  }
+  function store() {
+    var d = data(); if (d === EMPTY) return;
+    if (d.hist.length > 1500) d.hist.length = 1500; if (d.favs.length > 300) d.favs.length = 300; if (d.read.length > 300) d.read.length = 300; if (d.hide.length > 200) d.hide = d.hide.slice(-200); if (d.last.length > 40) d.last.length = 40;
+    try { B.saveWeb(); } catch (e) { }
+  }
+  function remember(e) {
+    if (!e || !/^https?:\/\//i.test(e.url || "") || clavisUrl(e.url)) return; var d = data(), hs = d.hist, now = Date.now();
+    if (hs[0] && hs[0].url === e.url && now - hs[0].at < 30 * 60e3) { if (e.title && hs[0].title !== e.title) { hs[0].title = e.title; store(); } return; }
+    hs.unshift({ url: e.url, title: trunc(e.title || hostOf(e.url), 160), at: now }); store();
+  }
+  function isFav(u) { return data().favs.some(function (f) { return f.url === u; }); }
+  function favToggle(u, title) {
+    var d = data(), i = -1; d.favs.forEach(function (f, j) { if (f.url === u) i = j; });
+    if (i >= 0) d.favs.splice(i, 1); else d.favs.unshift({ url: u, title: trunc(title || hostOf(u), 120), at: Date.now() });
+    store(); renderRow(); renderFavBar(); if (VIEW !== "site") renderView();
+  }
+  function isRead(u) { return data().read.some(function (f) { return f.url === u; }); }
+  function readToggle(u, title) {
+    var d = data(), i = -1; d.read.forEach(function (f, j) { if (f.url === u) i = j; });
+    if (i >= 0) d.read.splice(i, 1); else d.read.unshift({ url: u, title: trunc(title || hostOf(u), 160), at: Date.now() });
+    store(); if (VIEW !== "site") renderView();
+  }
+  function dayKey(at) { var d = new Date(at || Date.now()); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function countMark(n) { var d = data(); if (d === EMPTY) return; var k = dayKey(), p = d.priv; p[k] = (p[k] || 0) + (n || 1); var ks = Object.keys(p); if (ks.length > 40) ks.slice(0, ks.length - 40).forEach(function (x) { delete p[x]; }); store(); }
+  function cut30() { var n = 0, since = Date.now() - 31 * 864e5, p = data().priv || {}; Object.keys(p).forEach(function (k) { var a = k.split("-"); if (new Date(+a[0], +a[1] - 1, +a[2]).getTime() >= since) n += +p[k] || 0; }); return n; }
+  /* the tabs open, kept (never a private one, never Clavis's) so Home and the New tab can offer them again the next time */
+  var ssT = 0;
+  function saveSession() {
+    clearTimeout(ssT); ssT = setTimeout(function () {
+      var d = data(); if (d === EMPTY) return;
+      var n = natives().filter(function (tb) { return !tb.private && !isEng(tb) && /^https?:\/\//i.test(tb.url || ""); }).map(function (tb) { return { url: tb.url, title: trunc(tb.title || "", 140) }; }).slice(0, 40);
+      if (JSON.stringify(n) === JSON.stringify(d.last || [])) return; d.last = n; store();
+    }, 800);
+  }
+
+  /* ---------- where the site lies: the view's own place, told to the program (the screen's true pixels counted) ---------- */
+  var layT = 0, lastSent = "", LASTRECT = null;
+  function ratio() { try { return W.devicePixelRatio || 1; } catch (e) { return 1; } }
+  function whole() { if (!hole) return false; var r = hole.getBoundingClientRect(); return r.top >= -2 && r.bottom <= innerHeight + 2 && r.height > 40 && r.width > 40; }
+  function overLive() { return !!(FEAT.float || FEAT.cut); }
+  function layout() {
+    if (layT) return;
+    layT = requestAnimationFrame(function () {
+      layT = 0; if (!frame()) { lastSent = ""; ground(false); if (VIS) unwatch(); return; }
+      var r = hole.getBoundingClientRect(), rect = { x: Math.round(r.left), y: Math.round(r.top), w: Math.max(0, Math.round(r.width)), h: Math.max(0, Math.round(r.height)), dpr: ratio() };
+      LASTRECT = rect; var k = JSON.stringify(rect);
+      if (whole() && k !== lastSent) { lastSent = k; call("layout", rect); }
+      ground(!!FEAT.float && whole()); watch(); check();
+    });
+  }
+  /* the Mac: the page clear where the site shows; its ground painted everywhere else */
+  var groundEl = null;
+  function ground(on) {
+    var hr = D.documentElement; if (!on) { if (hr.classList.contains("wb-clear")) hr.classList.remove("wb-clear"); return; }
+    if (!groundEl || !groundEl.isConnected) { groundEl = h("div#wbGround", { "aria-hidden": "true" }); D.body.insertBefore(groundEl, D.body.firstChild); }
+    if (!hr.classList.contains("wb-clear")) {
+      var cs = getComputedStyle(D.body); groundEl.style.backgroundColor = cs.backgroundColor; groundEl.style.backgroundImage = cs.backgroundImage;
+      groundEl.style.backgroundSize = cs.backgroundSize; groundEl.style.backgroundPosition = cs.backgroundPosition; hr.classList.add("wb-clear");
+    }
+    var r = hole.getBoundingClientRect(), L = Math.round(r.left) + "px", Tp = Math.round(r.top) + "px", Rr = Math.round(r.right) + "px", Bm = Math.round(r.bottom) + "px";
+    groundEl.style.clipPath = "polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0," + L + " " + Tp + "," + Rr + " " + Tp + "," + Rr + " " + Bm + "," + L + " " + Bm + "," + L + " " + Tp + ")";
+  }
+  /* the body's ground is read with its fade held, so the page clear over the site never shows mid fade (Ingenium 8.30) */
+  function reground() {
+    var hr = D.documentElement, b = D.body; if (!hr.classList.contains("wb-clear") || !b) return;
+    var tv = b.style.getPropertyValue("transition"), tp = b.style.getPropertyPriority("transition"); b.style.setProperty("transition", "none", "important");
+    hr.classList.remove("wb-clear"); ground(true); void getComputedStyle(b).backgroundColor;
+    if (tv) b.style.setProperty("transition", tv, tp); else b.style.removeProperty("transition");
+  }
+
+  /* ---------- what stands over the site ----------
+     Lakay's floating parts (the side rail and its panels, the notes, the calculator, the round keys, dialogs, menus, messages):
+     the Mac passes the pointer to the site everywhere else under its clear page; Windows cuts each part out of the site's window.
+     The site is set aside under its still picture only under a sheet over all of it (a dialog), or while its place is not whole. */
+  var SKIP = { wbGround: 1, "name-tip": 1 };
+  function shown(e) {
+    try {
+      if (!e.getClientRects().length) return false; var s = getComputedStyle(e); if (s.display === "none" || s.visibility === "hidden") return false;
+      if (parseFloat(s.opacity) < 0.05 && !(e.getAnimations && e.getAnimations().length)) return false; return true;
+    } catch (x) { return false; }
+  }
+  function hits(e, hr) { if (!shown(e)) return false; var r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 && r.right > hr.left + 2 && r.left < hr.right - 2 && r.bottom > hr.top + 2 && r.top < hr.bottom - 2; }
+  /* a part counts by what of it takes the pointer: a layer that lets the pointer through (the notes' own) counts by the notes in
+     it; a holder with no size of its own (the rail's) by the keys it holds */
+  function take(e, hr, out, depth) {
+    var st; try { st = getComputedStyle(e); } catch (x) { return; } if (st.display === "none" || st.visibility === "hidden") return;
+    if (SKIP[e.id]) return;
+    if (st.pointerEvents !== "none") { var r = e.getBoundingClientRect(); if (r.width > 1 && r.height > 1) { if (hits(e, hr)) out.push(e); return; } }
+    if (depth > 8) return; for (var j = 0; j < e.children.length; j++) take(e.children[j], hr, out, depth + 1);
+  }
+  function siteBox() { var r = hole.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height }; }
+  function covers() {
+    var out = []; if (!hole) return out; var hr = siteBox();
+    function walk(kids) {
+      for (var i = 0; i < kids.length; i++) {
+        var e = kids[i], tg = e.tagName;
+        if (tg === "SCRIPT" || tg === "STYLE" || tg === "LINK" || tg === "TEMPLATE" || tg === "NOSCRIPT" || SKIP[e.id]) continue;
+        if (e.id === "app") { walk([].filter.call(e.children, function (c) { return !c.classList.contains("shell") && c.id !== "topCluster"; })); continue; }
+        take(e, hr, out, 0);
+      }
+    }
+    walk(D.body.children);
+    return out;
+  }
+  var lowered = false;
+  function setLowered(on) {
+    if (on === lowered) return; lowered = on; if (!hole) return;
+    if (on) { hole.classList.add("lowered"); call("rest", true); }
+    else call("rest", false).then(function () { setTimeout(function () { if (!lowered) { hole.classList.remove("lowered"); snap.removeAttribute("src"); } }, 80); });
+  }
+  var solidT = 0, lastSolid = "";
+  /* the radius of a part's corners, so Windows cuts a round key round; a small key with no plate of its own (an emoji alone) is cut
+     round about it */
+  function corner(e, r) {
+    try {
+      var st = getComputedStyle(e), c = st.borderTopLeftRadius || "0", v = parseFloat(c) || 0; if (/%/.test(c)) v = Math.min(r.width, r.height) * v / 100;
+      if (v < 1 && r.width <= 72 && r.height <= 72 && /rgba\(0, 0, 0, 0\)|transparent/.test(st.backgroundColor)) v = Math.min(r.width, r.height) / 2;
+      return Math.max(0, Math.min(v, r.width / 2, r.height / 2));
+    } catch (x) { return 0; }
+  }
+  function solids() {
+    var vw = innerWidth, vh = innerHeight, modal = false, hr = siteBox();
+    var rects = covers().map(function (e) {
+      var r = e.getBoundingClientRect();
+      if (r.left <= hr.left + 2 && r.top <= hr.top + 2 && r.right >= hr.right - 2 && r.bottom >= hr.bottom - 2) modal = true;
+      return [Math.floor(r.left), Math.floor(r.top), Math.ceil(r.width), Math.ceil(r.height), Math.round(corner(e, r))];
+    });
+    if (modal) rects = [[0, 0, Math.ceil(vw), Math.ceil(vh), 0]];
+    return { rects: rects.slice(0, 64), modal: modal };
+  }
+  var mo = null, pend = 0, later = 0, tick = 0;
+  function sendSolid() { if (!frame()) return; var s = solids(), k = JSON.stringify(s); if (k !== lastSolid) { lastSolid = k; call("solid", s); } setLowered(!!s.modal || !whole()); }
+  function check() {
+    if (!frame()) return;
+    if (overLive()) { if (!solidT) solidT = requestAnimationFrame(function () { solidT = 0; sendSolid(); }); clearTimeout(later); later = setTimeout(sendSolid, 300); return; }
+    /* a host that can neither float the page nor cut it (none of the family's today): the site rests under anything over it */
+    if (!pend) pend = requestAnimationFrame(function () { pend = 0; if (frame()) setLowered(!whole() || covers().length > 0); });
+    clearTimeout(later); later = setTimeout(function () { if (frame()) setLowered(!whole() || covers().length > 0); }, 300);
+  }
+  function watch() {
+    if (mo) return;
+    try {
+      mo = new MutationObserver(check); mo.observe(D.body, { childList: true, subtree: false });
+      mo.observe(D.body, { attributes: true, subtree: true, attributeFilter: ["class", "hidden", "open", "aria-hidden", "style"] });
+    } catch (e) { }
+    tick = setInterval(function () { if (frame()) check(); }, 900); lastSolid = ""; check();
+  }
+  function unwatch() { if (mo) { mo.disconnect(); mo = null; } clearInterval(tick); tick = 0; clearTimeout(later); if (overLive() && lastSolid !== "" && NATIVE) call("solid", { rects: [], modal: false }); lastSolid = ""; if (lowered) setLowered(false); }
+
+  /* ---------- Night is the sites' too ---------- */
+  var lastTheme = "";
+  function theme() { if (!NATIVE) return; var o = { night: night(), pages: "auto", lang: E.lang }, k = JSON.stringify(o); if (k === lastTheme) return; lastTheme = k; call("theme", o); }
+
+  /* ---------- what the program tells (ing_tabs.py's tab_push) ---------- */
+  var rsT = 0;
+  function soon() { if (rsT) return; rsT = setTimeout(function () { rsT = 0; paint(); }, 60); }
+  function native(ev) {
+    if (!ev || typeof ev !== "object") return;
+    switch (ev.t) {
+      case "tab":
+        var rr = recBy(ev.id);
+        if (rr) { if (!rr.t2 && (ev.progress > 0 || ev.loading === false)) rr.t2 = Date.now(); if (ev.loading === false && !rr.t3 && !ev.err) rr.t3 = Date.now(); if (ev.err) rr.err = String(ev.err).slice(0, 90); rr.low = lowered; }
+        var o = byId(ev.id), was = !!(o && o.loading), tb = upsert(ev);
+        if (was && !tb.loading && !tb.err && !tb.private) remember({ url: tb.url, title: tb.title });
+        else if (!tb.loading && !tb.private && tb.title && data().hist[0] && data().hist[0].url === tb.url && !data().hist[0].title) remember({ url: tb.url, title: tb.title });
+        if (ev.url !== undefined) saveSession(); soon(); break;
+      case "new": upsert(ev); if (ev.active) { active = ev.id; VIEW = "site"; privNext = false; } saveSession(); soon(); break;
+      case "close":
+        var c = byId(ev.id);
+        if (c && !c.internal) {
+          list.splice(list.indexOf(c), 1); if (c.url && !c.private && !isEng(c)) shut.push({ url: c.url, title: c.title }); if (isEng(c)) ENGTAB = 0;
+          if (active === ev.id) { var nx = byId(ev.active); if (nx && !nx.internal) { active = nx.id; VIEW = "site"; } else fallback(); }
+          saveSession();
+        }
+        soon(); break;
+      case "show": if (ev.id === 0) { if (VIEW === "site") fallback(); } else { var sh = byId(ev.id); if (sh && !sh.internal) { active = ev.id; VIEW = "site"; privNext = false; } } soon(); break;
+      case "snap": if (lowered && snap && ev.id === active && typeof ev.src === "string" && /^data:image\/(jpeg|png);base64,/.test(ev.src)) snap.src = ev.src; break;
+      case "icon": var ic = byId(ev.id), pic = isPic(ev.now) ? ev.now : isPic(ev.src) ? ev.src : ""; if (ic && pic) { ic.icon = pic; var hh = hostOf(ic.url || ev.url || ""); if (hh) ICONS[hh] = pic; soon(); } break;
+      case "zoom": var zt = byId(ev.id); if (zt && typeof ev.z === "number") { zt.zoom = ev.z; if (ev.id === active) renderRow(); } break;
+      case "download":
+        if (ev.name) { var dd = DLS.filter(function (d) { return d.name === ev.name; })[0]; if (!dd) { dd = { name: String(ev.name).slice(0, 200), at: Date.now() }; DLS.push(dd); } dd.state = ev.state === "done" || ev.state === "failed" ? ev.state : "start"; if (DLS.length > 40) DLS.shift(); if (sec) renderRow(); }
+        if (ev.name) say(ev.state === "done" ? T("dlDone", { name: ev.name }) + (ev.where ? " (" + ev.where + ")" : "") : ev.state === "failed" ? T("dlFail", { name: ev.name }) : T("dlStart", { name: ev.name }), ev.state === "failed" ? "warn" : ev.state === "done" ? "good" : null); break;
+      case "key": if (VIS) keyCmd(ev.cmd); break;
+      case "state": sync(ev); soon(); break;
+    }
+  }
+
+  /* ---------- the keys, as a browser's (only while the browser is in view) ---------- */
+  function keyCmd(c) {
+    switch (c) {
+      case "newtab": case "newwin": newTab(false); break; case "newpriv": newTab(true); break; case "close": if (cur() && VIEW !== "history") closeTab(active); break;
+      case "next": cycle(1); break; case "prev": cycle(-1); break; case "reopen": reopen(); break; case "reload": nav("reload"); break;
+      case "back": nav("back"); break; case "forward": nav("forward"); break; case "addr": focusAddr(); break; case "find": find(); break; case "print": printPage(); break;
+      case "zoomin": case "zoomout": case "zoom0": zoom(c); break; case "history": showHistory(); break; case "clear": clearSheet(); break;
+      default: var m = /^nth([1-9])$/.exec(c || ""); if (m && list.length) { var n = +m[1]; var tb = n >= 9 ? list[list.length - 1] : list[Math.min(n, list.length) - 1]; if (tb) showTab(tb.id); }
+    }
+  }
+  D.addEventListener("keydown", function (e) {
+    if (!VIS || D.querySelector(".layer .dialog")) return; var mod = e.metaKey || e.ctrlKey, k = (e.key || "").toLowerCase(), c = "";
+    if (e.ctrlKey && k === "tab") c = e.shiftKey ? "prev" : "next";
+    else if (mod && e.shiftKey && (k === "backspace" || k === "delete")) c = "clear";
+    else if (mod && !e.altKey) {
+      if (k === "t") c = e.shiftKey ? "reopen" : "newtab"; else if (k === "w" && cur() && VIEW !== "history") c = "close"; else if (k === "n" && e.shiftKey) c = "newpriv"; else if (k === "l") c = "addr";
+      else if (k === "r" && VIEW === "site") c = "reload"; else if (k === "[" && VIEW === "site") c = "back"; else if (k === "]" && VIEW === "site") c = "forward"; else if (/^[1-9]$/.test(k) && list.length) c = "nth" + k;
+      else if (k === "f" && VIEW === "site") c = "find"; else if (k === "p" && VIEW === "site") c = "print"; else if ((k === "y" && e.metaKey) || (k === "h" && e.ctrlKey && !e.metaKey)) c = "history";
+      else if ((k === "=" || k === "+") && VIEW === "site") c = "zoomin"; else if (k === "-" && VIEW === "site") c = "zoomout"; else if (k === "0" && VIEW === "site") c = "zoom0";
+    }
+    else if (e.altKey && VIEW === "site" && (k === "arrowleft" || k === "arrowright")) c = k === "arrowleft" ? "back" : "forward";
+    else if (k === "f5" && VIEW === "site") c = "reload";
+    if (!c) return; e.preventDefault(); e.stopPropagation(); keyCmd(c);
+  }, true);
+
+  /* ---------- Clavis, the family's search engine, in a tab of its own ----------
+     The desktop program carries Clavis's page beside Lakay's (checked by its size and SHA-256) and serves it at Lakay's own address
+     for Clavis on this computer (127.0.0.1), so Clavis keeps its library and searches in its own store, never in Lakay's books. It
+     opens only when used: words typed in the address, its round way on Home, or More. The program tells Clavis whether Lakay is in
+     its Day or its Night, and in which language, and brings every link Clavis opens to a tab of Lakay's browser. */
+  function engOk() { return NATIVE && !!CLAVIS && !viewerOnly(); }
+  function viewerOnly() { return false; }
+  function clavisUrl(u) { if (!CLAVIS || !u) return false; try { var a = new URL(u), b = new URL(CLAVIS); return a.origin === b.origin && a.pathname === b.pathname; } catch (e) { return false; } }
+  function engAddr(q) { return CLAVIS + (q ? "#/search?q=" + encodeURIComponent(String(q)) + "&m=everyday" : "#/home"); }
+  function engShow(q) {
+    if (!engOk()) { if (q) openUrl(searchUrl(q), {}); else if (hostable()) hello().then(function () { if (engOk()) engShow(""); else say(T("engNot"), "warn"); }); else say(T("engNot"), "warn"); return; }
+    var e = ENGTAB ? byId(ENGTAB) : null;
+    if (e) { if (q) { upsert({ id: e.id, url: engAddr(q) }); call("load", e.id, engAddr(q)); } showTab(e.id); return; }
+    openUrl(engAddr(q), { raw: true }).then(function (id) { if (id) { ENGTAB = id; paint(); } });
+  }
+  WB.engineShow = engShow;
+  /* Price check's empty answer offers its words to Clavis (her answer: nothing leaves until it is pressed): the browser opens on Clavis's
+     tab with them, or, where Clavis is not carried, on the search of the web */
+  WB.search = function (q) {
+    q = String(q || "").trim(); if (!q || !B.can("web")) return;
+    ui.go("web");
+    hello().then(function () { if (engOk()) engShow(q); else openUrl(searchUrl(q), {}); });
+  };
+
+  /* ---------- in view, and out of it ---------- */
+  function seen() {
+    var on = !!(sec && sec.isConnected && ui.current === "web" && B.isOpen);
+    if (ui.current && ui.current !== "web") CAME = ui.current;
+    if (on === VIS) { if (on) backTitle(); return; } VIS = on;
+    /* the browser covers the window while it is open, and gives the window back to Lakay when it is left */
+    D.documentElement.classList.toggle("wb-full", on);
+    if (on) { try { W.scrollTo(0, 0); } catch (e) { } backTitle(); data(); layout(); hello().then(function () { paint(); viewBack(); }); paint(); }
+    else { closeMenu(); closeFind(); if (NATIVE) call("show", 0); unwatch(); ground(false); }
+  }
+  WB.seen = seen;
+  function viewBack() { if (!NATIVE) return; if (frame()) { call("show", active); return; } call("show", 0); setTimeout(function () { if (NATIVE && VIS && !frame()) call("show", 0); }, 450); }
+  W.addEventListener("resize", function () { if (VIS) layout(); });
+  try {
+    new MutationObserver(function () {
+      theme(); if (D.documentElement.classList.contains("wb-clear")) reground();
+      if (VIS) { if (frame()) renderTabs(); else { lastSig = ""; paint(); } }
+    }).observe(D.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  } catch (e) { }
+  W.addEventListener("pagehide", function () { if (NATIVE && active) call("show", 0); });
+  /* Lakay locks: every tab closes (the next person at the till finds none of them), the view gives the window back, and the
+     person's history waits, sealed, for their own sign in */
+  function closeAll() {
+    closeMenu(); closeFind();
+    natives().forEach(function (tb) { if (NATIVE) call("close", tb.id, 0); });
+    list = []; ENGTAB = 0; shut = []; ICONS = {}; LAST = null; EMPTY = null; HQ = ""; WHO = ""; DLS = []; fallback();
+    if (NATIVE) { call("show", 0); call("who", ""); }
+    if (VIS) { VIS = false; D.documentElement.classList.remove("wb-full"); unwatch(); ground(false); }
+    lastSig = ""; fbSig = "";
+  }
+  B.on("lock", closeAll);
+  /* a new person at the till (the practice store changes from one to another): their own history, their own sites */
+  B.on("user", function () { if (NATIVE) { closeAll(); whoKey().then(function (w) { call("who", w); }); } else { LAST = null; lastSig = ""; } });
+  B.on("open", function () { LAST = null; lastSig = ""; if (NATIVE) whoKey().then(function (w) { call("who", w); }); });
+  /* the store's own sites came from another device: the Home shows them at once (the room itself is not drawn again) */
+  B.on("synced", function () { if (VIS) { lastSig = ""; paint(); } });
+  B.on("change", function (line) { if (VIS && line && line.type === "settings.updated") { lastSig = ""; paint(); } });
+  W.AppTabs = { native: native };
+
+  /* ---------- for About and for the tests ---------- */
+  WB.lines = browserLines;
+  WB.api = {
+    open: function (u) { ui.go("web"); return openUrl(u, {}); }, list: function () { return list.slice(); }, active: function () { return active; }, view: function () { return VIEW; },
+    native: function () { return NATIVE; }, features: function () { return FEAT; }, data: function () { return data(); }, asAddress: asAddress, searchUrl: searchUrl, go: goTo, home: home, newTab: newTab,
+    history: showHistory, clearSheet: clearSheet, full: function () { return D.documentElement.classList.contains("wb-full"); }, toApp: toApp, cameFrom: function () { return CAME; },
+    siteRect: function () { return LASTRECT; }, lowered: function () { return lowered; }, solids: function () { return frame() ? solids() : null; }, covers: function () { return covers().length; },
+    layoutSent: function () { return lastSent; }, show: showTab, close: closeTab, clean: function (u) { return clean(u, true); }, reopenLast: reopenLast, last: function () { return lastLeft(); },
+    read: { list: function () { return data().read.slice(); }, toggle: readToggle, has: isRead }, fav: { toggle: favToggle, has: isFav }, store: { list: storeSites, toggle: storeToggle },
+    engineShow: engShow, engineOk: engOk, engineTab: function () { return ENGTAB; }, clavis: function () { return CLAVIS; }, hostable: hostable, channel: channel, native_: native,
+    downloads: function () { return DLS.slice(); }, see: see, whose: function (id) { if (id !== undefined) { WHO = id || ""; if (VIEW === "history") drawHist(); } return WHO; },
+    rebuild: function () { closeMenu(); sec = null; lastSig = ""; fbSig = ""; if (ui.current === "web") ui.go("web", true); } };
 })();
 
 /* EMPORIUM | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. See LICENCE.txt.
