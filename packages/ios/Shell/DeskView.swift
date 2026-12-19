@@ -19,7 +19,8 @@ import WebKit
    iPad apps give it:
    - alert, confirm and prompt (a web view on iOS shows none of them unless the
      app does, and confirm() would always answer "Cancel");
-   - links to other sites open in Safari, never inside the app;
+   - links to other sites open in Lakay's own browser view, over the app (Build 28; Safari
+     only when that view cannot be made), never inside the app's own page;
    - saving a file opens the share sheet (Save to Files, AirDrop, Print);
    - the microphone for the app's own page only;
    - if iOS ends the page's process to free memory, the page comes back;
@@ -60,6 +61,9 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
        while the first is open, so five files saved at once lost four; now each opens when the one before closes. */
     private var saveQueue: [(Data?, URL?, String)] = []
     private var saveShowing = false
+    /* Build 28: what the page last told the browser view: its look and its language */
+    private var pageNight: Bool? = nil
+    private var pageLang = "en"
 
     override func loadView() {
         let config = WKWebViewConfiguration()
@@ -71,6 +75,7 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
         scripts.add(self, name: "pySaveFile")
         scripts.add(self, name: "shellEdge")
         scripts.add(self, name: "shellLog")
+        scripts.add(self, name: "lakayBrowse")   // Build 28: a site opens in Lakay's own browser view
         // 9s58: the clipboard for the page's own menu, with a reply (ShellClipboard, below)
         scripts.addScriptMessageHandler(ShellClipboard(), contentWorld: .page, name: "shellClipboard")
         scripts.addUserScript(WKUserScript(source: DeskViewController.bridge,
@@ -246,6 +251,20 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
             if let css = message.body as? String { applyEdge(css) }
         case "shellLog":
             if let text = message.body as? String { print(text) }
+        case "lakayBrowse":
+            // 32-browser.js sends JSON text: {url, night, lang, private}; only the app's own page is heard
+            guard message.frameInfo.securityOrigin.protocol == DeskViewController.appScheme else { return }
+            var body = message.body as? [String: Any]
+            if body == nil, let text = message.body as? String, let data = text.data(using: .utf8) {
+                body = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
+            }
+            guard let o = body else { return }
+            if let night = o["night"] as? Bool { pageNight = night }
+            if let lang = o["lang"] as? String, ["en", "fr", "ht"].contains(lang) { pageLang = lang }
+            if let text = o["url"] as? String, let url = URL(string: text),
+               let scheme = url.scheme?.lowercased(), ["http", "https"].contains(scheme) {
+                openPage(url, priv: (o["private"] as? Bool) ?? false)
+            }
         default:
             break
         }
@@ -314,8 +333,13 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
             return
         }
         let mainFrame = navigationAction.targetFrame?.isMainFrame ?? true
-        if mainFrame && ["http", "https", "mailto", "tel"].contains(scheme) {
-            UIApplication.shared.open(url)   // other sites open in Safari, never inside the app
+        if mainFrame && ["http", "https"].contains(scheme) {
+            openPage(url, priv: false)   // Build 28: other sites open in Lakay's own browser view, never in the app's page
+            decisionHandler(.cancel)
+            return
+        }
+        if mainFrame && ["mailto", "tel"].contains(scheme) {
+            UIApplication.shared.open(url)
             decisionHandler(.cancel)
             return
         }
@@ -354,13 +378,32 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
         showMessage("The file could not be saved: \(error.localizedDescription)")
     }
 
-    /// A link that asks for a new window opens in Safari instead.
+    /// A link that asks for a new window opens in Lakay's own browser view (Build 28).
     func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
                  for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
         if let url = navigationAction.request.url, let scheme = url.scheme?.lowercased(), ["http", "https"].contains(scheme) {
-            UIApplication.shared.open(url)
+            openPage(url, priv: false)
         }
         return nil
+    }
+
+    /// Build 28: a site opens over Lakay in its own browser view, one at a time; the view takes the page's look
+    /// (as the page last said, else the colour of its edge) and its language. A private page is kept in a store
+    /// of its own that is forgotten when the view closes. An open view takes the next page of the same kind.
+    private func openPage(_ url: URL, priv: Bool) {
+        let night = pageNight ?? !lightTop
+        if let open = topController() as? LakayBrowserViewController, open.isPrivate == priv {
+            open.load(url, night: night)
+            return
+        }
+        let browser = LakayBrowserViewController(url: url, lang: pageLang, night: night, priv: priv)
+        browser.modalPresentationStyle = .fullScreen
+        if let open = topController() as? LakayBrowserViewController {
+            // a private page never opens in an ordinary view, nor an ordinary page in a private one
+            open.dismiss(animated: false) { [weak self] in self?.topController().present(browser, animated: true) }
+            return
+        }
+        topController().present(browser, animated: true)
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
@@ -414,6 +457,327 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
             completionHandler(alert.textFields?.first?.text)
         })
         topController().present(alert, animated: true)
+    }
+}
+
+/* ------------------------------------------------- Lakay's own browser view */
+
+/* Build 28, her words (17 December 2026): "give Lakay its own web browser matching that of Clavis, Ingenium
+   and Phaistos with full and exact parity but customised and personalised for the Lakay app and its logo,
+   identity and functions". On iPhone and iPad a site opens here, over Lakay, as Clavis's pages do in Clavis's
+   own browser (Clavis build 139, iphone-ipad/Clavis/DeskView.swift, BrowserViewController): Lakay's toolbar
+   (Done, back, forward, reload, the site's title, Share, Safari), a fine periwinkle line that fills as the site
+   loads, and the web view with the swipe back and forward. Lakay's dress: by Day a white slab on pearl, by Night
+   the indigo of the house; sharp keys that rise under the hand and press in; the periwinkle woven along the
+   strip's foot; never green. The look is the one Lakay's page is in, not the device's.
+   The site is given nothing of Lakay: its own web view, no bridge, no files, no clipboard, no books.
+   A private page keeps its cookies and storage in a store of its own, forgotten when the view closes.
+   Links stay here; mail and telephone go to their own apps. */
+final class LakayBrowserViewController: UIViewController, WKNavigationDelegate, WKUIDelegate {
+
+    private let start: URL
+    private let lang: String
+    private var night: Bool
+    let isPrivate: Bool
+    private var webView: WKWebView!
+    private let titleLabel = UILabel()
+    private let lock = UIImageView()
+    private let progress = UIProgressView(progressViewStyle: .bar)
+    private var backButton: LakayKey!
+    private var forwardButton: LakayKey!
+    private var shareButton: LakayKey!
+    private var watching: [NSKeyValueObservation] = []
+
+    /* Lakay's own colours (src/css/lakay.css and room-web.css): pearl and periwinkle by Day, indigo by Night */
+    private static func rgb(_ r: Int, _ g: Int, _ b: Int, _ a: CGFloat = 1) -> UIColor {
+        return UIColor(red: CGFloat(r) / 255, green: CGFloat(g) / 255, blue: CGFloat(b) / 255, alpha: a)
+    }
+    private static func pair(_ day: UIColor, _ night: UIColor) -> UIColor {
+        return UIColor { $0.userInterfaceStyle == .dark ? night : day }
+    }
+    static let pearl = pair(rgb(0xf5, 0xf4, 0xf8), rgb(0x12, 0x12, 0x1c))     // the page under the site
+    static let slab = pair(rgb(0xff, 0xff, 0xff), rgb(0x1f, 0x1f, 0x2d))      // the strip
+    static let keyFace = pair(rgb(0xff, 0xff, 0xff), rgb(0x2c, 0x2b, 0x45))   // a key
+    static let ink = pair(rgb(0x21, 0x1f, 0x33), rgb(0xef, 0xee, 0xf7))       // the title
+    static let periwinkle = pair(rgb(0x4d, 0x54, 0xb8), rgb(0xb0, 0xb5, 0xf5)) // the keys' marks
+    static let fill = pair(rgb(0x5f, 0x67, 0xcc), rgb(0x6a, 0x72, 0xd4))      // the line that fills
+    static let rule = pair(rgb(0x21, 0x1f, 0x33, 0.10), rgb(0xd6, 0xd5, 0xf0, 0.11))
+    static let woven = pair(rgb(0x4d, 0x54, 0xb8, 0.26), rgb(0xb0, 0xb5, 0xf5, 0.22))
+    static let privInk = pair(rgb(0x34, 0x3a, 0x8c), rgb(0xb9, 0xbd, 0xf6))   // a private page's mark
+
+    init(url: URL, lang: String, night: Bool, priv: Bool) {
+        self.start = url
+        self.lang = lang
+        self.night = night
+        self.isPrivate = priv
+        super.init(nibName: nil, bundle: nil)
+        overrideUserInterfaceStyle = night ? .dark : .light
+    }
+
+    required init?(coder: NSCoder) { fatalError("not used") }
+
+    override var preferredStatusBarStyle: UIStatusBarStyle {
+        return night ? .lightContent : .darkContent
+    }
+
+    private func words(_ en: String, _ fr: String, _ ht: String) -> String {
+        return lang == "fr" ? fr : (lang == "ht" ? ht : en)
+    }
+
+    /// the next page, in the look Lakay's page is in now
+    func load(_ url: URL, night: Bool) {
+        if webView == nil { loadViewIfNeeded() }
+        if night != self.night {
+            self.night = night
+            overrideUserInterfaceStyle = night ? .dark : .light
+            setNeedsStatusBarAppearanceUpdate()
+        }
+        webView.load(URLRequest(url: url))
+    }
+
+    private func key(_ symbol: String, _ label: String, _ action: Selector) -> LakayKey {
+        let b = LakayKey(type: .custom)
+        let config = UIImage.SymbolConfiguration(pointSize: 16, weight: .semibold)
+        b.setImage(UIImage(systemName: symbol, withConfiguration: config), for: .normal)
+        b.accessibilityLabel = label
+        b.addTarget(self, action: action, for: .touchUpInside)
+        b.translatesAutoresizingMaskIntoConstraints = false
+        b.widthAnchor.constraint(equalToConstant: 40).isActive = true
+        b.heightAnchor.constraint(equalToConstant: 36).isActive = true
+        return b
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = LakayBrowserViewController.slab
+
+        let config = WKWebViewConfiguration()
+        config.websiteDataStore = isPrivate ? .nonPersistent() : .default()
+        config.allowsInlineMediaPlayback = true
+        webView = WKWebView(frame: .zero, configuration: config)
+        webView.navigationDelegate = self
+        webView.uiDelegate = self
+        webView.allowsBackForwardNavigationGestures = true
+        webView.isOpaque = false
+        webView.backgroundColor = LakayBrowserViewController.pearl
+        // the owner's rule for every app in the family: no scroll bar is ever drawn; everything still scrolls
+        webView.scrollView.showsVerticalScrollIndicator = false
+        webView.scrollView.showsHorizontalScrollIndicator = false
+        webView.translatesAutoresizingMaskIntoConstraints = false
+
+        let done = key("xmark", words("Done", "Terminé", "Fini"), #selector(closeTapped))
+        backButton = key("chevron.left", words("Back", "Retour", "Retou"), #selector(backTapped))
+        forwardButton = key("chevron.right", words("Forward", "Avancer", "Avanse"), #selector(forwardTapped))
+        let reload = key("arrow.clockwise", words("Reload", "Actualiser", "Rechaje"), #selector(reloadTapped))
+        shareButton = key("square.and.arrow.up", words("Share", "Partager", "Pataje"), #selector(shareTapped))
+        let safari = key("safari", words("Open in Safari", "Ouvrir dans Safari", "Louvri l nan Safari"), #selector(safariTapped))
+
+        titleLabel.font = UIFont(name: "IowanOldStyle-Roman", size: 16) ?? UIFont(name: "Georgia", size: 16) ?? UIFont.systemFont(ofSize: 16)
+        titleLabel.textColor = LakayBrowserViewController.ink
+        titleLabel.textAlignment = .center
+        titleLabel.lineBreakMode = .byTruncatingTail
+        titleLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+
+        lock.image = UIImage(systemName: "lock.fill", withConfiguration: UIImage.SymbolConfiguration(pointSize: 12, weight: .semibold))
+        lock.tintColor = LakayBrowserViewController.privInk
+        lock.contentMode = .scaleAspectFit
+        lock.isHidden = !isPrivate
+        lock.isAccessibilityElement = isPrivate
+        lock.accessibilityLabel = words("Private page", "Page privée", "Paj prive")
+        lock.setContentHuggingPriority(.required, for: .horizontal)
+        let heading = UIStackView(arrangedSubviews: [lock, titleLabel])
+        heading.axis = .horizontal
+        heading.alignment = .center
+        heading.spacing = 5
+
+        let bar = UIStackView(arrangedSubviews: [done, backButton, forwardButton, reload, heading, shareButton, safari])
+        bar.axis = .horizontal
+        bar.alignment = .center
+        bar.spacing = 5
+        bar.setCustomSpacing(10, after: reload)
+        bar.setCustomSpacing(10, after: heading)
+        bar.translatesAutoresizingMaskIntoConstraints = false
+
+        // the strip's foot: a hairline, and the periwinkle woven along it (a private page's in its own deeper ink)
+        let line = UIView()
+        line.backgroundColor = LakayBrowserViewController.rule
+        line.translatesAutoresizingMaskIntoConstraints = false
+        let weave = UIView()
+        weave.backgroundColor = isPrivate ? LakayBrowserViewController.privInk : LakayBrowserViewController.woven
+        weave.translatesAutoresizingMaskIntoConstraints = false
+        progress.progressTintColor = LakayBrowserViewController.fill
+        progress.trackTintColor = .clear
+        progress.translatesAutoresizingMaskIntoConstraints = false
+
+        view.addSubview(webView)
+        view.addSubview(bar)
+        view.addSubview(line)
+        view.addSubview(weave)
+        view.addSubview(progress)
+        let guide = view.safeAreaLayoutGuide
+        let hair = 1 / UIScreen.main.scale
+        NSLayoutConstraint.activate([
+            bar.topAnchor.constraint(equalTo: guide.topAnchor, constant: 2),
+            bar.leadingAnchor.constraint(equalTo: guide.leadingAnchor, constant: 8),
+            bar.trailingAnchor.constraint(equalTo: guide.trailingAnchor, constant: -8),
+            bar.heightAnchor.constraint(equalToConstant: 50),
+            weave.topAnchor.constraint(equalTo: bar.bottomAnchor),
+            weave.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            weave.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            weave.heightAnchor.constraint(equalToConstant: isPrivate ? 1.5 : 1),
+            line.topAnchor.constraint(equalTo: weave.bottomAnchor),
+            line.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            line.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            line.heightAnchor.constraint(equalToConstant: hair),
+            progress.topAnchor.constraint(equalTo: line.bottomAnchor),
+            progress.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            progress.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            webView.topAnchor.constraint(equalTo: line.bottomAnchor),
+            webView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            webView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            webView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
+        ])
+
+        watching = [
+            webView.observe(\.canGoBack, options: [.initial, .new]) { [weak self] _, _ in self?.paintBar() },
+            webView.observe(\.canGoForward, options: [.initial, .new]) { [weak self] _, _ in self?.paintBar() },
+            webView.observe(\.title, options: [.initial, .new]) { [weak self] _, _ in self?.paintBar() },
+            webView.observe(\.url, options: [.new]) { [weak self] _, _ in self?.paintBar() },
+            webView.observe(\.estimatedProgress, options: [.new]) { [weak self] web, _ in
+                guard let self = self else { return }
+                let p = Float(web.estimatedProgress)
+                self.progress.setProgress(p, animated: !UIAccessibility.isReduceMotionEnabled)
+                self.progress.isHidden = p >= 1
+            }
+        ]
+        webView.load(URLRequest(url: start))
+    }
+
+    private func paintBar() {
+        guard let web = webView else { return }
+        backButton.isEnabled = web.canGoBack
+        forwardButton.isEnabled = web.canGoForward
+        let t = (web.title ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        titleLabel.text = t.isEmpty ? (web.url?.host ?? "") : t
+    }
+
+    @objc private func closeTapped() { dismiss(animated: true) }
+    @objc private func backTapped() { webView.goBack() }
+    @objc private func forwardTapped() { webView.goForward() }
+    @objc private func reloadTapped() { webView.reload() }
+
+    @objc private func shareTapped() {
+        guard let url = webView.url else { return }
+        let sheet = UIActivityViewController(activityItems: [url], applicationActivities: nil)
+        if let pop = sheet.popoverPresentationController {
+            pop.sourceView = shareButton
+            pop.sourceRect = shareButton.bounds
+        }
+        present(sheet, animated: true)
+    }
+
+    @objc private func safariTapped() {
+        if let url = webView.url { UIApplication.shared.open(url) }
+    }
+
+    /* links stay here; mail, telephone and app links go to their own apps */
+    func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction,
+                 decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+        guard let url = navigationAction.request.url, let scheme = url.scheme?.lowercased() else {
+            decisionHandler(.allow)
+            return
+        }
+        if ["http", "https", "about", "data", "blob"].contains(scheme) {
+            decisionHandler(.allow)
+            return
+        }
+        UIApplication.shared.open(url)
+        decisionHandler(.cancel)
+    }
+
+    /* a link that asks for a new window opens here */
+    func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
+                 for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+        if navigationAction.targetFrame == nil { webView.load(navigationAction.request) }
+        return nil
+    }
+
+    func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String,
+                 initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping () -> Void) {
+        let alert = UIAlertController(title: webView.url?.host, message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler() })
+        present(alert, animated: true)
+    }
+
+    func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String,
+                 initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (Bool) -> Void) {
+        let alert = UIAlertController(title: webView.url?.host, message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: words("Cancel", "Annuler", "Anile"), style: .cancel) { _ in completionHandler(false) })
+        alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler(true) })
+        present(alert, animated: true)
+    }
+
+    func webView(_ webView: WKWebView, runJavaScriptTextInputPanelWithPrompt prompt: String,
+                 defaultText: String?, initiatedByFrame frame: WKFrameInfo,
+                 completionHandler: @escaping (String?) -> Void) {
+        let alert = UIAlertController(title: webView.url?.host, message: prompt, preferredStyle: .alert)
+        alert.addTextField { field in field.text = defaultText }
+        alert.addAction(UIAlertAction(title: words("Cancel", "Annuler", "Anile"), style: .cancel) { _ in completionHandler(nil) })
+        alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler(alert.textFields?.first?.text) })
+        present(alert, animated: true)
+    }
+
+    /// If iOS ends the site's process to free memory, load it again.
+    func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        webView.reload()
+    }
+}
+
+/* Lakay's sharp acrylic key: a white face (indigo by Night) with a fine periwinkle edge, raised on a soft
+   shadow; it presses in under the finger and rises again. Never glossy. With "reduce motion" it does not move. */
+final class LakayKey: UIButton {
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        layer.cornerRadius = 9
+        layer.cornerCurve = .continuous
+        layer.borderWidth = 1
+        layer.shadowOffset = CGSize(width: 0, height: 2)
+        layer.shadowRadius = 4
+        tintColor = LakayBrowserViewController.periwinkle
+        adjustsImageWhenHighlighted = false
+        paint()
+    }
+
+    required init?(coder: NSCoder) { fatalError("not used") }
+
+    override var isHighlighted: Bool { didSet { press() } }
+    override var isEnabled: Bool { didSet { alpha = isEnabled ? 1 : 0.38 } }
+
+    override func traitCollectionDidChange(_ previous: UITraitCollection?) {
+        super.traitCollectionDidChange(previous)
+        paint()
+    }
+
+    private func paint() {
+        let dark = traitCollection.userInterfaceStyle == .dark
+        backgroundColor = LakayBrowserViewController.keyFace
+        layer.borderColor = (dark ? UIColor(red: 176 / 255, green: 181 / 255, blue: 245 / 255, alpha: 0.20)
+                                  : UIColor(red: 77 / 255, green: 84 / 255, blue: 184 / 255, alpha: 0.20)).cgColor
+        layer.shadowColor = (dark ? UIColor.black : UIColor(red: 34 / 255, green: 28 / 255, blue: 60 / 255, alpha: 1)).cgColor
+        press()
+    }
+
+    private func press() {
+        let dark = traitCollection.userInterfaceStyle == .dark
+        let down = isHighlighted
+        let change = {
+            self.transform = down ? CGAffineTransform(translationX: 0, y: 1).scaledBy(x: 0.97, y: 0.97) : .identity
+            self.layer.shadowOpacity = down ? (dark ? 0.25 : 0.06) : (dark ? 0.45 : 0.13)
+            self.layer.shadowOffset = CGSize(width: 0, height: down ? 0.5 : 2)
+        }
+        if UIAccessibility.isReduceMotionEnabled { change(); self.transform = .identity; return }
+        UIView.animate(withDuration: down ? 0.08 : 0.18, delay: 0, options: [.allowUserInteraction, .beginFromCurrentState], animations: change)
     }
 }
 

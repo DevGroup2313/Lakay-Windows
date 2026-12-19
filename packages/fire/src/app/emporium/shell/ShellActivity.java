@@ -35,15 +35,29 @@ import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Base64;
+import android.provider.Settings;
+import android.text.TextUtils;
 import android.util.Log;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
+import android.webkit.CookieManager;
 import android.webkit.ConsoleMessage;
 import android.webkit.DownloadListener;
 import android.webkit.JavascriptInterface;
@@ -55,6 +69,9 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -91,6 +108,12 @@ public class ShellActivity extends Activity {
     private static final long CLIPBOARD_WAIT_MS = 1000;
     private boolean pageTest = false;
     private boolean pageTestSent = false;
+
+    /* Build 28: Lakay's own browser view, over the app (LakayBrowser, below) */
+    private FrameLayout root;
+    private LakayBrowser browser;
+    private boolean pageNight = false;
+    private String pageLang = "en";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -176,8 +199,12 @@ public class ShellActivity extends Activity {
                 if (u == null) return false;
                 if (HOST.equals(u.getHost())) return false;
                 String scheme = u.getScheme() == null ? "" : u.getScheme().toLowerCase();
-                if (scheme.equals("http") || scheme.equals("https") || scheme.equals("mailto") || scheme.equals("tel")) {
-                    // other sites open in the device's browser, never inside the app
+                if (scheme.equals("http") || scheme.equals("https")) {
+                    // Build 28: other sites open in Lakay's own browser view, over the app, never in the app's page
+                    openBrowser(u.toString(), pageNight, pageLang, false);
+                    return true;
+                }
+                if (scheme.equals("mailto") || scheme.equals("tel")) {
                     try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception ignored) { }
                     return true;
                 }
@@ -225,8 +252,348 @@ public class ShellActivity extends Activity {
             }
         });
 
+        // Build 28: window.LakayShell.browse(url, "day"|"night", lang, private), for Lakay's page only
+        web.addJavascriptInterface(new LakayBridge(), "LakayShell");
+
         web.loadUrl("https://" + HOST + PREFIX + page);
-        setContentView(web);
+        root = new FrameLayout(this);
+        root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        setContentView(root);
+    }
+
+    /* ------------------------------------------- Lakay's own browser view */
+
+    public class LakayBridge {
+        @JavascriptInterface
+        public boolean browse(final String url, final String look, final String lang, final boolean priv) {
+            if (url == null) return false;
+            Uri u = Uri.parse(url);
+            String scheme = u.getScheme() == null ? "" : u.getScheme().toLowerCase();
+            if (!scheme.equals("http") && !scheme.equals("https")) return false;
+            runOnUiThread(new Runnable() {
+                @Override public void run() {
+                    pageNight = "night".equals(look);
+                    if ("fr".equals(lang) || "ht".equals(lang) || "en".equals(lang)) pageLang = lang;
+                    openBrowser(url, pageNight, pageLang, priv);
+                }
+            });
+            return true;
+        }
+    }
+
+    /* on the UI thread: one view at a time takes each new page of its kind; a private page never opens in an
+       ordinary view, nor an ordinary page in a private one */
+    private void openBrowser(String url, boolean night, String lang, boolean priv) {
+        if (browser != null && (browser.priv != priv || browser.night != night || !browser.lang.equals(lang))) closeBrowser();
+        if (browser == null) {
+            browser = new LakayBrowser(this, night, lang, priv);
+            root.addView(browser, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            paintStatusBar(browser.slab, night);
+        }
+        browser.load(url);
+    }
+
+    private void closeBrowser() {
+        if (browser == null) return;
+        LakayBrowser b = browser;
+        browser = null;
+        root.removeView(b);
+        b.forget();
+        paintStatusBar(background, Color.red(background) * 0.299 + Color.green(background) * 0.587 + Color.blue(background) * 0.114 < 150);
+    }
+
+    private void paintStatusBar(int colour, boolean night) {
+        try {
+            Window w = getWindow();
+            if (Build.VERSION.SDK_INT >= 21) w.setStatusBarColor(colour);
+            if (Build.VERSION.SDK_INT >= 23) {
+                View d = w.getDecorView();
+                int f = d.getSystemUiVisibility();
+                d.setSystemUiVisibility(night ? (f & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR) : (f | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR));
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /* Build 28, her words (17 December 2026): "give Lakay its own web browser matching that of Clavis, Ingenium
+       and Phaistos with full and exact parity but customised and personalised for the Lakay app and its logo,
+       identity and functions". On the Fire tablet a site opens here, over Lakay, as on iPhone and iPad (Shell
+       DeskView.swift, LakayBrowserViewController): Lakay's strip (Done, back, forward, reload, the site's title,
+       Share, open in the tablet's browser), a fine periwinkle line that fills as the site loads, and the site.
+       Lakay's dress: by Day a white slab on pearl, by Night the indigo of the house; sharp keys that rise under the
+       finger and press in; the periwinkle woven along the strip's foot; never green. Its look is the one Lakay's
+       page is in. The site is given nothing of Lakay: its own web view, no bridge, no files.
+       A private page keeps no storage, no cache and no form data; when its view closes, its history is cleared and
+       the cookies of the sites it opened are removed. (Android's web view shares one cookie store with the whole
+       app, so a cookie those sites had set before, outside a private page, goes too.) */
+    final class LakayBrowser extends LinearLayout {
+        final boolean night, priv;
+        final String lang;
+        final int slab, pearl, keyFace, ink, peri, fillCol, rule, woven, privInk;
+        final WebView site;
+        final TextView title;
+        final Key back, forward;
+        final View fill;
+        final ArrayList<String> opened = new ArrayList<String>();
+
+        LakayBrowser(Context c, boolean night, String lang, boolean priv) {
+            super(c);
+            this.night = night; this.lang = lang; this.priv = priv;
+            slab = night ? Color.rgb(0x1f, 0x1f, 0x2d) : Color.WHITE;
+            pearl = night ? Color.rgb(0x12, 0x12, 0x1c) : Color.rgb(0xf5, 0xf4, 0xf8);
+            keyFace = night ? Color.rgb(0x2c, 0x2b, 0x45) : Color.WHITE;
+            ink = night ? Color.rgb(0xef, 0xee, 0xf7) : Color.rgb(0x21, 0x1f, 0x33);
+            peri = night ? Color.rgb(0xb0, 0xb5, 0xf5) : Color.rgb(0x4d, 0x54, 0xb8);
+            fillCol = night ? Color.rgb(0x6a, 0x72, 0xd4) : Color.rgb(0x5f, 0x67, 0xcc);
+            rule = night ? Color.argb(28, 0xd6, 0xd5, 0xf0) : Color.argb(26, 0x21, 0x1f, 0x33);
+            woven = night ? Color.argb(56, 0xb0, 0xb5, 0xf5) : Color.argb(66, 0x4d, 0x54, 0xb8);
+            privInk = night ? Color.rgb(0xb9, 0xbd, 0xf6) : Color.rgb(0x34, 0x3a, 0x8c);
+            setOrientation(VERTICAL);
+            setBackgroundColor(slab);
+            setClickable(true);   // touches never fall through to Lakay's page beneath
+
+            LinearLayout bar = new LinearLayout(c);
+            bar.setOrientation(HORIZONTAL);
+            bar.setGravity(Gravity.CENTER_VERTICAL);
+            bar.setPadding(dp(8), dp(6), dp(8), dp(6));
+            Key done = key(Key.DONE, words("Done", "Terminé", "Fini"));
+            back = key(Key.BACK, words("Back", "Retour", "Retou"));
+            forward = key(Key.FORWARD, words("Forward", "Avancer", "Avanse"));
+            Key reload = key(Key.RELOAD, words("Reload", "Actualiser", "Rechaje"));
+            Key share = key(Key.SHARE, words("Share", "Partager", "Pataje"));
+            Key outside = key(Key.OUTSIDE, words("Open in the tablet's browser", "Ouvrir dans le navigateur de la tablette", "Louvri l nan navigatè tablèt la"));
+            title = new TextView(c);
+            title.setTypeface(Typeface.SERIF);
+            title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+            title.setTextColor(ink);
+            title.setSingleLine(true);
+            title.setEllipsize(TextUtils.TruncateAt.END);
+            title.setGravity(Gravity.CENTER);
+            if (priv) {
+                title.setCompoundDrawablePadding(dp(5));
+                title.setContentDescription(words("Private page", "Page privée", "Paj prive"));
+            }
+            bar.addView(done); bar.addView(back); bar.addView(forward); bar.addView(reload);
+            LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+            tl.leftMargin = dp(8); tl.rightMargin = dp(8);
+            bar.addView(title, tl);
+            bar.addView(share); bar.addView(outside);
+            addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(52)));
+
+            View weave = new View(c);
+            weave.setBackgroundColor(priv ? privInk : woven);
+            addView(weave, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, priv ? dp(2) : Math.max(1, dp(1))));
+            View hair = new View(c);
+            hair.setBackgroundColor(rule);
+            addView(hair, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1));
+
+            FrameLayout body = new FrameLayout(c);
+            site = new WebView(c);
+            site.setBackgroundColor(pearl);
+            site.setVerticalScrollBarEnabled(false);     // the owner's rule: no scroll bar is ever drawn
+            site.setHorizontalScrollBarEnabled(false);
+            WebSettings ws = site.getSettings();
+            ws.setJavaScriptEnabled(true);
+            ws.setDomStorageEnabled(!priv);
+            ws.setDatabaseEnabled(!priv);
+            ws.setAllowFileAccess(false);
+            ws.setSaveFormData(false);
+            ws.setSupportZoom(true);
+            ws.setBuiltInZoomControls(true);
+            ws.setDisplayZoomControls(false);
+            if (priv) ws.setCacheMode(WebSettings.LOAD_NO_CACHE);
+            if (Build.VERSION.SDK_INT >= 21) { try { CookieManager.getInstance().setAcceptThirdPartyCookies(site, !priv); } catch (Throwable ignored) { } }
+            body.addView(site, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            fill = new View(c);
+            fill.setBackgroundColor(fillCol);
+            fill.setPivotX(0);
+            fill.setScaleX(0);
+            body.addView(fill, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(2), Gravity.TOP));
+            addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+
+            done.setOnClickListener(new OnClickListener() { @Override public void onClick(View v) { closeBrowser(); } });
+            back.setOnClickListener(new OnClickListener() { @Override public void onClick(View v) { if (site.canGoBack()) site.goBack(); } });
+            forward.setOnClickListener(new OnClickListener() { @Override public void onClick(View v) { if (site.canGoForward()) site.goForward(); } });
+            reload.setOnClickListener(new OnClickListener() { @Override public void onClick(View v) { site.reload(); } });
+            share.setOnClickListener(new OnClickListener() { @Override public void onClick(View v) {
+                String u = site.getUrl(); if (u == null) return;
+                Intent send = new Intent(Intent.ACTION_SEND);
+                send.setType("text/plain");
+                send.putExtra(Intent.EXTRA_TEXT, u);
+                try { startActivity(Intent.createChooser(send, words("Share", "Partager", "Pataje"))); } catch (Exception ignored) { }
+            } });
+            outside.setOnClickListener(new OnClickListener() { @Override public void onClick(View v) {
+                String u = site.getUrl(); if (u == null) return;
+                try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u))); } catch (Exception ignored) { }
+            } });
+
+            site.setWebViewClient(new WebViewClient() {
+                @Override
+                public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                    Uri u = request.getUrl();
+                    if (u == null) return false;
+                    String scheme = u.getScheme() == null ? "" : u.getScheme().toLowerCase();
+                    if (scheme.equals("http") || scheme.equals("https") || scheme.equals("about") || scheme.equals("data") || scheme.equals("blob")) return false;
+                    // mail, telephone and app links go to their own apps
+                    try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception ignored) { }
+                    return true;
+                }
+                @Override public void onPageStarted(WebView view, String url, android.graphics.Bitmap icon) { note(url); paint(); }
+                @Override public void onPageFinished(WebView view, String url) { note(url); paint(); }
+            });
+            site.setWebChromeClient(new WebChromeClient() {
+                @Override public void onProgressChanged(WebView view, int p) {
+                    fill.setVisibility(p >= 100 ? View.INVISIBLE : View.VISIBLE);
+                    if (calm()) fill.setScaleX(p / 100f); else fill.animate().scaleX(p / 100f).setDuration(160).start();
+                }
+                @Override public void onReceivedTitle(WebView view, String t) { paint(); }
+                @Override public void onPermissionRequest(PermissionRequest request) { request.deny(); }   // no microphone or camera for sites
+            });
+            paint();
+        }
+
+        String words(String en, String fr, String ht) { return "fr".equals(lang) ? fr : ("ht".equals(lang) ? ht : en); }
+
+        int dp(int v) { return Math.round(v * getResources().getDisplayMetrics().density); }
+
+        Key key(int kind, String label) {
+            Key k = new Key(getContext(), kind, peri, keyFace, night);
+            k.setContentDescription(label);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(40), dp(36));
+            lp.leftMargin = dp(3); lp.rightMargin = dp(3);
+            k.setLayoutParams(lp);
+            return k;
+        }
+
+        void load(String url) { note(url); site.loadUrl(url); }
+
+        void note(String url) {
+            if (!priv || url == null) return;
+            String h = Uri.parse(url).getHost();
+            if (h != null && !opened.contains(url)) opened.add(url);
+        }
+
+        void paint() {
+            back.setEnabled(site.canGoBack());
+            forward.setEnabled(site.canGoForward());
+            String t = site.getTitle();
+            if (t == null || t.trim().length() == 0 || t.startsWith("http")) {
+                String u = site.getUrl();
+                t = u == null ? "" : (Uri.parse(u).getHost() == null ? "" : Uri.parse(u).getHost());
+            }
+            title.setText(priv ? "\uD83D\uDD12 " + t.trim() : t.trim());
+        }
+
+        boolean goBack() {
+            if (site.canGoBack()) { site.goBack(); return true; }
+            return false;
+        }
+
+        /* a private page leaves nothing behind it */
+        void forget() {
+            try { site.stopLoading(); } catch (Throwable ignored) { }
+            if (priv) {
+                try { site.clearHistory(); site.clearFormData(); site.clearCache(true); } catch (Throwable ignored) { }
+                try {
+                    CookieManager cm = CookieManager.getInstance();
+                    for (int i = 0; i < opened.size(); i++) {
+                        String u = opened.get(i), all = cm.getCookie(u);
+                        if (all == null) continue;
+                        String[] parts = all.split(";");
+                        for (int j = 0; j < parts.length; j++) {
+                            String name = parts[j].split("=", 2)[0].trim();
+                            if (name.length() > 0) cm.setCookie(u, name + "=; Max-Age=0; Path=/");
+                        }
+                    }
+                    if (Build.VERSION.SDK_INT >= 21) cm.flush();
+                } catch (Throwable ignored) { }
+            }
+            try { site.destroy(); } catch (Throwable ignored) { }
+        }
+    }
+
+    /* "reduce motion" on Fire OS: the system's animations turned off */
+    boolean calm() {
+        try { return Settings.Global.getFloat(getContentResolver(), Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f; }
+        catch (Throwable e) { return false; }
+    }
+
+    /* Lakay's sharp acrylic key: a white face (indigo by Night) with a fine periwinkle edge, raised on a soft
+       shadow; it presses in under the finger and rises again. Never glossy. Its mark is drawn, not a font's glyph. */
+    final class Key extends View {
+        static final int DONE = 0, BACK = 1, FORWARD = 2, RELOAD = 3, SHARE = 4, OUTSIDE = 5;
+        final int kind;
+        final Paint pen = new Paint(Paint.ANTI_ALIAS_FLAG);
+        final Path path = new Path();
+
+        Key(Context c, int kind, int mark, int face, boolean night) {
+            super(c);
+            this.kind = kind;
+            setClickable(true);
+            setFocusable(true);
+            pen.setColor(mark);
+            pen.setStyle(Paint.Style.STROKE);
+            pen.setStrokeCap(Paint.Cap.ROUND);
+            pen.setStrokeJoin(Paint.Join.ROUND);
+            GradientDrawable g = new GradientDrawable();
+            g.setColor(face);
+            g.setCornerRadius(9 * getResources().getDisplayMetrics().density);
+            g.setStroke(Math.max(1, Math.round(getResources().getDisplayMetrics().density)),
+                    night ? Color.argb(51, 0xb0, 0xb5, 0xf5) : Color.argb(51, 0x4d, 0x54, 0xb8));
+            setBackground(g);
+            if (Build.VERSION.SDK_INT >= 21) setElevation(2 * getResources().getDisplayMetrics().density);
+        }
+
+        @Override public void setEnabled(boolean on) { super.setEnabled(on); setAlpha(on ? 1f : 0.38f); }
+
+        @Override public boolean onTouchEvent(MotionEvent e) {
+            if (isEnabled() && !calm()) {
+                float d = getResources().getDisplayMetrics().density;
+                int a = e.getActionMasked();
+                if (a == MotionEvent.ACTION_DOWN) animate().scaleX(0.97f).scaleY(0.97f).translationY(d).setDuration(80).start();
+                else if (a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL) animate().scaleX(1f).scaleY(1f).translationY(0).setDuration(180).start();
+                if (Build.VERSION.SDK_INT >= 21) setTranslationZ(a == MotionEvent.ACTION_DOWN ? -1.5f * d : 0);
+            }
+            return super.onTouchEvent(e);
+        }
+
+        @Override protected void onDraw(Canvas cv) {
+            float w = getWidth(), h = getHeight(), s = Math.min(w, h) * 0.22f, cx = w / 2, cy = h / 2;
+            pen.setStrokeWidth(Math.max(2f, Math.min(w, h) * 0.06f));
+            path.reset();
+            switch (kind) {
+                case DONE:
+                    path.moveTo(cx - s, cy - s); path.lineTo(cx + s, cy + s);
+                    path.moveTo(cx + s, cy - s); path.lineTo(cx - s, cy + s);
+                    break;
+                case BACK:
+                    path.moveTo(cx + s * 0.45f, cy - s); path.lineTo(cx - s * 0.55f, cy); path.lineTo(cx + s * 0.45f, cy + s);
+                    break;
+                case FORWARD:
+                    path.moveTo(cx - s * 0.45f, cy - s); path.lineTo(cx + s * 0.55f, cy); path.lineTo(cx - s * 0.45f, cy + s);
+                    break;
+                case RELOAD: {
+                    RectF r = new RectF(cx - s, cy - s, cx + s, cy + s);
+                    path.addArc(r, -60, 300);
+                    float ax = cx + s * 0.5f, ay = cy - s * 0.866f;
+                    path.moveTo(ax - s * 0.55f, ay - s * 0.35f); path.lineTo(ax, ay); path.lineTo(ax - s * 0.15f, ay + s * 0.6f);
+                    break;
+                }
+                case SHARE:
+                    path.moveTo(cx, cy + s * 0.3f); path.lineTo(cx, cy - s * 1.15f);
+                    path.moveTo(cx - s * 0.5f, cy - s * 0.65f); path.lineTo(cx, cy - s * 1.15f); path.lineTo(cx + s * 0.5f, cy - s * 0.65f);
+                    path.moveTo(cx - s * 0.45f, cy - s * 0.25f); path.lineTo(cx - s, cy - s * 0.25f); path.lineTo(cx - s, cy + s * 1.1f);
+                    path.lineTo(cx + s, cy + s * 1.1f); path.lineTo(cx + s, cy - s * 0.25f); path.lineTo(cx + s * 0.45f, cy - s * 0.25f);
+                    break;
+                default: // OUTSIDE: a square with an arrow leaving it
+                    path.moveTo(cx - s * 0.1f, cy - s); path.lineTo(cx - s, cy - s); path.lineTo(cx - s, cy + s);
+                    path.lineTo(cx + s, cy + s); path.lineTo(cx + s, cy + s * 0.1f);
+                    path.moveTo(cx - s * 0.1f, cy + s * 0.1f); path.lineTo(cx + s * 1.05f, cy - s * 1.05f);
+                    path.moveTo(cx + s * 0.35f, cy - s * 1.05f); path.lineTo(cx + s * 1.05f, cy - s * 1.05f); path.lineTo(cx + s * 1.05f, cy - s * 0.35f);
+                    break;
+            }
+            cv.drawPath(path, pen);
+        }
     }
 
     /* ------------------------------------------------------------ the page */
@@ -514,6 +881,8 @@ public class ShellActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+        // Build 28: the browser view first: its site goes back, else the view closes
+        if (browser != null) { if (!browser.goBack()) closeBrowser(); return; }
         if (web != null && web.canGoBack()) web.goBack(); else super.onBackPressed();
     }
 }

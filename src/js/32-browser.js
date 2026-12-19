@@ -114,8 +114,8 @@
   function hostable() { return !!channel() && !!W.__lakayDesk; }
   /* on iPhone, iPad and the Fire tablet: the shell's own browser view over Lakay, one page at a time (as Clavis's on phones) */
   function viewer() {
-    try { if (W.webkit && W.webkit.messageHandlers && W.webkit.messageHandlers.lakayBrowse) return function (u) { W.webkit.messageHandlers.lakayBrowse.postMessage(JSON.stringify({ url: u, night: night(), lang: E.lang })); return true; }; } catch (e) { }
-    try { if (W.LakayShell && typeof W.LakayShell.browse === "function") return function (u) { return W.LakayShell.browse(u, night() ? "night" : "day", E.lang) !== false; }; } catch (e) { }
+    try { if (W.webkit && W.webkit.messageHandlers && W.webkit.messageHandlers.lakayBrowse) return function (u, priv) { W.webkit.messageHandlers.lakayBrowse.postMessage(JSON.stringify({ url: u, night: night(), lang: E.lang, private: !!priv })); return true; }; } catch (e) { }
+    try { if (W.LakayShell && typeof W.LakayShell.browse === "function") return function (u, priv) { return W.LakayShell.browse(u, night() ? "night" : "day", E.lang, !!priv) !== false; }; } catch (e) { }
     return null;
   }
   var NATIVE = false, FEAT = {}, PLATFORM = "", HELLO = null, CLAVIS = "";
@@ -649,7 +649,7 @@
   /* where there is no tab host: the phone's own browser view over Lakay, else a new tab of the device's own browser */
   function apart(u, priv) {
     if (!priv && !privNext) remember({ url: u, title: hostOf(u) });
-    var v = viewer(); if (v) { try { if (v(u)) return; } catch (e) { } }
+    var v = viewer(); if (v) { try { if (v(u, !!priv || privNext)) return; } catch (e) { } }
     try { W.open(u, "_blank", "noopener"); } catch (e) { }
   }
   function apartOnly(u) { if (NATIVE) { call("outside", u); return; } try { W.open(u, "_blank", "noopener"); } catch (e) { } }
