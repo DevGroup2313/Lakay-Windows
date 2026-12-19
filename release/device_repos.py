@@ -25,7 +25,8 @@ README = os.path.join(ROOT, "release", "readme")
 COMMON = ["LICENCE.txt", "TERMS.txt", "PRIVACY.txt", "THIRD_PARTY_NOTICES.txt", "build.json", "app/Lakay.html", "app/Lakay.html.sha256", "release/publish.py", ".gitignore"]
 KITS = {
     "mac": {
-        "paths": ["desktop/emporium_app.py", "desktop/mac"],
+        # Build 28: the browser's desktop half (lakay_web.py, lakay_tabs.py) and Clavis's page with its measures, as the spec packs them
+        "paths": ["desktop/emporium_app.py", "desktop/lakay_web.py", "desktop/lakay_tabs.py", "desktop/mac", "app/clavis.html", "app/clavis.json"],
         "workflows": ["mac.yml"],
         "guides": ["READ ME FIRST (Mac).txt"],
     },
@@ -37,6 +38,8 @@ KITS = {
 }
 ATTRIBUTES = """app/Lakay.html -text
 app/Lakay.html.sha256 -text
+app/clavis.html -text
+app/clavis.json -text
 builds/** binary
 *.exe binary
 *.zip binary
