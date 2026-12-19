@@ -88,6 +88,14 @@ jobs:
           if ($LASTEXITCODE -ne 0) { Write-Error "The page inside the program is not app/Lakay.html as committed and fingerprinted."; exit 1 }
           exit 0
 
+      - name: Check Clavis's page inside is the one carried (Build 28)
+        run: |
+          python -c "import sys,hashlib,json; a=open(sys.argv[1],'rb').read(); b=open(sys.argv[2],'rb').read(); m=json.load(open(sys.argv[3])); h=hashlib.sha256(a).hexdigest(); print('inside', h, len(a), 'carried', m['sha256'], m['size'], m['build']); sys.exit(0 if a==b and h==m['sha256'] and len(a)==m['size'] else 1)" "$env:PROGRAM_DIR\_internal\clavis.html" "app\clavis.html" "$env:PROGRAM_DIR\_internal\clavis.json"
+          if ($LASTEXITCODE -ne 0) { Write-Error "Clavis's page inside the program is not app/clavis.html as carried."; exit 1 }
+          python tests\t_web_host.py
+          if ($LASTEXITCODE -ne 0) { Write-Error "The browser's desktop half failed its checks."; exit 1 }
+          exit 0
+
       - name: Open the program once
         # Starts the program and waits for its own line "start: page ready"
         # (the door drawn), takes a photograph, starts it a second time (that

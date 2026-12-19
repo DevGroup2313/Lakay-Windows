@@ -98,6 +98,19 @@ def main():
         f.write("%s  Lakay.html\n" % sha)
     print("Lakay build %s (%s): app/Lakay.html, %d bytes, SHA-256 %s" % (build, date, len(out.encode("utf-8")), sha))
 
+    # Build 28: the browser's desktop half: Clavis's page carried beside Lakay's, checked by its size and SHA-256
+    # (desktop/carry_clavis.py), and Lakay's tabs exactly as make_lakay_tabs.py makes them of the family's tab host
+    sys.path.insert(0, os.path.join(HERE, "desktop"))
+    import carry_clavis
+    import make_lakay_tabs
+    bad = carry_clavis.check()
+    if bad:
+        sys.exit("build stopped: " + bad)
+    tabs_path = os.path.join(HERE, "desktop", "lakay_tabs.py")
+    if not os.path.exists(tabs_path) or open(tabs_path, encoding="utf-8").read() != make_lakay_tabs.make():
+        sys.exit("build stopped: desktop/lakay_tabs.py is not what make_lakay_tabs.py makes; run python3 desktop/make_lakay_tabs.py")
+    print("Clavis carried: %s; Lakay's tabs up to date" % json.load(open(os.path.join(HERE, "app", "clavis.json"), encoding="utf-8")).get("build"))
+
     # The web app (Build 14): the same page, for a website. Its address bar and tabs show the logo, and "Add to Home
     # Screen" (iPhone, iPad, Android) or "Add to Dock" (a Mac) and a browser's "Install" make it an app with the logo.
     # The page and its code are the same; only its policy names three more things, each from its own site only: the
