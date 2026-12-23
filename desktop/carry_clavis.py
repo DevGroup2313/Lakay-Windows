@@ -3,7 +3,9 @@
 app/clavis.html with app/clavis.json naming its build, its size and its SHA-256. The desktop program (lakay_web.py) serves it only when
 both match; build.py checks them at every build. Nothing is written into Clavis's page.
 
-    python3 desktop/carry_clavis.py <path to Clavis's clavis.html> "<its build, as Clavis names it>"     (lays it in app/)
+    python3 desktop/carry_clavis.py <path to Clavis's clavis.html> "<its build, as Clavis names it>"     (lays it in app/, and the
+                                                                                                    THIRD_PARTY_NOTICES.txt beside it in
+                                                                                                    release/licence/third_party/clavis.txt)
     python3 desktop/carry_clavis.py --check                                                         (fails if they differ)"""
 import hashlib
 import json
@@ -48,3 +50,9 @@ if __name__ == "__main__":
         json.dump(meta, f, indent=1)
         f.write("\n")
     print("carry_clavis: %s, %d bytes, SHA-256 %s, laid in app/clavis.html" % (build, meta["size"], meta["sha256"]))
+    # Clavis's own notices travel with its page (release/licence/make_notices.py gives them whole in THIRD_PARTY_NOTICES.txt)
+    notes = os.path.join(os.path.dirname(os.path.abspath(src)), "THIRD_PARTY_NOTICES.txt")
+    if not os.path.isfile(notes):
+        sys.exit("carry_clavis: Clavis's THIRD_PARTY_NOTICES.txt must lie beside its page; then run release/licence/make_notices.py")
+    shutil.copyfile(notes, os.path.join(HERE, "..", "release", "licence", "third_party", "clavis.txt"))
+    print("carry_clavis: Clavis's notices laid in release/licence/third_party/clavis.txt; now run python3 -I release/licence/make_notices.py")

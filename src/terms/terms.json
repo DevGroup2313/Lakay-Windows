@@ -1,8 +1,8 @@
 {
  "version": {
-  "en": "Version 1, 21 November 2026",
-  "fr": "Version 1, 21 novembre 2026",
-  "ht": "Vèsyon 1, 21 novanm 2026"
+  "en": "Version 2, 23 December 2026",
+  "fr": "Version 2, 23 décembre 2026",
+  "ht": "Vèsyon 2, 23 desanm 2026"
  },
  "short": [
   {
@@ -24,9 +24,9 @@
     "ht": "Anyen pa ale kay moun ki fè l la"
    },
    "b": {
-    "en": "No account with its maker, no analytics, no usage reports, no automatic update check.",
-    "fr": "Aucun compte chez son auteur, aucune statistique, aucun rapport d'usage, aucune vérification automatique de mise à jour.",
-    "ht": "Pa gen kont kay moun ki fè l la, pa gen estatistik, pa gen rapò sou itilizasyon, pa gen verifikasyon mizajou otomatik."
+    "en": "No account with its maker, no analytics, no usage reports, no automatic update check. The Browser goes online only when someone opens a site or searches in it.",
+    "fr": "Aucun compte chez son auteur, aucune statistique, aucun rapport d'usage, aucune vérification automatique de mise à jour. L'Internet ne va en ligne que quand quelqu'un y ouvre un site ou y fait une recherche.",
+    "ht": "Pa gen kont kay moun ki fè l la, pa gen estatistik, pa gen rapò sou itilizasyon, pa gen verifikasyon mizajou otomatik. Entenet ale sou entènèt sèlman lè yon moun louvri yon sit oswa fè yon rechèch ladan l."
    }
   },
   {
@@ -194,9 +194,9 @@
     "ht": "10. Sèvis lòt moun fè"
    },
    "b": {
-    "en": "The card machine's processor, the transfer providers, the websites where flights are booked, and the private network app the store's owner chooses (such as WireGuard or Tailscale) each come under their own terms. Using one, you accept its terms.",
-    "fr": "Le processeur du terminal de paiement, les fournisseurs de transferts, les sites où les vols sont réservés et l'application de réseau privé que choisit le propriétaire du magasin (comme WireGuard ou Tailscale) ont chacun leurs propres conditions. En utilisant l'un d'eux, vous acceptez ses conditions.",
-    "ht": "Processeur machin kat la, founisè transfè yo, sit kote yo rezève vòl yo, ak aplikasyon rezo prive mèt magazen an chwazi a (tankou WireGuard oswa Tailscale) chak gen pwòp kondisyon pa yo. Lè w itilize youn, ou aksepte kondisyon li."
+    "en": "The card machine's processor, the transfer providers, the websites where flights are booked, the private network app the store's owner chooses (such as WireGuard or Tailscale), the websites opened in the Browser, DuckDuckGo when words are searched there, and the sources Clavis searches each come under their own terms. Using one, you accept its terms.",
+    "fr": "Le processeur du terminal de paiement, les fournisseurs de transferts, les sites où les vols sont réservés, l'application de réseau privé que choisit le propriétaire du magasin (comme WireGuard ou Tailscale), les sites ouverts dans L'Internet, DuckDuckGo quand on y cherche des mots, et les sources où cherche Clavis ont chacun leurs propres conditions. En utilisant l'un d'eux, vous acceptez ses conditions.",
+    "ht": "Processeur machin kat la, founisè transfè yo, sit kote yo rezève vòl yo, aplikasyon rezo prive mèt magazen an chwazi a (tankou WireGuard oswa Tailscale), sit yo louvri nan Entenet, DuckDuckGo lè yo chèche mo ladan l, ak sous kote Clavis chèche yo chak gen pwòp kondisyon pa yo. Lè w itilize youn, ou aksepte kondisyon li."
    }
   },
   {
@@ -292,16 +292,28 @@
     "ht": "5. Ki lè Lakay ale sou entènèt"
    },
    "b": {
-    "en": "Never by itself. Lakay's page is forbidden to connect anywhere, except to the store's own relays once the store's owner has set them up: Lakay Relay, on the store owner's own computers, such as two Mac minis. Lakay has no analytics, no usage reports and no automatic update check. The camera, when it scans a barcode, is read on the device only. When the web app is opened from the owner's website, the website's host receives the request for the page, under its own terms.",
-    "fr": "Jamais de lui-même. La page de Lakay a l'interdiction de se connecter où que ce soit, sauf aux propres relais du magasin une fois que le propriétaire du magasin les a installés : Lakay Relay, sur ses propres ordinateurs, comme deux Mac mini. Lakay n'a ni statistiques, ni rapports d'usage, ni vérification automatique de mise à jour. La caméra, quand elle lit un code-barres, est lue sur l'appareil seulement. Quand l'app web est ouverte depuis le site du propriétaire, l'hébergeur du site reçoit la demande de la page, selon ses propres conditions.",
-    "ht": "Janm poukont li. Paj Lakay la pa gen dwa konekte okenn kote, eksepte nan pwòp relè magazen an yon fwa mèt magazen an mete yo: Lakay Relay, sou òdinatè pa l, tankou de Mac mini. Lakay pa gen estatistik, pa gen rapò sou itilizasyon, pa gen verifikasyon mizajou otomatik. Kamera a, lè l ap li yon kòdba, li sou aparèy la sèlman. Lè yo louvri aplikasyon wèb la sou sit pwopriyetè a, lame sit la resevwa demann paj la, dapre pwòp kondisyon pa l."
+    "en": "Never by itself. Lakay's page is forbidden to connect anywhere, except to the store's own relays once the store's owner has set them up: Lakay Relay, on the store owner's own computers, such as two Mac minis. Lakay has no analytics, no usage reports and no automatic update check. The camera, when it scans a barcode, is read on the device only. When the web app is opened from the owner's website, the website's host receives the request for the page, under its own terms. The Browser goes online when a person opens a site or searches in it: see 6.",
+    "fr": "Jamais de lui-même. La page de Lakay a l'interdiction de se connecter où que ce soit, sauf aux propres relais du magasin une fois que le propriétaire du magasin les a installés : Lakay Relay, sur ses propres ordinateurs, comme deux Mac mini. Lakay n'a ni statistiques, ni rapports d'usage, ni vérification automatique de mise à jour. La caméra, quand elle lit un code-barres, est lue sur l'appareil seulement. Quand l'app web est ouverte depuis le site du propriétaire, l'hébergeur du site reçoit la demande de la page, selon ses propres conditions. L'Internet va en ligne quand une personne y ouvre un site ou y fait une recherche : voir 6.",
+    "ht": "Janm poukont li. Paj Lakay la pa gen dwa konekte okenn kote, eksepte nan pwòp relè magazen an yon fwa mèt magazen an mete yo: Lakay Relay, sou òdinatè pa l, tankou de Mac mini. Lakay pa gen estatistik, pa gen rapò sou itilizasyon, pa gen verifikasyon mizajou otomatik. Kamera a, lè l ap li yon kòdba, li sou aparèy la sèlman. Lè yo louvri aplikasyon wèb la sou sit pwopriyetè a, lame sit la resevwa demann paj la, dapre pwòp kondisyon pa l. Entenet ale sou entènèt lè yon moun louvri yon sit oswa fè yon rechèch ladan l: gade 6."
    }
   },
   {
    "h": {
-    "en": "6. Between the store's own devices",
-    "fr": "6. Entre les propres appareils du magasin",
-    "ht": "6. Ant pwòp aparèy magazen an"
+    "en": "6. The Browser and Clavis",
+    "fr": "6. L'Internet et Clavis",
+    "ht": "6. Entenet ak Clavis"
+   },
+   "b": {
+    "en": "The Browser goes online only when a person opens a site or searches in it. Each site opens in a view of its own, apart from Lakay's page, so the store's books never reach it; the site and the services it calls receive what any browser sends them, under their own terms. Words typed in the address go to Clavis, the family's search engine, where Lakay carries it (on Windows and the Mac), and otherwise to DuckDuckGo; a private tab's words go to DuckDuckGo. Clavis opens in a tab of its own and reaches the sources it searches when a person searches in it. Each person's history, favourites and reading list are their own, sealed in the books with the Store Key, never in a backup and never sent to the store's other devices. The store's owner chooses in Settings what may be seen of each person's browsing: nothing (the first setting), the sites, or every page; each person is told so on their own History page. The owner, or whoever the owner lets set access, can turn the Browser off for any person. A private tab keeps nothing, and every tab closes when Lakay locks.",
+    "fr": "L'Internet ne va en ligne que quand une personne y ouvre un site ou y fait une recherche. Chaque site s'ouvre dans une vue à part, hors de la page de Lakay : les livres du magasin ne l'atteignent jamais ; le site et les services qu'il appelle reçoivent ce que tout navigateur leur envoie, selon leurs propres conditions. Les mots tapés dans l'adresse vont à Clavis, le moteur de recherche de la famille, là où Lakay l'inclut (sous Windows et sur Mac), et sinon à DuckDuckGo ; les mots d'un onglet privé vont à DuckDuckGo. Clavis s'ouvre dans un onglet à lui et atteint les sources où il cherche quand une personne y fait une recherche. L'historique, les favoris et la liste de lecture de chaque personne sont à elle, scellés dans les livres avec la Clé du magasin, jamais dans une sauvegarde et jamais envoyés aux autres appareils du magasin. Le propriétaire du magasin choisit dans les Réglages ce qui peut être vu de la navigation de chacun : rien (le premier réglage), les sites, ou chaque page ; chaque personne en est informée sur sa propre page Historique. Le propriétaire, ou la personne à qui il confie les accès, peut retirer L'Internet à toute personne. Un onglet privé ne garde rien, et tous les onglets se ferment quand Lakay se verrouille.",
+    "ht": "Entenet ale sou entènèt sèlman lè yon moun louvri yon sit oswa fè yon rechèch ladan l. Chak sit louvri nan yon fenèt pa l, apa paj Lakay la, kidonk liv magazen an pa janm rive jwenn li; sit la ak sèvis li rele yo resevwa sa tout navigatè voye ba yo, dapre pwòp kondisyon pa yo. Mo yo tape nan adrès la ale jwenn Clavis, motè rechèch fanmi an, kote Lakay pote l (sou Windows ak Mac), sinon yo ale jwenn DuckDuckGo; mo yon onglè prive ale jwenn DuckDuckGo. Clavis louvri nan yon onglè pa l e li rive jwenn sous kote li chèche yo lè yon moun fè yon rechèch ladan l. Istwa, favori ak lis lekti chak moun se pou yo, sele nan liv yo ak Kle magazen an, janm nan yon sovgad e janm voye bay lòt aparèy magazen an. Mèt magazen an chwazi nan Reglaj sa yo ka wè nan navigasyon chak moun: anyen (premye reglaj la), sit yo, oswa chak paj; yo di chak moun sa sou pwòp paj Istwa pa yo. Mèt la, oswa moun li bay dwa pou mete aksè, ka retire Entenet pou nenpòt moun. Yon onglè prive pa kenbe anyen, e tout onglè fèmen lè Lakay fèmen."
+   }
+  },
+  {
+   "h": {
+    "en": "7. Between the store's own devices",
+    "fr": "7. Entre les propres appareils du magasin",
+    "ht": "7. Ant pwòp aparèy magazen an"
    },
    "b": {
     "en": "A device joins the store only with a joining file and a pairing code, shown once on a device already in it. The joining file is a sealed backup: like every backup, it shows the store's name, the people's names and staff numbers, and the Author Studio's choices. Changes then travel sealed, by file or through the store's own relays, which cannot read them; the relays see only the store's and the devices' identifiers, when changes were left, and how large they were, and they keep the sealed changes for 30 days.",
@@ -311,9 +323,9 @@
   },
   {
    "h": {
-    "en": "7. Your choices",
-    "fr": "7. Vos choix",
-    "ht": "7. Chwa ou yo"
+    "en": "8. Your choices",
+    "fr": "8. Vos choix",
+    "ht": "8. Chwa ou yo"
    },
    "b": {
     "en": "Lakay's maker holds no data about you from Lakay, so it is in the store's hands, on its devices. The store's owner can see the books, print and save them (Reports), save a sealed backup (Settings, Backups), remove a device (Settings, Devices in step), and erase the store from a device (Settings, Erase). A person who wants to know what the store records about them asks the store's owner. For data that another service holds, such as a card processor or a transfer provider, ask that service.",
@@ -323,9 +335,9 @@
   },
   {
    "h": {
-    "en": "8. Children",
-    "fr": "8. Enfants",
-    "ht": "8. Timoun"
+    "en": "9. Children",
+    "fr": "9. Enfants",
+    "ht": "9. Timoun"
    },
    "b": {
     "en": "Lakay is made for running a store. It is not made for children under {age}.",
@@ -335,9 +347,9 @@
   },
   {
    "h": {
-    "en": "9. Changes",
-    "fr": "9. Changements",
-    "ht": "9. Chanjman"
+    "en": "10. Changes",
+    "fr": "10. Changements",
+    "ht": "10. Chanjman"
    },
    "b": {
     "en": "A new version of this notice comes with a new release of Lakay, with its date; Lakay then asks again.",

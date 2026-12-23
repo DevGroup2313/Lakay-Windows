@@ -21,6 +21,9 @@ const OWNER_PW = "a long owner sentence for the store";
 const TERMS = JSON.parse(fs.readFileSync(path.join(ROOT, "src", "terms", "terms.json"), "utf8"));
 const LICENCE = fs.readFileSync(path.join(ROOT, "LICENCE.txt"), "utf8");
 const V = TERMS.version.en;
+/* the build and its date, as this copy's lines show them (build.json; Build 28: read here, no longer written as 26 in the checks) */
+const BUILD = JSON.parse(fs.readFileSync(path.join(ROOT, "build.json"), "utf8"));
+const BUILT = (d => d.getUTCDate() + " " + d.toLocaleString("en-GB", { month: "long", timeZone: "UTC" }) + " " + d.getUTCFullYear())(new Date(BUILD.date + "T12:00:00Z"));
 
 (async () => {
   const TMP = fs.mkdtempSync(path.join(os.tmpdir(), "lakay26t-"));
@@ -117,7 +120,7 @@ const V = TERMS.version.en;
   ok(await A.evaluate(() => document.getElementById("tgAgree").disabled === false), "the tick lets I agree be pressed");
   await A.click("#tgAgree"); await wait(A, 300);
   const rec = await record(A);
-  ok(!(await A.$("#termsGate")) && rec && rec.v === V && rec.at > Date.now() - 60000 && rec.build === "26" && (await A.evaluate(() => E.terms.need())) === false,
+  ok(!(await A.$("#termsGate")) && rec && rec.v === V && rec.at > Date.now() - 60000 && rec.build === String(BUILD.build) && (await A.evaluate(() => E.terms.need())) === false,
     "I agree: the sheet closes; the version, the date and the build are kept on this device", rec);
   await A.reload(); await A.waitForSelector("#introDoor", { timeout: 20000 });
   await A.click("#introEnter"); await A.waitForSelector(".shell", { timeout: 90000 }); await wait(A, 3600);
@@ -138,7 +141,7 @@ const V = TERMS.version.en;
     lines: [...c.querySelectorAll(".lic-line")].map(x => x.textContent), sum: c.querySelector("details.lic-text > summary").textContent, plainBox: !!c.querySelector(".lic-plainbox") }; });
   ok(lc.h === "Ownership, licence and permissions" && lc.copy === "Copyright © 2026 Yannie D. Forest. All rights reserved." && /^Lakay is the sole original work of Yannie D\. Forest, its owner\./.test(lc.lines[0]),
     "Ownership, licence and permissions: the copyright, and Lakay as the owner's sole original work", lc);
-  ok(/^This copy: Lakay, build 26 \(21 November 2026\)\. A copy that did not come from the owner/.test(lc.lines[2]) && lc.sum === "Read the whole licence (version 3)" && !lc.plainBox,
+  ok(lc.lines[2].indexOf("This copy: Lakay, build " + BUILD.build + " (" + BUILT + "). A copy that did not come from the owner") === 0 && lc.sum === "Read the whole licence (version 3)" && !lc.plainBox,
     "this copy's build, and the whole licence to read (in English, its plain words are inside it)", lc);
   await A.click("#licenceRead details.lic-text > summary"); await wait(A, 200);
   const doc = await A.evaluate(() => { const d = document.querySelector("#licenceRead .lic-doc"); return { app: d.querySelector(".lcd-app").textContent, metas: [...d.querySelectorAll(".lcd-meta")].map(x => x.textContent),
@@ -185,6 +188,8 @@ const V = TERMS.version.en;
   ok(await A.evaluate(() => !document.querySelector("#termsCard .tp-contact") && /the contact its maker adds/.test(document.querySelector("#termsCard").textContent)), "cleared, the notice says so plainly again");
   await A.click('#termsCard .tp-part[data-p="short"]');
   await A.click("#privacyLink"); await wait(A, 500);
+  /* the page glides to the card: the longer Settings is (Build 28 adds the browser's card), the longer the glide */
+  await A.waitForFunction(() => Math.abs(document.getElementById("termsCard").getBoundingClientRect().top) < 260, null, { timeout: 4000 }).catch(() => { });
   ok(await A.evaluate(() => (document.querySelector('#termsCard .tp-part[aria-selected="true"]') || {}).textContent === "Privacy notice" && Math.abs(document.getElementById("termsCard").getBoundingClientRect().top) < 260),
     "Security, Read the Privacy notice: to Settings, Ownership, at the Privacy notice");
 

@@ -18,7 +18,12 @@ What the programs carry comes from their recipes: desktop/windows/emporium.spec 
 pythonnet 3.2.0 on Windows), and their dependencies. When a recipe changes what a program carries, change COMPONENTS
 and the texts with it. The page itself carries nothing made by others, and build.py puts this file in it, so the
 notices travel inside every program, and stop the build if this file is not what this script writes.
+
+Build 28: the programs for Windows and the Mac also carry Clavis, the family's search engine (app/clavis.html, its build named in
+app/clavis.json). Clavis's page carries the work of others that Clavis's own notices name; third_party/clavis.txt is Clavis's own
+THIRD_PARTY_NOTICES.txt for that build, copied whole from Clavis's repository whenever desktop/carry_clavis.py lays a new page.
 """
+import json
 import os
 import sys
 import textwrap
@@ -52,7 +57,7 @@ def wrap(s):
 
 def render():
     out = ["LAKAY: THIRD-PARTY NOTICES", "==========================", ""]
-    out.append(wrap("Lakay itself is the work of Yannie D. Forest; see LICENCE.txt. Lakay's page (the app, and the web app) carries no software, fonts or pictures made by others. Lakay's programs for Windows and the Mac carry the open-source software listed here, each under its own licence, whose texts follow. Lakay Relay, once packaged as a program, carries Python and PyInstaller too. The apps for the iPhone, the iPad and the Fire tablet carry nothing made by others: they use only the devices' own parts."))
+    out.append(wrap("Lakay itself is the work of Yannie D. Forest; see LICENCE.txt. Lakay's page (the app, and the web app) carries no software, fonts or pictures made by others. Lakay's programs for Windows and the Mac carry the open-source software listed here, each under its own licence, whose texts follow. Lakay Relay, once packaged as a program, carries Python and PyInstaller too. The programs for Windows and the Mac also carry Clavis, the family's search engine, whose page carries the work of others that Clavis's own notices name (part 4). The apps for the iPhone, the iPad and the Fire tablet carry nothing made by others: they use only the devices' own parts."))
     out += ["", "1. WHAT EACH PROGRAM CARRIES", ""]
     for where, title in (("W", "The Windows program and its installer:"), ("M", "The Mac programs (Apple silicon and Intel):"), ("R", "Lakay Relay, once packaged as a program:")):
         out.append(title)
@@ -74,6 +79,13 @@ def render():
             text = f.read().rstrip("\n")
         also = " (also typing_extensions)" if fn == "python.txt" else ""
         out += ["", "-" * 76, name + also, "-" * 76, "", text]
+    with open(os.path.join(ROOT, "app", "clavis.json"), encoding="utf-8") as f:
+        clavis = json.load(f)["build"]
+    with open(os.path.join(TEXTS, "clavis.txt"), encoding="utf-8") as f:
+        ctext = f.read().rstrip("\n")
+    out += ["", "", "4. CLAVIS, CARRIED IN THE PROGRAMS FOR WINDOWS AND THE MAC", ""]
+    out.append(wrap("Lakay's programs for Windows and the Mac carry %s, the family's search engine, made by the same owner, as its own page (app/clavis.html), opened in a tab of its own. Clavis's page carries the work of others that Clavis's own notices name. Those notices follow whole, as Clavis publishes them with that build." % clavis))
+    out += ["", "-" * 76, "Clavis's own notices (%s)" % clavis, "-" * 76, "", ctext]
     return "\n".join(out).rstrip("\n") + "\n"
 
 

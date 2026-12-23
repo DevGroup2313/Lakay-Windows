@@ -1,6 +1,7 @@
 # LAKAY | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. See LICENCE.txt.
 """Build 28: the desktop program's half of Lakay's browser (desktop/lakay_web.py, desktop/lakay_tabs.py). The platforms' own web views
-are stood in for here; GitHub's Windows and Mac computers run the real ones.
+are stood in for here. GitHub's Windows and Mac computers only open the real program once (release/workflows/mac.yml,
+.github/workflows/windows.yml); a real site in a real tab is still to be tried there.
     python3 -I tests/t_web_host.py"""
 import hashlib, http.client, json, os, re, shutil, subprocess, sys, tempfile, threading, time, types
 sys.dont_write_bytecode = True
