@@ -38,6 +38,13 @@ const SEVEN = [["citrine", "rgb(253, 244, 217)", "rgb(66, 56, 51)"], ["aquamarin
   const day = () => p.evaluate(() => { E.util.prefSet("theme", "day"); E.ui.applyLook(); });
   const night = () => p.evaluate(() => { E.util.prefSet("theme", "night"); E.ui.applyLook(); });
   const look = () => p.evaluate(() => { const s = getComputedStyle(document.querySelector(".sticky-note")); return { bg: s.backgroundColor, img: s.backgroundImage, sh: s.boxShadow }; });
+  /* Build 30: by night the note's edge eases in for about 170 to 270 ms (measured on Builds 29 and 30), so a reading at a fixed
+     200 ms caught it half way at random; the note is read once its look has held still for five frames (two seconds at most) */
+  const settled = () => p.evaluate(async () => {
+    const one = () => { const s = getComputedStyle(document.querySelector(".sticky-note")); return { bg: s.backgroundColor, img: s.backgroundImage, sh: s.boxShadow }; };
+    const t0 = performance.now(); let last = JSON.stringify(one()), still = 0;
+    while (still < 5 && performance.now() - t0 < 2000) { await new Promise(z => requestAnimationFrame(z)); const now = JSON.stringify(one()); still = now === last ? still + 1 : 0; last = now; }
+    return JSON.parse(last); });
 
   console.log("1. eleven papers, in two rows");
   await p.click('.sticky-note .sn-iconbtn[aria-label="Menu"]'); await p.waitForSelector(".sn-menu");
@@ -60,7 +67,7 @@ const SEVEN = [["citrine", "rgb(253, 244, 217)", "rgb(66, 56, 51)"], ["aquamarin
     await day(); await p.evaluate((id) => { const n = E.books.notes()[0]; n.color = id; E.schedae.render(); }, id); await wait(p, 250);
     let L = await look();
     ok(L.bg === dbg && L.sh.indexOf(edge) >= 0, id + " by day: Clavis's shade " + dbg + ", its edge " + edge + " (" + L.bg + ")");
-    await night(); await wait(p, 200); L = await look();
+    await night(); L = await settled();
     ok(L.bg === nbg && L.sh.indexOf(nedge) >= 0, id + " by night: Clavis's night " + nbg + ", its edge " + nedge + " (" + L.bg + ")");
   }
 
@@ -70,7 +77,7 @@ const SEVEN = [["citrine", "rgb(253, 244, 217)", "rgb(66, 56, 51)"], ["aquamarin
     let L = await look();
     if (dbg) ok(L.bg === dbg, id + " by day as before (" + L.bg + ")");
     else ok(/rgb\(220, 239, 255\)/.test(L.img), "larimar by day as before, Carpe Diem's light blue");
-    await night(); await wait(p, 200); L = await look();
+    await night(); L = await settled();
     ok(L.bg === nbg && (id !== "citrine" || L.sh.indexOf("rgb(36, 32, 29)") >= 0), id + " by night: " + nbg + (id === "citrine" ? ", Clavis's champagne taupe with its edge #24201d" : " as before") + " (" + L.bg + ")");
   }
   await day();

@@ -1,9 +1,10 @@
 # LAKAY | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. See LICENCE.txt.
 """Build 28: the desktop program's half of Lakay's browser (desktop/lakay_web.py, desktop/lakay_tabs.py). The platforms' own web views
 are stood in for here. GitHub's Windows and Mac computers only open the real program once (release/workflows/mac.yml,
-.github/workflows/windows.yml); a real site in a real tab is still to be tried there.
+.github/workflows/windows.yml); a real site in a real tab is still to be tried there. Build 30: Clavis's bridge, lent to Clavis's
+tab alone (section 7; tests/t_build30.js tries its script on Clavis's own page).
     python3 -I tests/t_web_host.py"""
-import hashlib, http.client, json, os, re, shutil, subprocess, sys, tempfile, threading, time, types
+import hashlib, http.client, json, os, re, shutil, subprocess, sys, tempfile, threading, time, types, urllib.parse
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 DESK = os.path.join(HERE, "..", "desktop")
@@ -192,6 +193,114 @@ ok("evaluate_js(" not in re.sub(r"#.*", "", open(os.path.join(DESK, "lakay_web.p
 for spec in ("windows/emporium.spec", "mac/emporium-mac.spec"):
     s = open(os.path.join(DESK, spec), encoding="utf-8").read()
     ok("'clavis.html'" in s and "'clavis.json'" in s and "'lakay_web'" in s and "'lakay_tabs'" in s, spec + ": Clavis's page, its check, and the browser's two parts are in the program")
+
+print("7. Build 30: Clavis's bridge, lent to Clavis's tab alone")
+ok(LT.CLAVIS["url"] == url, "hello tells the tabs Clavis's address")
+js_t, js_f = LT.clavis_js(True), LT.clavis_js(False)
+ok(('L.port!=="%d"' % port) in js_t and 'L.pathname!=="/clavis.html"' in js_t and 'L.hostname!=="127.0.0.1"' in js_t and 'L.protocol!=="http:"' in js_t
+   and "P=true" in js_t and "P=false" in js_f, "its script acts on Clavis's own address alone, and says whether this computer's tabs can be private")
+ok(not any(x in js_t for x in ("eval(", "Function(", "postMessage", "messageHandlers", "XMLHttpRequest", "fetch(")),
+   "it opens no channel of its own: no message to the program, nothing fetched, no eval")
+keep = LT.CLAVIS["url"]; LT.CLAVIS["url"] = ""
+ok(LT.clavis_js(True) == "" and not LT.is_clavis(url), "with no Clavis served, no script and no Clavis tab")
+LT.CLAVIS["url"] = keep
+others = ["http://127.0.0.1:%d/other.html" % port, "http://localhost:%d/clavis.html" % port, "https://127.0.0.1:%d/clavis.html" % port,
+          "http://127.0.0.1:%d/clavis.html" % (port + 1), "http://x:y@127.0.0.1:%d/clavis.html" % port, "https://example.com/clavis.html", ""]
+ok(LT.is_clavis(url) and LT.is_clavis(url + "#travel") and LT.is_clavis(url + "?q=a") and not any(LT.is_clavis(o) for o in others),
+   "Clavis's tab is the one showing Clavis's page at its own address; any other address, name, port or page is not")
+FARE = "https://www.google.com/travel/flights?q=Flights%20from%20LHR%20to%20PAP%20on%202027-02-06"
+def mark(what, page):
+    return "https://lakay.invalid/%s?u=%s" % (what, urllib.parse.quote(page, safe=""))
+ok(LT.clavis_asks("https://example.com/") is None and LT.clavis_asks(url) is None and LT.clavis_asks(FARE) is None, "any other address is no ask")
+ok(LT.clavis_asks(mark("private", FARE)) == ("private", FARE) and LT.clavis_asks(mark("open", FARE)) == ("open", FARE)
+   and LT.clavis_asks(mark("outside", FARE)) == ("outside", FARE), "its three asks, each with the page exactly as Clavis gave it")
+bad = [mark("eval", FARE), mark("private", "javascript:alert(1)"), mark("private", "file:///etc/passwd"), "https://lakay.invalid/private",
+       mark("private", "https://x.example/" + "a" * (LT.TAB_MAX_URL + 10))]
+ok(all(LT.clavis_asks(b) == ("", "") for b in bad), "an ask not known, a script, a file, no page, or a page too long: nothing to open")
+
+class FakeCore:
+    def __init__(self, src): self.Source = src
+class FakeWV:
+    def __init__(self, src): self.CoreWebView2 = FakeCore(src)
+class FakeHost:
+    def __init__(self): self.views, self.private_tabs, self.asked = {}, set(), []
+    def open_for_clavis(self, page, private): self.asked.append((page, private)); return 9
+class Args:
+    def __init__(self, uri): self.Uri, self.Handled = uri, False
+    def GetDeferral(self): raise AssertionError("a window was made for the ask")
+outside = []
+LT.open_url = lambda u: outside.append(u) or True
+def settle(wait=10.0):
+    """until every ask the program took has been carried out (each on a thread of its own, "app-clavis"), however slow the computer"""
+    t0 = time.time()
+    while time.time() - t0 < wait and any(t.name == "app-clavis" and t.is_alive() for t in threading.enumerate()):
+        time.sleep(0.02)
+wt = LT._WinTabs.__new__(LT._WinTabs)
+wt.host = FakeHost()
+wt.host.views = {5: (FakeWV(url + "#travel"), None), 6: (FakeWV("https://evil.example/"), None), 7: (FakeWV(url), None)}
+wt.host.private_tabs = {7}
+a1 = Args(mark("private", FARE)); wt._new(a1, 5); settle()
+ok(a1.Handled is True and wt.host.asked == [(FARE, True)], "Windows: Clavis's tab asks for a private tab: no window at the ask's address, the page in a private tab")
+a2 = Args(mark("open", FARE)); wt._new(a2, 5); settle()
+ok(a2.Handled is True and wt.host.asked[-1] == (FARE, False), "with Travel's switch off, an ordinary tab")
+a3 = Args(mark("open", FARE)); wt._new(a3, 7); settle()
+ok(wt.host.asked[-1] == (FARE, True), "a page asked from Clavis in a private tab is private too")
+a4 = Args(mark("outside", FARE)); wt._new(a4, 5); settle()
+ok(a4.Handled is True and outside == [FARE] and len(wt.host.asked) == 3, "In your browser (Clavis's Display): the computer's own browser, and no tab")
+n = len(wt.host.asked)
+a5 = Args(mark("private", FARE)); wt._new(a5, 6)
+a6 = Args(mark("private", FARE)); wt._new(a6, 99)
+a7 = Args(mark("eval", FARE)); wt._new(a7, 5)
+settle()
+ok(a5.Handled and a6.Handled and a7.Handled and len(wt.host.asked) == n and outside == [FARE],
+   "the same ask from another site's tab, from no tab, or an ask not known: nothing opens, anywhere")
+
+class O:
+    def __init__(self, **k): self.__dict__.update(k)
+def mac_wv(src, persistent=True):
+    return O(URL=lambda: O(absoluteString=lambda: src), configuration=lambda: O(websiteDataStore=lambda: O(isPersistent=lambda: persistent)))
+def action(proto="http", host="127.0.0.1", p=port):
+    return O(sourceFrame=lambda: O(securityOrigin=lambda: O(protocol=lambda: proto, host=lambda: host, port=lambda: p)))
+def broken():
+    raise RuntimeError("no frame")
+mt = LT._MacTabs.__new__(LT._MacTabs)
+mt.host = FakeHost()
+mt.clavis(mac_wv(url), action(), mark("private", FARE)); settle()
+ok(mt.host.asked == [(FARE, True)], "the Mac: Clavis's own page asks: the page in a private tab")
+mt.clavis(mac_wv(url, persistent=False), action(), mark("open", FARE)); settle()
+ok(mt.host.asked[-1] == (FARE, True), "from Clavis in a private tab, private still")
+n = len(mt.host.asked)
+mt.clavis(mac_wv("https://evil.example/"), action(), mark("private", FARE))
+mt.clavis(mac_wv(url), action("https", "evil.example", 443), mark("private", FARE))
+mt.clavis(mac_wv(url), O(sourceFrame=broken), mark("private", FARE))
+settle()
+ok(len(mt.host.asked) == n, "another site's tab, another site's frame inside Clavis's tab, or a frame that cannot be told: nothing opens")
+src = open(os.path.join(DESK, "lakay_tabs.py"), encoding="utf-8").read()
+ok(src.index("self.tabs.clavis(wv, action, s)") < src.index("return self.tabs.adopt(config, s)") and "if clavis_asks(s) is not None:" in src,
+   "the Mac: the ask is taken before WebKit's own window would be made, and no window is handed back for it")
+ok("initWithSource_injectionTime_forMainFrameOnly_(cj, start, True)" in src and "AddScriptToExecuteOnDocumentCreatedAsync(clavis_js(self.private_ok))" in src,
+   "the bridge's script is given at the start of each page in a tab (on the Mac, to the tab's own page, not its frames)")
+
+class N:
+    def __init__(self, priv): self.priv, self.made, self.shown = priv, [], []
+    def features(self): return {"private": self.priv}
+    def create(self, tid, u): self.made.append((tid, u))
+    def show(self, tid, hidden=False): self.shown.append(tid)
+w3 = Win()
+th = LT.TabHost(w3, 1); th.native = N(True)
+tid = th.open_for_clavis(FARE, True)
+def told(w):
+    return [json.loads(c[len("window.AppTabs&&AppTabs.native("):-len(");void 0")]) for c in w.js if c.startswith("window.AppTabs&&AppTabs.native(")]
+t0 = time.time()
+while time.time() - t0 < 10 and not any(e.get("t") == "new" for e in told(w3)):
+    time.sleep(0.02)
+pushed = told(w3)
+ok(tid and th.native.made == [(tid, FARE)] and tid in th.private_tabs and th.info[tid]["private"] is True and th.active == tid and th.native.shown[-1] == tid,
+   "the program opens the page itself, in a private tab, and shows it")
+ok({"t": "new", "id": tid, "url": FARE, "active": True, "loading": True, "private": True} in pushed,
+   "and tells Lakay's page of the new private tab, as it tells of a page's own new window")
+th2 = LT.TabHost(Win(), 1); th2.native = N(False)
+ok(th2.open_for_clavis(FARE, True) == 0 and th2.native.made == [], "where this computer's tabs cannot keep nothing, no tab is opened and called private")
 
 print("\n%d passed, %d failed" % (passed, failed))
 sys.exit(1 if failed else 0)
