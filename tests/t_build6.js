@@ -71,7 +71,7 @@ const OWNER_PW = "kreyol and coffee 2026", FIRST_PW = "first one for rose", ROSE
   p2.on("pageerror", e => errors.push(e.message));
   await p2.goto(URL); await p2.waitForSelector("#introProtect", { timeout: 20000 });
   await p2.click("#introProtect");
-  await p2.fill("#ldStore", "Mizik Depot Test"); await p2.fill("#ldUser", "Yannie");
+  await p2.fill("#ldStore", "Mizik Depot Test"); await p2.fill("#ldUser", "Nadège");
   await p2.fill("#ldP1", OWNER_PW); await p2.fill("#ldP2", OWNER_PW);
   await p2.click("#ldNext");
   await p2.waitForSelector(".ild-words li", { timeout: 60000 });
@@ -130,17 +130,17 @@ const OWNER_PW = "kreyol and coffee 2026", FIRST_PW = "first one for rose", ROSE
   await p2.click("#statusPill"); await p2.click("#signOutKey");
   await p2.waitForSelector("#lockDoor #ldName", { state: "visible", timeout: 20000 });
   ok(/Rose clocked out/.test(await p2.textContent("#lockDoor")), "the door says Rose clocked out and signed out");
-  await p2.fill("#ldName", "Yannie"); await p2.fill("#ldPw", OWNER_PW); await p2.click("#ldGo");
+  await p2.fill("#ldName", "Nadège"); await p2.fill("#ldPw", OWNER_PW); await p2.click("#ldGo");
   await p2.waitForSelector(".shell", { timeout: 60000 });
   await p2.click("#statusPill"); await p2.click("#signOutKey");
   await p2.waitForSelector("#lockDoor #ldName", { state: "visible", timeout: 20000 });
   const plain = await p2.textContent("#signedOutLine");
-  ok(/Yannie signed out\./.test(plain) && !/clock/.test(plain), "the owner, not on the clock, is simply signed out (" + plain.trim() + ")");
+  ok(/Nadège signed out\./.test(plain) && !/clock/.test(plain), "the owner, not on the clock, is simply signed out (" + plain.trim() + ")");
 
   console.log("The owner signs in by ID, and sees it all");
   await p2.fill("#ldName", "1001"); await p2.fill("#ldPw", OWNER_PW); await p2.click("#ldGo");
   await p2.waitForSelector(".shell", { timeout: 60000 });
-  ok(/Yannie/.test(await p2.textContent("#statusPill")), "the owner signs in with the ID 1001");
+  ok(/Nadège/.test(await p2.textContent("#statusPill")), "the owner signs in with the ID 1001");
   await p2.click('.nav-btn[data-room="team"]'); await p2.waitForSelector("#teamHours");
   const rose = await p2.$$eval('#teamHours tbody tr td', tds => tds.map(td => td.textContent).join(" | "));
   ok(/Rose \| 1002 \| 1 \|/.test(rose), "Rose's shift is on the time card (" + rose + ")");

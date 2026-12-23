@@ -172,7 +172,7 @@ const BUILT = (d => d.getUTCDate() + " " + d.toLocaleString("en-GB", { month: "l
 
   console.log("The owner's real store");
   await A.evaluate(() => E.books.lock("hand")); await A.waitForSelector("#introDoor");
-  await A.evaluate(pw => E.books.prepareSetup({ storeName: "Lakay Terms Test", ownerName: "Yannie", password: pw, currency: "USD" }).then(h => h.finish()).then(() => E.app.opened()), OWNER_PW);
+  await A.evaluate(pw => E.books.prepareSetup({ storeName: "Lakay Terms Test", ownerName: "Nadège", password: pw, currency: "USD" }).then(h => h.finish()).then(() => E.app.opened()), OWNER_PW);
   await A.waitForSelector(".shell", { timeout: 60000 }); await wait(A, 600);
   ok(!(await A.$("#termsGate")), "this device agreed once: its own store opens with no sheet");
   await A.evaluate(() => E.ui.go("settings")); await A.waitForSelector("#termsCard");
@@ -204,7 +204,7 @@ const BUILT = (d => d.getUTCDate() + " " + d.toLocaleString("en-GB", { month: "l
   await A.click("#introEnter"); await A.waitForSelector("#termsGate .tg", { timeout: 8000 });
   await A.check("#tgTick"); await A.click("#tgAgree"); await wait(A, 200);
   ok((await record(A)).v === V && !(await A.$("#termsGate")), "agreed to the new version: the sign-in is there to use");
-  await A.fill("#ldName", "Yannie"); await A.fill("#ldPw", OWNER_PW); await A.click("#ldGo"); await A.waitForSelector(".shell", { timeout: 60000 });
+  await A.fill("#ldName", "Nadège"); await A.fill("#ldPw", OWNER_PW); await A.click("#ldGo"); await A.waitForSelector(".shell", { timeout: 60000 });
   ok(!(await A.$("#termsGate")), "signed in, with nothing more to answer");
 
   console.log("French and Kreyòl");

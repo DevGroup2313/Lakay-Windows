@@ -323,7 +323,7 @@ const OWNER_PW = "kreyol and coffee 2026", ANA_FIRST = "first key for ana", ANA_
   const r = await real.newPage(); r.on("pageerror", e => errors.push(e.message));
   await r.goto(PAGE); await r.waitForSelector("#introProtect", { timeout: 20000 });
   await r.click("#introProtect");
-  await r.fill("#ldStore", "Lakay Leaders Test"); await r.fill("#ldUser", "Yannie");
+  await r.fill("#ldStore", "Lakay Leaders Test"); await r.fill("#ldUser", "Nadège");
   await r.fill("#ldP1", OWNER_PW); await r.fill("#ldP2", OWNER_PW);
   await r.click("#ldNext");
   await r.waitForSelector(".ild-words li", { timeout: 60000 });

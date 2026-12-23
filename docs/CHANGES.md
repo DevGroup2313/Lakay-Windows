@@ -4,6 +4,14 @@ Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED.
 
 The newest build is first. The build number also shows in Lakay's About.
 
+## Build 29 (23 December 2026): Clavis 208 carried
+
+The owner's word (23 December 2026), of Clavis 208's previews: "I approve of the previews, please build them into the app and commit and push them everywhere".
+
+- **Clavis 208** in the programs for Windows and the Mac (`app/clavis.html`, checked by its size and SHA-256 in `app/clavis.json`). In Clavis's Travel, the key Check shows the country the fare sites see, asking Cloudflare only when it is pressed (the owner's answer of the same day: "Separate VPN app"). In its own apps, Clavis 208 also opens Travel's fare sites, airlines and trains in private tabs; inside Lakay that waits for Build 30, since Lakay's tabs are not yet told which of Clavis's links it wants private. Until then Travel's switch stays greyed, and its fare sites open in Lakay's ordinary tabs, as Clavis 207's did. Clavis's privacy notice is now its Version 2, so Clavis asks for it again in its own tab. Lakay's own terms and privacy notice are unchanged.
+- **The tests** give the shop's owner an invented name (Nadège) where they used the owner's own first name.
+- On the iPhone, the iPad and the Fire tablet, and in the web app, Build 29 is Build 28 under its new number: Clavis inside them is Build 30.
+
 ## Build 28 (23 December 2026): Lakay's own browser, with Clavis
 
 The owner's words (17 December 2026): "give Lakay its own web browser matching that of Clavis, Ingenium and Phaistos with full and exact parity but customised and personalised for the Lakay app and its logo, identity and functions and also wire Clavis's search engine into the app and its browser in the same way". Her answers to the questionnaire of 17 December set its names, its key, who may use it and what the owner may see.

@@ -104,7 +104,7 @@ function ok(cond, what) { if (cond) { passed++; console.log("  ok   " + what); }
   p2.on("pageerror", e => errors.push(e.message));
   await p2.goto(URL); await p2.waitForSelector("#introProtect", { timeout: 20000 });
   await p2.click("#introProtect");
-  await p2.fill("#ldStore", "Mizik Depot Test"); await p2.fill("#ldUser", "Yannie");
+  await p2.fill("#ldStore", "Mizik Depot Test"); await p2.fill("#ldUser", "Nadège");
   ok(await p2.locator("#ldP1 + .pw-peek").count() === 1 && await p2.locator("#ldP2 + .pw-peek").count() === 1, "both new-password fields have the key");
   await p2.fill("#ldP1", "kreyol and coffee 2026"); await p2.fill("#ldP2", "kreyol and coffee 2026");
   await p2.click("#ldNext");

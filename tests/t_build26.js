@@ -71,13 +71,13 @@ const PORTS = [18771, 18772];
     await p.setInputFiles("#joinFile", f); await wait(p, 500); await p.waitForSelector("#joinCode");
     await p.fill("#joinCode", inv.code); await p.click("#joinGo");
     await p.waitForSelector("#ldName", { timeout: 60000 });
-    await p.fill("#ldName", "Yannie"); await p.fill("#ldPw", OWNER_PW); await p.click("#ldGo");
+    await p.fill("#ldName", "Nadège"); await p.fill("#ldPw", OWNER_PW); await p.click("#ldGo");
     await p.waitForSelector(".shell", { timeout: 60000 });
   }
 
   console.log("The counter (A): claiming the relays and connecting");
   const A = await device();
-  await A.evaluate(pw => E.books.prepareSetup({ storeName: "Lakay Relay Test", ownerName: "Yannie", password: pw, currency: "USD" }).then(h => h.finish()).then(() => E.app.opened()), OWNER_PW);
+  await A.evaluate(pw => E.books.prepareSetup({ storeName: "Lakay Relay Test", ownerName: "Nadège", password: pw, currency: "USD" }).then(h => h.finish()).then(() => E.app.opened()), OWNER_PW);
   await A.waitForSelector(".shell", { timeout: 60000 });
   const cd = await A.evaluate(() => E.books.addItem({ name: "Kompa classics, volume 3 (CD)", cat: "music", price: 1299, cost: 650, openingStock: 20, reorderAt: 4, taxId: null, barcode: "" }).then(i => i.id));
   await settings(A);
@@ -120,7 +120,7 @@ const PORTS = [18771, 18772];
   await A.click("#relNow");
   ok(await until(async () => (await stock(A, cd)) === 16, 20000), "Exchange now, on A's sign: A takes B's sale (A: " + await stock(A, cd) + ")");
   await A.evaluate(() => { const c = document.querySelector(".layer .dialog button:not(.primary)"); if (c) c.click(); }); await wait(A, 200);
-  const sealedOnly = [0, 1].every(i => fs.readdirSync(path.join(relays[i].dir, "bundles")).every(f => !/Kompa|Yannie|receipt/i.test(fs.readFileSync(path.join(relays[i].dir, "bundles", f), "utf8"))));
+  const sealedOnly = [0, 1].every(i => fs.readdirSync(path.join(relays[i].dir, "bundles")).every(f => !/Kompa|Nadège|receipt/i.test(fs.readFileSync(path.join(relays[i].dir, "bundles", f), "utf8"))));
   ok(sealedOnly, "the relays hold only sealed bundles: no item, no name in their files");
   ok(await A.evaluate(() => E.books.verify().then(r => r.ok)) && await B.evaluate(() => E.books.verify().then(r => r.ok)), "Verify passes on both");
 
@@ -197,7 +197,7 @@ const PORTS = [18771, 18772];
   await P.evaluate(() => E.ui.go("settings")); await P.waitForSelector("#set-devices");
   ok(await P.locator("#relBlock").count() === 0 && await P.locator("#relaySign").count() === 0, "the practice store has no relays and no sign");
   const Z = await device(1280, path.join(ROOT, "app", "Lakay.html"));
-  await Z.evaluate(pw => E.books.prepareSetup({ storeName: "No Relay", ownerName: "Yannie", password: pw, currency: "USD" }).then(h => h.finish()).then(() => E.app.opened()), OWNER_PW);
+  await Z.evaluate(pw => E.books.prepareSetup({ storeName: "No Relay", ownerName: "Nadège", password: pw, currency: "USD" }).then(h => h.finish()).then(() => E.app.opened()), OWNER_PW);
   await Z.waitForSelector(".shell", { timeout: 60000 });
   await settings(Z);
   ok(/no relays yet/.test(await Z.textContent("#relBlock")) && await Z.locator("#relConnect").count() === 0, "the released page, with no relay in build.json, says so and offers nothing to connect");

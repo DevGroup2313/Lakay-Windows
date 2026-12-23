@@ -30,7 +30,7 @@ const wait = (p, ms) => p.waitForTimeout(ms);
 
   /* Build 24: the Author Studio opens only in the store's own books, for the owner; this test sets one up */
   await p.goto(PAGE); await p.waitForSelector("#introProtect", { timeout: 20000 });
-  await p.evaluate(() => E.books.prepareSetup({ storeName: "Lakay Author Test", ownerName: "Yannie", password: "a long owner sentence for the studio", currency: "USD" }).then(h => h.finish()).then(() => E.app.opened()));
+  await p.evaluate(() => E.books.prepareSetup({ storeName: "Lakay Author Test", ownerName: "Nadège", password: "a long owner sentence for the studio", currency: "USD" }).then(h => h.finish()).then(() => E.app.opened()));
   await p.waitForSelector(".shell", { timeout: 90000 });
   await p.evaluate(() => { E.util.prefSet("theme", "day"); E.util.prefSet("tips", "0"); E.ui.applyLook(); });
 
@@ -137,7 +137,7 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   await p.click("#studioHistory"); await p.waitForSelector("#studioLog li", { timeout: 10000 });
   const log = await p.textContent("#studioLog");
   ok(/The app's name/.test(log) && /phrases? \(English\)/.test(log) && /The colours/.test(log) && /The receipt's lines/.test(log), "the history says what was changed");
-  ok(/Yannie/.test(log), "and by whom (the owner, by name)");
+  ok(/Nadège/.test(log), "and by whom (the owner, by name)");
   const [dl] = await Promise.all([p.waitForEvent("download"), p.click("#studioExport")]);
   const file = path.join(os.tmpdir(), "lakay-studio-" + Date.now() + ".json"); await dl.saveAs(file);
   const body = JSON.parse(fs.readFileSync(file, "utf8"));

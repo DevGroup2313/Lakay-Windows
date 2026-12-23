@@ -28,7 +28,7 @@ const PW = 'Patties are hot at noon!', PW2 = 'Kafe lakay se kafe lakay 2026';
   await click('#setupBegin'); await click('#s1Next');
   await click('#s2Next');
   ok(await text('#setupStore-e') !== '', 'setup refuses an empty store name');
-  await fill('#setupStore', 'Kafe Lakay Test'); await fill('#setupOwner', 'Yannie'); await click('#s2Next');
+  await fill('#setupStore', 'Kafe Lakay Test'); await fill('#setupOwner', 'Nadège'); await click('#s2Next');
   await fill('#setupPw1', 'short'); await fill('#setupPw2', 'short'); await click('#s3Next');
   ok(await text('#setupPw1-e') !== '', 'setup refuses a password under 10 characters');
   await fill('#setupPw1', PW); await fill('#setupPw2', PW); await click('#s3Next');
@@ -137,7 +137,7 @@ const PW = 'Patties are hot at noon!', PW2 = 'Kafe lakay se kafe lakay 2026';
   const raw = await p.evaluate(() => new Promise(r => { const q = indexedDB.open('emporium'); q.onsuccess = () => { const db = q.result, out = []; const tx = db.transaction(['rec', 'journal']);
     ['rec', 'journal'].forEach(n => { const c = tx.objectStore(n).openCursor(); c.onsuccess = () => { const k = c.result; if (k) { out.push(Array.from(k.value.ct).map(x => String.fromCharCode(x)).join('')); k.continue(); } }; });
     tx.oncomplete = () => r(out.join('\n')); }; }));
-  ok(raw.length > 1000 && !/Kompa|Champagne|Yannie|Kafe Lakay|1299|HYPERLINK/.test(raw), 'the records and the ledger hold no readable name or price');
+  ok(raw.length > 1000 && !/Kompa|Champagne|Nadège|Kafe Lakay|1299|HYPERLINK/.test(raw), 'the records and the ledger hold no readable name or price');
 
   /* ---------- verify, lock, sign in ---------- */
   await p.evaluate(() => Emporium.ui.go('settings')); await click('#verifyKey'); await p.waitForSelector('#verifyResult');

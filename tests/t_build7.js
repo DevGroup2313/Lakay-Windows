@@ -27,7 +27,7 @@ const OWNER_PW = "kreyol and coffee 2026";
 
   console.log("A store is set up");
   await p.click("#introProtect");
-  await p.fill("#ldStore", "Boutik Test"); await p.fill("#ldUser", "Yannie");
+  await p.fill("#ldStore", "Boutik Test"); await p.fill("#ldUser", "Nadège");
   await p.fill("#ldP1", OWNER_PW); await p.fill("#ldP2", OWNER_PW);
   await p.click("#ldNext"); await p.waitForSelector(".ild-words li", { timeout: 60000 });
   const groups = await p.$$eval(".ild-words li", lis => lis.map(li => li.textContent.slice(li.querySelector("b").textContent.length).trim()));
@@ -57,7 +57,7 @@ const OWNER_PW = "kreyol and coffee 2026";
   ok((await p.inputValue("#ldName")) === "Yannie D. Forest", "the name field is prefilled with the name remembered last (which differs from the first one)");
   await p.fill("#ldPw", OWNER_PW); await p.click("#ldGo");
   await p.waitForSelector(".shell", { timeout: 60000 });
-  ok(/Yannie/.test(await p.textContent("#statusPill")), "a differently remembered name no longer shuts the owner out");
+  ok(/Nadège/.test(await p.textContent("#statusPill")), "a differently remembered name no longer shuts the owner out");
   await p.evaluate(() => E.books.lock("test")); await p.waitForSelector("#introDoor #introLock", { timeout: 20000 });
   await p.click("#introLock"); await p.waitForSelector("#lockDoor #ldName", { state: "visible" });
   await p.fill("#ldName", "anybody at all"); await p.fill("#ldPw", OWNER_PW); await p.click("#ldGo");

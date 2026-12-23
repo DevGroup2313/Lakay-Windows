@@ -53,7 +53,7 @@ const OWNER_PW = "a long owner sentence for the store", MARIE_FIRST = "Marie's f
 
   console.log("Device A: the owner adds a device");
   const A = await device();
-  await A.evaluate(pw => E.books.prepareSetup({ storeName: "Lakay Pairing Test", ownerName: "Yannie", password: pw, currency: "USD" }).then(h => h.finish()).then(() => E.app.opened()), OWNER_PW);
+  await A.evaluate(pw => E.books.prepareSetup({ storeName: "Lakay Pairing Test", ownerName: "Nadège", password: pw, currency: "USD" }).then(h => h.finish()).then(() => E.app.opened()), OWNER_PW);
   await A.waitForSelector(".shell", { timeout: 60000 });
   const cd = await A.evaluate(([pw, mpw]) => E.books.addItem({ name: "Kompa classics, volume 3 (CD)", cat: "music", price: 1299, cost: 650, openingStock: 20, reorderAt: 4, taxId: null, barcode: "" })
     .then(i => E.books.addPerson({ name: "Marie", access: ["sell"], preset: "cashier", password: mpw }, pw).then(() => i.id)), [OWNER_PW, MARIE_FIRST]);
@@ -113,9 +113,9 @@ const OWNER_PW = "a long owner sentence for the store", MARIE_FIRST = "Marie's f
   await Bp.waitForSelector("#ldName", { timeout: 60000 });
   ok(/device B of Lakay Pairing Test/.test(await Bp.textContent("#lockDoor")), "the code typed in small letters with spaces joins too, and the door says this device is now B");
   ok(await Bp.evaluate(() => !E.books.isOpen), "joining opens no books: the door asks for a password");
-  await Bp.fill("#ldName", "Yannie"); await Bp.fill("#ldPw", OWNER_PW); await Bp.click("#ldGo");
+  await Bp.fill("#ldName", "Nadège"); await Bp.fill("#ldPw", OWNER_PW); await Bp.click("#ldGo");
   await Bp.waitForSelector(".shell", { timeout: 60000 });
-  ok(await Bp.evaluate(() => E.books.device.code + " " + E.books.user.name) === "B Yannie", "the owner signs in on B with the owner's own password");
+  ok(await Bp.evaluate(() => E.books.device.code + " " + E.books.user.name) === "B Nadège", "the owner signs in on B with the owner's own password");
   ok(await Bp.evaluate(() => E.books.state().items && Object.values(E.books.state().items).some(i => /Kompa/.test(i.name))), "B holds the store's goods");
   await settings(Bp);
   list = await rows(Bp);
@@ -174,7 +174,7 @@ const OWNER_PW = "a long owner sentence for the store", MARIE_FIRST = "Marie's f
   await Cp.click("#introJoin"); await Cp.waitForSelector("#joinPick");
   await Cp.setInputFiles("#joinFile", join2.path); await Cp.waitForSelector("#joinCode");
   await Cp.fill("#joinCode", code2); await Cp.click("#joinGo"); await Cp.waitForSelector("#ldName", { timeout: 60000 });
-  await Cp.fill("#ldName", "Yannie"); await Cp.fill("#ldPw", OWNER_PW); await Cp.click("#ldGo"); await Cp.waitForSelector(".shell", { timeout: 60000 });
+  await Cp.fill("#ldName", "Nadège"); await Cp.fill("#ldPw", OWNER_PW); await Cp.click("#ldGo"); await Cp.waitForSelector(".shell", { timeout: 60000 });
   const cToA = await saveFor(Cp, "A", "c2a");
   r = await takeIn(A, cToA);
   ok(/was removed from the store/.test(r.txt), "a device that joined with a cancelled invitation (it could not know) is refused when its changes come: " + r.txt);

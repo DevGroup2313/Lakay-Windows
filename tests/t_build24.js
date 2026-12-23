@@ -48,7 +48,7 @@ const OWNER_PW = "a long owner sentence for two devices", JEAN_PW = "Jean counts
 
   console.log("Device A: a store of its own, with the stamps of Build 24");
   const A = await device();
-  await A.evaluate(pw => E.books.prepareSetup({ storeName: "Lakay Two Devices", ownerName: "Yannie", password: pw, currency: "USD" }).then(h => h.finish()).then(() => E.app.opened()), OWNER_PW);
+  await A.evaluate(pw => E.books.prepareSetup({ storeName: "Lakay Two Devices", ownerName: "Nadège", password: pw, currency: "USD" }).then(h => h.finish()).then(() => E.app.opened()), OWNER_PW);
   await A.waitForSelector(".shell", { timeout: 60000 });
   const ids = await A.evaluate(pw => {
     const B = E.books, out = {};
@@ -126,7 +126,7 @@ const OWNER_PW = "a long owner sentence for two devices", JEAN_PW = "Jean counts
   ok(/Jean/.test(doorA), "A's door knows Jean, added on B");
   const jeanIn = await A.evaluate(([jpw]) => E.books.lock("test").then(() => E.books.signIn("Jean", jpw)).then(() => E.books.user.name, e => e.code), [JEAN_PW]);
   ok(jeanIn === "Jean", "Jean signs in on A with the first password given him on B");
-  await A.evaluate(pw => E.books.lock("test").then(() => E.books.signIn("Yannie", pw)).then(() => E.app.opened()), OWNER_PW);
+  await A.evaluate(pw => E.books.lock("test").then(() => E.books.signIn("Nadège", pw)).then(() => E.app.opened()), OWNER_PW);
   await A.waitForSelector(".shell", { timeout: 60000 });
 
   console.log("What a bundle refuses");
@@ -251,7 +251,7 @@ const OWNER_PW = "a long owner sentence for two devices", JEAN_PW = "Jean counts
   ok(await pp.evaluate(() => E.books.saveCustom({ names: { app: "Not mine" } }, ["names.app"]).then(() => "saved", e => e.code)) === "denied", "the books refuse the Studio's changes from the practice store");
   ok(await pp.evaluate(() => { E.ui.go("guide"); return !document.querySelector('.guide-key[data-a="studio"]'); }), "and the Guidebook leaves out its chapter");
   ok(await A.locator('.nav-btn[data-room="studio"]').count() === 1, "the owner of the store's own books still has it");
-  const staffSees = await A.evaluate(([jpw, pw]) => E.books.lock("test").then(() => E.books.signIn("Jean", jpw)).then(() => { const r = E.ui.allowed("studio"); return E.books.lock("test").then(() => E.books.signIn("Yannie", pw)).then(() => r); }), [JEAN_PW, OWNER_PW]);
+  const staffSees = await A.evaluate(([jpw, pw]) => E.books.lock("test").then(() => E.books.signIn("Jean", jpw)).then(() => { const r = E.ui.allowed("studio"); return E.books.lock("test").then(() => E.books.signIn("Nadège", pw)).then(() => r); }), [JEAN_PW, OWNER_PW]);
   ok(staffSees === false, "no one on the staff may open it");
   /* the Home */
   await pp.evaluate(() => E.ui.go("home")); await wait(pp, 900);

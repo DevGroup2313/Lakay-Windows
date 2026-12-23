@@ -110,7 +110,7 @@ const OWNER_PW = "kreyol and coffee 2026";
   await p.evaluate(() => E.books.useBooks(false));
   await p.goto(URL); await p.waitForSelector("#introDoor .intro-card", { timeout: 20000 });
   await p.click("#introProtect");
-  await p.fill("#ldStore", "Boutik Test"); await p.fill("#ldUser", "Yannie");
+  await p.fill("#ldStore", "Boutik Test"); await p.fill("#ldUser", "Nadège");
   await p.fill("#ldP1", OWNER_PW); await p.fill("#ldP2", OWNER_PW);
   await p.click("#ldNext"); await p.waitForSelector(".ild-words li", { timeout: 60000 });
   const groups = await p.$$eval(".ild-words li", lis => lis.map(li => li.textContent.slice(li.querySelector("b").textContent.length).trim()));
