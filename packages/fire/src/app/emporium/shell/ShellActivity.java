@@ -587,23 +587,15 @@ public class ShellActivity extends Activity {
         }
     }
 
-    /* Build 37: inside Lakay only Lakay's side keys stand at the side (the owner's rule, 24 December 2026: "only the hosting app's side
-       buttons should be there"): Clavis's own column of side keys (#fabs) and its float key (#fab-float) are put out of view by a rule
-       of style, given to Clavis's own page as soon as it can be seen and again once it has loaded, as Lakay's program for Windows and the
-       Mac and its app for the iPhone and the iPad do, and as Ingenium and Phaistos do. */
-    static final String CLAVIS_SIDE_JS = "(function(){try{if(location.host!=='" + CLAVIS_HOST + "')return;var D=document;"
-            + "if(D.getElementById('lakay-side'))return;var s=D.createElement('style');s.id='lakay-side';"
-            + "s.textContent='#fabs,#fab-float{display:none!important}';(D.head||D.documentElement).appendChild(s);}catch(e){}})()";
-
-    static void clavisSide(WebView view) {
-        try { view.evaluateJavascript(CLAVIS_SIDE_JS, null); } catch (Throwable ignored) { }
-    }
-
     /* Build 31: what Clavis's page is given in its own view, window.CarpeNative, as Clavis's own Fire app names it: its links open
        over it in Lakay's browser view (or the tablet's browser, as its Display says), a private page in a private view, the files it
        saves go to the Save dialog, the clipboard serves its own menus, and it is told Lakay's Day or Night. It answers only while the
        view shows Clavis's own page; the view never holds another page (shouldInterceptRequest below). Android lends it to every frame
-       of that page, as in Clavis's own app; the page's only frame from elsewhere is its map. */
+       of that page, as in Clavis's own app; the page's only frame from elsewhere is its map.
+       Build 38, at the owner's word of 24 December 2026 ("I want them fully present inside of the Clavis app and all of its pages and
+       browsers as long as there is no conflict"): Clavis keeps its own side keys here. Its view covers the whole of Lakay, so no side
+       key of Lakay's stands beside it, and nothing here puts Clavis's out of view (Build 37 had, and left the screen with none). Only
+       Lakay's program for Windows and the Mac, where Lakay's own side keys stand over Clavis's tab, sets them aside. */
     public class ClavisBridge {
         private boolean own() {
             LakayBrowser c = clavisView;
@@ -850,8 +842,7 @@ public class ShellActivity extends Activity {
 
                     @Override public void onPageStarted(WebView view, String url, android.graphics.Bitmap icon) { at = url == null ? "" : url; paint(); }
                     @Override public void doUpdateVisitedHistory(WebView view, String url, boolean isReload) { at = url == null ? "" : url; paint(); }
-                    @Override public void onPageCommitVisible(WebView view, String url) { clavisSide(view); }   // Build 37: Lakay's side keys alone
-                    @Override public void onPageFinished(WebView view, String url) { clavisSide(view); paint(); }
+                    @Override public void onPageFinished(WebView view, String url) { paint(); }
                 });
                 site.setWebChromeClient(new WebChromeClient() {
                     @Override public void onProgressChanged(WebView view, int p) { progress(p); }

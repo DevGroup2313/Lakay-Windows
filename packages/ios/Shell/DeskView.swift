@@ -692,9 +692,10 @@ final class LakayBrowserViewController: UIViewController, WKNavigationDelegate, 
        (as Lakay's program for Windows and the Mac lends Clavis's tab): its links open over it in Lakay's browser view, private
        ones in a private view; with its Display set to open pages in the device's browser, in Safari; a file it saves goes to
        the share sheet. Clavis takes Lakay's Day or Night from the view's own look.
-       Build 37: inside Lakay only Lakay's side keys stand at the side (the owner's rule, 24 December 2026: "only the hosting app's
-       side buttons should be there"): Clavis's own column of side keys (#fabs) and its float key (#fab-float) are put out of view
-       by a rule of style set as the page begins, as Lakay's program for Windows and the Mac does, and as Ingenium and Phaistos do. */
+       Build 38, at the owner's word of 24 December 2026 ("I want them fully present inside of the Clavis app and all of its pages
+       and browsers as long as there is no conflict"): Clavis keeps its own side keys here. Its view covers the whole of Lakay, so
+       no side key of Lakay's stands beside it, and nothing here puts Clavis's out of view (Build 37 had, and left the screen with
+       none). Only Lakay's program for Windows and the Mac, where Lakay's own side keys stand over Clavis's tab, sets them aside. */
     static let clavisBridge = """
     (function () {
       try {
@@ -710,10 +711,6 @@ final class LakayBrowserViewController: UIViewController, WKNavigationDelegate, 
           pages: function (mode) { ask({ pages: mode === "outside" ? "outside" : "clavis" }); }
         });
         Object.defineProperty(window, "CarpeNative", { value: lend, configurable: false, enumerable: false, writable: false });
-        var D = document;
-        var side = function () { try { if (D.getElementById("lakay-side")) return; var s = D.createElement("style"); s.id = "lakay-side"; s.textContent = "#fabs,#fab-float{display:none!important}"; (D.head || D.documentElement).appendChild(s); } catch (e) {} };
-        if (D.documentElement) side(); else { try { var mo = new MutationObserver(function () { if (D.documentElement) { mo.disconnect(); side(); } }); mo.observe(D, { childList: true }); } catch (e) {} }
-        D.addEventListener("DOMContentLoaded", side);
       } catch (e) {}
     })();
     """

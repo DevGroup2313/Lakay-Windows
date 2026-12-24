@@ -34,8 +34,10 @@
        shades to the sticky notes colour shades on all of my apps's Schedae panel"; and (17 December 2026): "please only show the dark
        colour shades of the sticky notes on Night mode and keep the light ones on Day mode". The family's four plain papers, with the
        family's names (Ingenium 8.56, Clavis 200 and 201): by Day each its own shade, by Night each its own dark twin. Lakay already
-       has a Moonstone paper, so White's night shade is called pale slate here (Clavis calls it a moonstone grey). */
-    { id: "white", name: "White" }, { id: "lightgrey", name: "Light grey" }, { id: "darkgrey", name: "Dark grey" }, { id: "black", name: "Black" }];
+       has a Moonstone paper, so White's night shade is called pale slate here (Clavis calls it a moonstone grey). Build 38, her answer
+       of 24 December 2026, "Use gem names": named for gems, as Lakay's other papers are, Snow Quartz, Grey Agate, Hematite and Onyx.
+       The ids stay as they were, so a note made with one of them keeps its paper. */
+    { id: "white", name: "Snow Quartz" }, { id: "lightgrey", name: "Grey Agate" }, { id: "darkgrey", name: "Hematite" }, { id: "black", name: "Onyx" }];
   var BEFORE = { gold: "citrine", sky: "larimar", rose: "rosequartz", sage: "jade", violet: "moonstone", ivory: "pearl",
     mango: "citrine", lanme: "aquamarine", flanbwayan: "rosequartz", zaboka: "jade", douvanjou: "moonstone", kokoye: "pearl" };
   /* a paper's swatch carries its name, and its colour by day and by night, for the name tip (09-nametip.js), as in

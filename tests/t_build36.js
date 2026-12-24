@@ -77,7 +77,8 @@ function contrast(a, b) {
     n3: ["rgb(75, 79, 86)", "rgb(50, 52, 57)", "rgb(236, 229, 211)"], n4: ["rgb(13, 13, 13)", "rgb(0, 0, 0)", "rgb(240, 240, 240)"] };
   const NIGHT = { n1: ["rgb(70, 70, 70)", "rgb(45, 45, 45)", "rgb(240, 240, 240)"], n2: ["rgb(52, 55, 61)", "rgb(33, 35, 39)", null],
     n3: ["rgb(39, 41, 46)", "rgb(24, 25, 28)", null], n4: ["rgb(13, 13, 13)", "rgb(0, 0, 0)", "rgb(240, 240, 240)"] };
-  const NAMES = { n1: "White", n2: "Light grey", n3: "Dark grey", n4: "Black" };
+  /* Build 38, the owner's answer of 24 December 2026, "Use gem names": the four plain papers are named for gems; their ids are unchanged */
+  const NAMES = { n1: "Snow Quartz", n2: "Grey Agate", n3: "Hematite", n4: "Onyx" };
   for (const [mode, want] of [["day", DAY], ["night", NIGHT]]) {
     await theme(p, mode); await wait(p, 300);
     for (const id of ["n1", "n2", "n3", "n4"]) {
@@ -254,9 +255,9 @@ function contrast(a, b) {
   ok(await p.$$eval(".sn-rows .sn-row", r => r.length) === 5 && !(await p.$eval(".sn-fkey", k => k.classList.contains("on"))), "Clear shows every note again");
   await p.click('.sn-tile[data-k="col"]'); await wait(p, 200);
   const papers = await p.$$eval(".sn-tray .sn-opt", os => os.map(o => o.textContent).join(", "));
-  ok(papers === "Every paper, Larimar, White, Light grey, Dark grey, Black", "Paper offers the papers in use, in the menu's order (" + papers + ")");
-  await p.click('.sn-tray .sn-opt:has-text("Dark grey")'); await wait(p, 450);
-  ok(await p.$$eval(".sn-rows .sn-row", r => r.map(x => x.getAttribute("data-sn-row")).join()) === "n3", "Dark grey shows the dark grey note alone");
+  ok(papers === "Every paper, Larimar, Snow Quartz, Grey Agate, Hematite, Onyx", "Paper offers the papers in use, in the menu's order, by their gem names since Build 38 (" + papers + ")");
+  await p.click('.sn-tray .sn-opt:has-text("Hematite")'); await wait(p, 450);
+  ok(await p.$$eval(".sn-rows .sn-row", r => r.map(x => x.getAttribute("data-sn-row")).join()) === "n3", "Hematite shows the dark grey note alone");
   await p.click(".sn-clear"); await wait(p, 150);
   await p.click('.sn-tile[data-k="sort"]'); await wait(p, 200);
   await p.click('.sn-tray .sn-opt:has-text("Oldest first")'); await wait(p, 450);
@@ -335,8 +336,8 @@ function contrast(a, b) {
   console.log("the words, in English, French and Kreyòl");
   const K3 = ["sn.nm.white", "sn.nm.lightgrey", "sn.nm.darkgrey", "sn.nm.black", "sn.night.white", "sn.style", "sn.f.book", "sn.filter", "sn.h.away", "sn.countOf", "ctx.copied", "ctx.copyFailed", "ctx.noteStyle", "sn.undo"];
   const words = await p.evaluate(K => { const out = {}; const keep = E.lang; for (const l of ["en", "fr", "ht"]) { E.setLang(l); out[l] = K.map(k => E.t(k)); } E.setLang(keep); return out; }, K3);
-  ok(words.en.join("|") === "White|Light grey|Dark grey|Black|pale slate|Typeface and size|Book|Filter notes|Put away|{n} of {all} notes|Copied|These words could not be copied. Press {k} to copy them.|Typeface and size…|Undo ({k})" ||
-    words.en.slice(0, 5).join("|") === "White|Light grey|Dark grey|Black|pale slate", "English: " + words.en.slice(0, 7).join(", "));
+  ok(words.en.join("|") === "Snow Quartz|Grey Agate|Hematite|Onyx|pale slate|Typeface and size|Book|Filter notes|Put away|{n} of {all} notes|Copied|These words could not be copied. Press {k} to copy them.|Typeface and size…|Undo ({k})" ||
+    words.en.slice(0, 5).join("|") === "Snow Quartz|Grey Agate|Hematite|Onyx|pale slate", "English (the gem names since Build 38): " + words.en.slice(0, 7).join(", "));
   ok(["fr", "ht"].every(l => words[l].every((w, i) => w && w !== K3[i] && (i < 4 || w !== words.en[i]))), "French and Kreyòl have every word, each their own (" + words.fr.slice(0, 5).join(", ") + "; " + words.ht.slice(0, 5).join(", ") + ")");
   ok(errors.length === 0, "no page error (" + errors.slice(0, 3).join(" | ") + ")");
   await ctx.close();

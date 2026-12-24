@@ -91,7 +91,7 @@ const SEVEN = [["citrine", "rgb(253, 244, 217)", "rgb(66, 56, 51)"], ["aquamarin
   ok(W.en.slice(0, 6).join("|") === "Hydrangea|Orchid|Lilac grey|Wisteria|champagne taupe|deep wisteria", "English: " + W.en.slice(0, 6).join(", "));
   ok(W.fr.slice(0, 6).join("|") === "Hortensia|Orchidée|Gris lilas|Glycine|champagne taupe|glycine profonde", "French: " + W.fr.slice(0, 6).join(", "));
   ok(W.ht.slice(0, 6).join("|") === "Ortansya|Òkide|Gri lila|Glisin|chanpay tòp|glisin fon", "Kreyòl: " + W.ht.slice(0, 6).join(", "));
-  ok(/fifteen papers: seven light pastels, Citrine.*Hydrangea, Orchid, Lilac grey and Wisteria.*White, Light grey, Dark grey and Black/.test(W.en[6]) && /quinze papiers/.test(W.fr[6]) && /kenz papye/.test(W.ht[6]),
+  ok(/fifteen papers: seven light pastels, Citrine.*Hydrangea, Orchid, Lilac grey and Wisteria.*Snow Quartz, Grey Agate, Hematite and Onyx/.test(W.en[6]) && /quinze papiers/.test(W.fr[6]) && /kenz papye/.test(W.ht[6]),
     "the guide's notes card names the fifteen papers in each language (Build 36)");
   const html = await p.content();
   ok(html.indexOf("#3b3216") < 0 && html.indexOf("#231d0c") < 0, "the olive bronze's colours (#3b3216, edge #231d0c) are gone from the page; its words are above");

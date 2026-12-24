@@ -105,7 +105,7 @@ const PROGRAMS = [
   const html = read("app/Lakay.html");
   const pol = (/http-equiv="Content-Security-Policy" content="([^"]*)"/.exec(html) || [])[1] || "";
   ok(pol.replace(/'sha256-[^']*'/g, "'sha256-…'") === POLICY27, "the page's policy is the one it has had since Build 27, word for word");
-  ok(JSON.parse(read("build.json")).build === 37, "build.json says Build 37");
+  ok(JSON.parse(read("build.json")).build >= 37, "build.json says Build 37 or a later build (Build 38 checks its own number)");
 
   /* C1 */
   console.log("1. C1: the side menu's groups fold");
@@ -314,17 +314,20 @@ const PROGRAMS = [
           med: c.querySelector(".lk-nw-md b").textContent, ph: f ? Math.round(f.querySelector(".lk-nw-in").getBoundingClientRect().height) : 0 }; }) }; });
   let S = await sheet();
   ok(!!S && S.title === "✨What's new" && S.focus, "pressed, What's new opens, and the keyboard is on its list");
-  ok(S.cards.map(c => c.n).join() === "37,36,35,34,33,32,31,30,29,28,27,26" && S.cards.every(c => c.med === c.n), "Builds 37 back to 26, the newest first, each number on its medallion");
+  /* Build 38 added its own card above this build's: from Build 38 on, the cards run from the newest build back to 26 */
+  const NEWEST = await p.evaluate(() => E.BUILD.number), WANT = Array.from({ length: NEWEST - 25 }, (_, i) => String(NEWEST - i)).join();
+  ok(S.cards.map(c => c.n).join() === WANT && S.cards.every(c => c.med === c.n), "Builds " + NEWEST + " back to 26, the newest first, each number on its medallion");
   ok(S.cards[0].n === String(await p.evaluate(() => E.BUILD.number)), "the newest card is this build");
   ok(S.cards[0].isNew && S.cards[0].open === "1" && S.cards[0].tag === "The newest" && S.cards[0].inert === false && S.cards[0].exp === "true" && S.cards[0].more === "Fold" && S.cards[0].ph > 40,
     "the newest stands open, marked The newest, its points in view");
   ok(S.cards.slice(1).every(c => !c.isNew && c.open === "0" && (c.inert === null || (c.inert === true && c.exp === "false" && c.more === "Read more" && c.ph < 2))), "every older one shows its headline, its points folded away out of reach");
   ok(S.cards.every(c => c.h.length > 12 && /^Build \d+: /.test(c.h)), "each card's headline is its first sentence, with its build named for screen readers");
   const c36 = '.lk-nw-b[data-n="36"] .lk-nw-more';
+  const k36 = () => S.cards.find(c => c.n === "36");
   await p.click(c36); await wait(p, 450); S = await sheet();
-  ok(S.cards[1].open === "1" && S.cards[1].inert === false && S.cards[1].exp === "true" && S.cards[1].more === "Fold" && S.cards[1].ph > 40 && S.cards[1].pts === 6, "Read more opens a card, with its points (" + S.cards[1].pts + ")");
+  ok(k36().open === "1" && k36().inert === false && k36().exp === "true" && k36().more === "Fold" && k36().ph > 40 && k36().pts === 6, "Read more opens a card, with its points (" + k36().pts + ")");
   await p.click(c36); await wait(p, 450); S = await sheet();
-  ok(S.cards[1].open === "0" && S.cards[1].inert === true && S.cards[1].more === "Read more" && S.cards[1].ph < 2, "Fold folds it again");
+  ok(k36().open === "0" && k36().inert === true && k36().more === "Read more" && k36().ph < 2, "Fold folds it again");
   for (const m of ["day", "night"]) {
     await theme(p, m); await wait(p, 300);
     const c = await p.evaluate(() => { const h = document.querySelector(".lk-nw-b:not(.lk-nw-new) .lk-nw-h"), s = getComputedStyle(h); return [s.color, getComputedStyle(h.closest(".lk-nw-b")).backgroundColor]; });
@@ -344,7 +347,7 @@ const PROGRAMS = [
     await p.evaluate(l => { E.setLang(l); E.ui.shell(); E.ui.go("guide"); }, l); await wait(p, 500);
     const gk = await p.evaluate(() => { const k = document.getElementById("guideNews"); return k && k.textContent.trim(); });
     await p.click("#guideNews"); await wait(p, 700); S = await sheet();
-    shape[l] = { key: gk, title: S.title, n: S.cards.map(c => c.n + ":" + c.pts).join(), h: S.cards[0].h, tag: S.cards[0].tag, more: S.cards[1].more };
+    shape[l] = { key: gk, title: S.title, n: S.cards.map(c => c.n + ":" + c.pts).join(), h: (S.cards.find(c => c.n === "37") || {}).h || "", tag: S.cards[0].tag, more: S.cards[1].more };
     await p.keyboard.press("Escape"); await wait(p, 250);
     shape[l].back = !(await p.$(".lk-nw")) && await p.evaluate(() => document.activeElement && document.activeElement.id) === "guideNews";
   }
@@ -355,7 +358,7 @@ const PROGRAMS = [
   ok(shape.en.n === shape.fr.n && shape.en.n === shape.ht.n, "the cards are the same in all three languages, point for point (" + shape.en.n + ")");
   ok(shape.fr.h.indexOf("Les groupes du menu latéral se replient") >= 0 && shape.ht.h.indexOf("Gwoup meni sou kote a ka pliye") >= 0, "each card in the words of its language");
   const news = await p.evaluate(() => E.news.map(x => x[1]));
-  ok(news.length === 12 && news.every(t => t.length === 3 && t.every(s => s.length > 40) && t[0] !== t[1] && t[0] !== t[2] && t[1] !== t[2]), "every build written in all three languages");
+  ok(news.length === NEWEST - 25 && news.every(t => t.length === 3 && t.every(s => s.length > 40) && t[0] !== t[1] && t[0] !== t[2] && t[1] !== t[2]), "every build written in all three languages");
   ok(news.every(t => t.every(s => !/[\u2013\u2014]|\s-\s/.test(s))), "no dashes in the words");
   await p.evaluate(() => { E.setLang("en"); E.ui.shell(); E.ui.go("home"); }); await wait(p, 300);
 
@@ -376,22 +379,13 @@ const PROGRAMS = [
   const srv = await new Promise(z => { const v = http.createServer((req, res) => { const pth = (req.url || "").split("?")[0].split("#")[0];
     if (pth === "/clavis.html" && req.method === "GET") { res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" }); return res.end(CLAVIS); }
     res.writeHead(404); res.end(); }); v.listen(port, "127.0.0.1", () => z(v)); });
-  /* each bridge as its program or app lends it: the tab host's script for Windows and the Mac (desktop/lakay_tabs.py), the iPhone's and
-     iPad's (DeskView.swift, its Swift string read as Swift reads it), the Fire tablet's (ShellActivity.java, its pieces joined as Java does) */
+  /* the tab host's script for Windows and the Mac (desktop/lakay_tabs.py), as the program lends it. Build 38, at the owner's word of the
+     same day ("I want them fully present inside of the Clavis app and all of its pages and browsers as long as there is no conflict"):
+     the iPhone's, the iPad's and the Fire tablet's bridges no longer carry the rule, since Clavis's view covers the whole of Lakay there
+     and no side key of Lakay's stands beside it (tests/t_build38.js) */
   const deskJs = execFileSync("python3", ["-I", "-c", 'import sys; sys.path.insert(0, sys.argv[1]); import lakay_tabs as T; T.CLAVIS["url"] = sys.argv[2]; sys.stdout.write(T.clavis_js(True))',
     path.join(ROOT, "desktop"), AT], { encoding: "utf8" });
-  const swift = read("packages/ios/Shell/DeskView.swift"), java = read("packages/fire/src/app/emporium/shell/ShellActivity.java");
-  const iosJs = ((/static let clavisBridge = """([\s\S]*?)"""/.exec(swift) || [])[1] || "").replace(/\\\\/g, "\\");
-  const IOS_GUARD = 'location.protocol !== "carpe-app:" || location.host !== "clavis" || ';
-  const fireHost = (/static final String CLAVIS_HOST = "([^"]+)";/.exec(java) || [])[1] || "";
-  const fireJs = ((/static final String CLAVIS_SIDE_JS = ([\s\S]*?);\n/.exec(java) || [])[1] || "").split(/"\s*\+\s*CLAVIS_HOST\s*\+\s*"/).join(fireHost)
-    .split(/"\s*\+\s*"/).join("").trim().replace(/^"|"$/g, "");
-  ok(deskJs.indexOf("#fabs,#fab-float{display:none!important}") > 0 && iosJs.indexOf(IOS_GUARD) > 0 && iosJs.indexOf("#fabs,#fab-float{display:none!important}") > 0 &&
-    fireHost === "clavis.invalid" && fireJs.indexOf("location.host!=='clavis.invalid'") > 0 && fireJs.indexOf("#fabs,#fab-float{display:none!important}") > 0,
-    "each of Lakay's three bridges to Clavis carries the rule, on Clavis's own address alone");
-  ok(/onPageCommitVisible\(WebView view, String url\) \{ clavisSide\(view\); \}/.test(java) && /onPageFinished\(WebView view, String url\) \{ clavisSide\(view\); paint\(\); \}/.test(java) &&
-    /injectionTime: \.atDocumentStart, forMainFrameOnly: true/.test(swift.slice(swift.indexOf("LakayBrowserViewController.clavisBridge,"))),
-    "the Fire tablet gives it as Clavis's page shows and again once it has loaded; the iPhone and the iPad as the page begins");
+  ok(deskJs.indexOf("#fabs,#fab-float{display:none!important}") > 0, "the program's bridge to Clavis carries the rule, on Clavis's own address alone");
   const cb = await plain.launch({ proxy: { server: "http://127.0.0.1:9", bypass: "127.0.0.1" } });
   const sideOf = async (label, init, url, after) => {
     const ctx = await cb.newContext({ viewport: { width: 1280, height: 800 } });
@@ -411,13 +405,7 @@ const PROGRAMS = [
   ok(bare.keys >= 5 && bare.shown >= 5 && bare.display !== "none" && !bare.rule, "loaded bare, as in a web browser, Clavis shows its own side keys (" + bare.shown + " of " + bare.keys + ")");
   const desk = await sideOf("desk", deskJs, AT + "?cvwin=1#/home");
   ok(desk.keys >= 5 && desk.shown === 0 && desk.display === "none" && desk.rule && desk.lent, "Windows and the Mac: in Lakay's tab, Clavis draws its keys but shows none of them, and keeps its bridge");
-  const ios = await sideOf("ios", iosJs.replace(IOS_GUARD, ""), AT + "?cvwin=1#/home");
-  ok(ios.keys >= 5 && ios.shown === 0 && ios.display === "none" && ios.rule && ios.lent, "the iPhone and the iPad: in Lakay's view, the same");
-  const fire = await sideOf("fire", null, "https://clavis.invalid/clavis.html?cvwin=1#/home", fireJs);
-  ok(fire.keys >= 5 && fire.shown === 0 && fire.display === "none" && fire.rule, "the Fire tablet: in Lakay's view, the same");
-  const elsewhere = await sideOf("elsewhere", null, AT + "?cvwin=1#/home", fireJs);
-  ok(elsewhere.shown >= 5 && !elsewhere.rule, "the Fire tablet's script does nothing at any other address");
-  ok([desk, ios, fire].every(x => x.errs.every(e => bare.errs.indexOf(e) >= 0)), "the rule brings no error of its own into Clavis's page");
+  ok(desk.errs.every(e => bare.errs.indexOf(e) >= 0), "the rule brings no error of its own into Clavis's page");
   await cb.close(); srv.close();
 
   console.log("10. no page error, and nothing asked of the outside");
