@@ -3,7 +3,12 @@
    Copy, Paste, Paste as plain text, Select all, Copy the whole field and Clear the field, on any field, and Copy and
    Select all on chosen text, everywhere in the app (a long press on a tablet or a phone). Nowhere else.
    Copy and Paste reach the device's own clipboard through the app's shell (Windows, Mac, Fire, iPhone and iPad), so text
-   moves freely between Lakay and every other program; in a browser, the browser's own clipboard is used. */
+   moves freely between Lakay and every other program; in a browser, the browser's own clipboard is used.
+   Build 36, the parity pass: Copy is there for the words one chose, wherever the press falls, even on a field that holds none of them
+   (Ingenium 8.23, her words of 1 December 2026: "Half of the time the copy function does not even show up on the list, just the paste
+   choice and a lot of times the words on the right click panel itself would be selected instead of my selected text"); the menu's own
+   words can never be chosen (lakay.css); a small "Copied" says so once the words are on the clipboard (Ingenium 8.20); and a right press
+   on a sticky note offers its typeface and size (Ingenium 8.20, module r426). */
 "use strict";
 (function () {
   var U = E.util, h = U.h, t = E.t;
@@ -147,11 +152,15 @@
       insertText(t0, text); close();
     }, function () { note(t("ctx.pasteKeys", { k: key("V") })); });
   }
+  function copied(ok) {
+    if (!E.ui || !E.ui.toast) return;
+    if (ok === false) E.ui.toast(t("ctx.copyFailed", { k: key("C") }), "bad"); else E.ui.toast(t("ctx.copied"), "good");
+  }
   function copy(text, cut) {
     if (!text) return;
     var rg = null;
     if (cut && target && target.tagName !== "TEXTAREA" && target.tagName !== "INPUT") { try { var sl = window.getSelection(); if (sl && sl.rangeCount) rg = sl.getRangeAt(0).cloneRange(); } catch (e) { } }
-    CB.write(text);
+    CB.write(text).then(function (ok) { copied(ok); }, function () { copied(false); });
     if (cut && target) {
       if (target.tagName === "TEXTAREA" || target.tagName === "INPUT") { var a = target.selectionStart, b = target.selectionEnd; if (b > a) { target.setRangeText("", a, b, "end"); tell(target); } }
       else {
@@ -166,26 +175,33 @@
   function openField(x, y, f) {
     target = f; saved = null;
     try { var sl = window.getSelection(); if (sl && sl.rangeCount && f.contains(sl.anchorNode)) saved = sl.getRangeAt(0).cloneRange(); } catch (e) { }
-    var chosen = selectionIn(f), secret = f.type === "password", ro = f.readOnly || f.disabled;
+    var own = selectionIn(f), secret = f.type === "password", ro = f.readOnly || f.disabled;
+    /* the words chosen elsewhere on the page, read at the press itself, before the press could move them (Ingenium 8.23) */
+    var other = !own && snap && Date.now() - snap.at < 1500 && snap.text ? snap.text : "";
+    var chosen = own || other, sticky = f.closest && f.closest(".sticky-note");
     build([
       { label: t("ctx.undo"), hint: key("Z"), act: function () { f.focus(); document.execCommand("undo", false, null); tell(f); }, off: ro },
       { label: t("ctx.redo"), hint: key("Z", true), act: function () { f.focus(); document.execCommand("redo", false, null); tell(f); }, off: ro },
       { sep: true },
       { label: t("ctx.cut"), hint: key("X"), act: function () { copy(selectionIn(f), true); }, off: !chosen || secret || ro },
-      { label: t("ctx.copy"), hint: key("C"), act: function () { copy(selectionIn(f)); }, off: !chosen || secret },
+      { label: t("ctx.copy"), hint: key("C"), act: function () { if (own) copy(selectionIn(f)); else copy(other); }, off: !chosen || (secret && !!own) },
       { label: t("ctx.paste"), hint: key("V"), act: function () { paste(false); }, keepOpen: true, off: ro },
       { label: t("ctx.pastePlain"), hint: key("V", true), act: function () { paste(true); }, keepOpen: true, off: ro },
       { sep: true },
       { label: t("ctx.selectAll"), hint: key("A"), act: function () { f.focus(); if (f.select && (f.tagName === "INPUT" || f.tagName === "TEXTAREA")) f.select(); else { var r = document.createRange(); r.selectNodeContents(f); var s2 = window.getSelection(); s2.removeAllRanges(); s2.addRange(r); } } },
       { label: t("ctx.copyField"), act: function () { copy(fieldText(f)); }, off: secret || !fieldText(f) },
       { label: t("ctx.clearField"), act: function () { if (f.tagName === "INPUT" || f.tagName === "TEXTAREA") f.value = ""; else f.innerText = ""; tell(f); f.focus(); }, danger: true, off: ro || !fieldText(f) }
-    ]);
+    ].concat(sticky && E.schedae && E.schedae.styleFor ? [{ sep: true }, { label: t("ctx.noteStyle"), act: function () { E.schedae.styleFor(sticky); } }] : []));
     place(x, y);
   }
+  /* Build 36: on chosen words outside a field, Copy takes the words chosen before the press; if the press moved the choice (the Mac's
+     web view chooses the word under the pointer), it is put back as it was (Ingenium 8.23) */
   function openSel(x, y) {
     target = null;
+    var words = snap && Date.now() - snap.at < 1500 && snap.text && !snap.field ? snap.text : "";
+    if (words && snap.range) { try { var s0 = window.getSelection(); if (String(s0) !== words) { s0.removeAllRanges(); s0.addRange(snap.range); } } catch (e) { } }
     build([
-      { label: t("ctx.copy"), hint: key("C"), act: function () { copy(String(window.getSelection() || "")); } },
+      { label: t("ctx.copy"), hint: key("C"), act: function () { copy(words || String(window.getSelection() || "")); } },
       { label: t("ctx.selectAll"), hint: key("A"), act: function () { try { var root = document.getElementById("room") || document.body, r = document.createRange(); r.selectNodeContents(root); var s2 = window.getSelection(); s2.removeAllRanges(); s2.addRange(r); } catch (e) { } } }
     ]);
     place(x, y);
@@ -206,6 +222,18 @@
     else close();
   }, true);
   document.addEventListener("pointerdown", function (e) { if (menu && !menu.contains(e.target)) close(); }, true);
+  /* what was chosen, read at the press (a right press, or Control and a press on a Mac) before anything moves it */
+  var snap = null;
+  function secondary(e) { return e.button === 2 || (APPLE && e.ctrlKey && e.button === 0); }
+  document.addEventListener("pointerdown", function (e) {
+    if (!secondary(e) || (menu && menu.contains(e.target))) return;
+    snap = null;
+    try {
+      var a = document.activeElement;
+      if (a && (a.tagName === "TEXTAREA" || a.tagName === "INPUT") && a.type !== "password" && typeof a.selectionStart === "number" && a.selectionEnd > a.selectionStart) snap = { text: a.value.substring(a.selectionStart, a.selectionEnd), field: a, at: Date.now() };
+      else { var s = window.getSelection(); if (s && s.rangeCount && !s.isCollapsed && String(s).trim()) snap = { text: String(s), range: s.getRangeAt(0).cloneRange(), field: fieldOf(s.anchorNode && s.anchorNode.nodeType === 1 ? s.anchorNode : s.anchorNode && s.anchorNode.parentNode), at: Date.now() }; }
+    } catch (x) { snap = null; }
+  }, true);
   document.addEventListener("keydown", function (e) {
     if (!menu) return;
     if (e.key === "Escape") { e.preventDefault(); close(); return; }

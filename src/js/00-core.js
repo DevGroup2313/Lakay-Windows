@@ -109,7 +109,12 @@ var ICONS = {
   more: "M6 12h.01M12 12h.01M18 12h.01",
   star: "M12 3.8l2.5 5.1 5.6.8-4.05 3.95.95 5.6L12 16.6l-5 2.65.95-5.6L3.9 9.7l5.6-.8z",
   tabNew: "M6 5h12a2.5 2.5 0 0 1 2.5 2.5v9A2.5 2.5 0 0 1 18 19H6a2.5 2.5 0 0 1-2.5-2.5v-9A2.5 2.5 0 0 1 6 5zM12 9.2v5.6M9.2 12h5.6",
-  wbShield: "M12 3l7 3v5.5c0 4.4-3 7.9-7 9.5-4-1.6-7-5.1-7-9.5V6z"
+  wbShield: "M12 3l7 3v5.5c0 4.4-3 7.9-7 9.5-4-1.6-7-5.1-7-9.5V6z",
+  /* Build 36: the notes list's filters (22-schedae.js), Clavis's drawings (build 167): the funnel, a pin, a page, an order */
+  snFunnel: "M4 5.5h16l-6.2 7.3v5.4l-3.6 1.8v-7.2z",
+  snPin: "M9.2 4.5h5.6l-.9 4.6 2.8 2.9H7.3l2.8-2.9zM12 12v7.5",
+  snPaper: "M6.5 4.5h8l3 3v12h-11zM14.5 4.5v3h3",
+  snOrder: "M8 18.5v-13M5 8.5l3-3 3 3M16 5.5v13M13 15.5l3 3 3-3"
 };
 function icon(name, cls) {
   var ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg");

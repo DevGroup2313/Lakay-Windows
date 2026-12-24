@@ -1,11 +1,13 @@
 /* LAKAY | Build 27 test: the sticky notes' papers as the owner asked of all the apps (28 November 2026): "just replace the
    mustard yellow night mode look for Clavis' night mode dressing and just add the new wisteria shades without changing the
    other apps established sticky notes colours". A practice book is opened and a note made; then:
-   1. the ⋯ menu offers eleven papers in two rows: Lakay's seven, then Clavis's four (Hydrangea, Orchid, Lilac grey, Wisteria)
+   1. the ⋯ menu offers eleven papers in two rows: Lakay's seven, then Clavis's four (Hydrangea, Orchid, Lilac grey, Wisteria);
+      since Build 36, fifteen in three rows, the family's four plain papers (White, Light grey, Dark grey, Black) in a row of their own
    2. each new paper dresses the note in Clavis's own shade by day, with its edge at two thirds of its light, as Lakay's papers
    3. by night each new paper is Clavis's own night, and Citrine is Clavis's champagne taupe (#423833), no longer olive bronze
    4. Lakay's seven keep their day shades, and their nights but Citrine's
-   5. the name tip over a new swatch, and the words in English, French and Kreyòl; the guide's notes card names the eleven
+   5. the name tip over a new swatch, and the words in English, French and Kreyòl; the guide's notes card names the papers
+      (eleven until Build 35, fifteen since Build 36)
    6. no page error
    Run: node tests/t_build27.js [url]   (default: the built page, app/Lakay.html, opened from disk) */
 "use strict";
@@ -46,13 +48,13 @@ const SEVEN = [["citrine", "rgb(253, 244, 217)", "rgb(66, 56, 51)"], ["aquamarin
     while (still < 5 && performance.now() - t0 < 2000) { await new Promise(z => requestAnimationFrame(z)); const now = JSON.stringify(one()); still = now === last ? still + 1 : 0; last = now; }
     return JSON.parse(last); });
 
-  console.log("1. eleven papers, in two rows");
+  console.log("1. the papers, in rows: the seven, the four wisteria shades, and since Build 36 the four plain papers");
   await p.click('.sticky-note .sn-iconbtn[aria-label="Menu"]'); await p.waitForSelector(".sn-menu");
   const M = await p.$$eval(".sn-menu .sn-dot", ds => ds.map(d => ({ id: d.getAttribute("data-sn-col"), top: Math.round(d.getBoundingClientRect().top), label: d.getAttribute("aria-label") })));
-  ok(M.map(d => d.id).join() === "citrine,larimar,aquamarine,rosequartz,jade,moonstone,pearl,hydrangea,orchid,lilac,wisteria", "Lakay's seven, then Clavis's four (" + M.map(d => d.id).join(", ") + ")");
+  ok(M.map(d => d.id).join() === "citrine,larimar,aquamarine,rosequartz,jade,moonstone,pearl,hydrangea,orchid,lilac,wisteria,white,lightgrey,darkgrey,black", "Lakay's seven, then Clavis's four, then the four plain papers (" + M.map(d => d.id).join(", ") + ")");
   const tops = [...new Set(M.map(d => d.top))];
-  ok(tops.length === 2 && M.slice(0, 7).every(d => d.top === tops[0]) && M.slice(7).every(d => d.top === tops[1]), "in two rows: the seven, then the four (" + M.map(d => d.top).join(",") + ")");
-  ok(M.slice(7).map(d => d.label).join("|") === "Hydrangea (periwinkle)|Orchid (orchid pink)|Lilac grey|Wisteria", "each new swatch is named for a screen reader (" + M.slice(7).map(d => d.label).join(", ") + ")");
+  ok(tops.length === 3 && M.slice(0, 7).every(d => d.top === tops[0]) && M.slice(7, 11).every(d => d.top === tops[1]) && M.slice(11).every(d => d.top === tops[2]), "in three rows: the seven, the four wisteria shades, the four plain papers (" + M.map(d => d.top).join(",") + ")");
+  ok(M.slice(7, 11).map(d => d.label).join("|") === "Hydrangea (periwinkle)|Orchid (orchid pink)|Lilac grey|Wisteria", "each new swatch is named for a screen reader (" + M.slice(7, 11).map(d => d.label).join(", ") + ")");
 
   console.log("5. the name tip over a new swatch");
   await p.hover('.sn-menu .sn-dot[data-sn-col="hydrangea"]'); await wait(p, 350);
@@ -89,8 +91,8 @@ const SEVEN = [["citrine", "rgb(253, 244, 217)", "rgb(66, 56, 51)"], ["aquamarin
   ok(W.en.slice(0, 6).join("|") === "Hydrangea|Orchid|Lilac grey|Wisteria|champagne taupe|deep wisteria", "English: " + W.en.slice(0, 6).join(", "));
   ok(W.fr.slice(0, 6).join("|") === "Hortensia|Orchidée|Gris lilas|Glycine|champagne taupe|glycine profonde", "French: " + W.fr.slice(0, 6).join(", "));
   ok(W.ht.slice(0, 6).join("|") === "Ortansya|Òkide|Gri lila|Glisin|chanpay tòp|glisin fon", "Kreyòl: " + W.ht.slice(0, 6).join(", "));
-  ok(/eleven papers: seven light pastels, Citrine.*Hydrangea, Orchid, Lilac grey and Wisteria/.test(W.en[6]) && /onze papiers/.test(W.fr[6]) && /onz papye/.test(W.ht[6]),
-    "the guide's notes card names the eleven papers in each language");
+  ok(/fifteen papers: seven light pastels, Citrine.*Hydrangea, Orchid, Lilac grey and Wisteria.*White, Light grey, Dark grey and Black/.test(W.en[6]) && /quinze papiers/.test(W.fr[6]) && /kenz papye/.test(W.ht[6]),
+    "the guide's notes card names the fifteen papers in each language (Build 36)");
   const html = await p.content();
   ok(html.indexOf("#3b3216") < 0 && html.indexOf("#231d0c") < 0, "the olive bronze's colours (#3b3216, edge #231d0c) are gone from the page; its words are above");
 
