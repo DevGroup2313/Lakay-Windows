@@ -3,6 +3,8 @@
 #
 # Lakay for iPhone and iPad, for XcodeGen: Ingenium 6.0's shell (source/shells/ios),
 # built by .github/workflows/ios.yml with Lakay's page in Shell/www.
+# Build 31: Clavis's page in Shell/clavis (put there by the workflow, checked against app/clavis.json),
+# served only to Clavis's own view (Shell/ClavisSchemeHandler.swift).
 name: Lakay
 options:
   bundleIdPrefix: com.yannieforest
@@ -26,13 +28,20 @@ targets:
           - "www/**"
           - "Icons"
           - "Icons/**"
+          - "clavis"
+          - "clavis/**"
       - path: Shell/www
         type: folder
         buildPhase: resources
+      - path: Shell/clavis
+        type: folder
+        buildPhase: resources
+        optional: true
       - path: Shell/Icons
         buildPhase: resources
     dependencies:
       - sdk: WebKit.framework
+      - sdk: CryptoKit.framework
       - sdk: UniformTypeIdentifiers.framework
     settings:
       base:

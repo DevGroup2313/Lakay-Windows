@@ -147,7 +147,7 @@ const BUILT = (d => d.getUTCDate() + " " + d.toLocaleString("en-GB", { month: "l
   const doc = await A.evaluate(() => { const d = document.querySelector("#licenceRead .lic-doc"); return { app: d.querySelector(".lcd-app").textContent, metas: [...d.querySelectorAll(".lcd-meta")].map(x => x.textContent),
     plain: d.querySelectorAll(".lcd-plain li").length, toc: d.querySelectorAll(".lcd-toc li").length, parts: [...d.querySelectorAll(".lcd-part")].map(x => x.textContent), heads: [...d.querySelectorAll(".lcd-h")].map(x => x.textContent),
     clauses: d.querySelectorAll(".lcd-cl").length, items: [...d.querySelectorAll("ol.lcd-list > li")].map(x => x.textContent), foot: [...d.querySelectorAll(".lcd-foot")].map(x => x.textContent) }; });
-  ok(doc.app === "LAKAY" && doc.metas[0] === "Copyright (c) 2026 Yannie D. Forest. All rights reserved." && doc.metas[1] === "Version 3, 25 October 2026, made for Lakay on 21 November 2026. This notice replaces every earlier notice.",
+  ok(doc.app === "LAKAY" && doc.metas[0] === "Copyright (c) 2026 Yannie D. Forest. All rights reserved." && doc.metas[1] === "Version 3, 25 October 2026, made for Lakay on 21 November 2026, revised on 24 December 2026. This notice replaces every earlier notice.",
     "the licence reads as a document: its name, its copyright, its version as one line", doc.metas);
   ok(doc.plain === TERMS.licence.length && doc.toc === 19 && doc.parts.length === 6 && doc.heads[2] === "3. The owner owns Lakay" && doc.clauses > 40,
     "In plain words, the contents (19 sections), parts A to F, sections and clauses, as Ingenium reads its own", { plain: doc.plain, toc: doc.toc, parts: doc.parts, h: doc.heads[2], cl: doc.clauses });

@@ -5,6 +5,13 @@ name: Lakay for the Fire tablet
 # and in builds/. The app is Ingenium 6.0's Android shell (packages/fire) holding
 # Lakay's page in assets/.
 #
+# BUILD 31. Clavis's page rides beside Lakay's (assets/clavis/clavis.html), checked
+# against app/clavis.json before it goes in and again inside the signed APK. The
+# profiles that keep each person's Clavis apart, and a private page apart from
+# everything else, come from AndroidX WebKit (androidx.webkit 1.9.0, Apache
+# License 2.0, as in Clavis's own Fire app), taken from Google's Maven store and
+# checked by its SHA-256 before it is compiled in.
+#
 # SIGNING. Android installs a new version over an old one only when both carry
 # the same key. The lasting key is kept as two repository secrets,
 # EMPORIUM_ANDROID_KEY (the PKCS #12 key file, in base64) and
@@ -52,18 +59,30 @@ jobs:
           echo "APK=Lakay-Android-Fire.apk" >> "$GITHUB_ENV"
           echo "Build $BUILD; build tools $BT; platform $PLAT"; java -version
 
+      - name: Take AndroidX WebKit and check it
+        run: |
+          mkdir -p build/libs
+          curl -fsSL --retry 4 --retry-delay 5 -o build/libs/webkit.aar \
+            https://dl.google.com/android/maven2/androidx/webkit/webkit/1.9.0/webkit-1.9.0.aar
+          echo "27bc203135f05b984fc218d5a9c709f0949a19a488615f2349ebdcd9e6f722a2  build/libs/webkit.aar" | sha256sum -c -
+          unzip -p build/libs/webkit.aar classes.jar > build/libs/androidx-webkit.jar
+          unzip -l build/libs/androidx-webkit.jar | tail -n 1
+
       - name: Compile the shell
         run: |
           mkdir -p build/classes build/dex
-          javac -nowarn -source 1.8 -target 1.8 -bootclasspath "$PLAT/android.jar" -classpath "$PLAT/android.jar" \
+          javac -nowarn -source 1.8 -target 1.8 -bootclasspath "$PLAT/android.jar" -classpath "$PLAT/android.jar:build/libs/androidx-webkit.jar" \
             -encoding UTF-8 -d build/classes $(find packages/fire/src -name '*.java')
-          "$BT/d8" --release --min-api 22 --lib "$PLAT/android.jar" --output build/dex $(find build/classes -name '*.class')
+          "$BT/d8" --release --min-api 22 --lib "$PLAT/android.jar" --output build/dex $(find build/classes -name '*.class') \
+            build/libs/androidx-webkit.jar
           ls -la build/dex
 
       - name: Put the page, the icons and the manifest together
         run: |
-          mkdir -p build/assets
+          mkdir -p build/assets build/assets/clavis
           cp app/Lakay.html build/assets/Lakay.html
+          python3 -c "import hashlib,json;m=json.load(open('app/clavis.json'));d=open('app/clavis.html','rb').read();assert len(d)==m['size'],'app/clavis.html is not the size app/clavis.json names';assert hashlib.sha256(d).hexdigest()==m['sha256'],'app/clavis.html is not the page app/clavis.json names';print('Clavis page:',m['build'],len(d),'bytes')"
+          cp app/clavis.html build/assets/clavis/clavis.html
           printf '{"page": "Lakay.html", "background": "#f6f4fa", "bridges": ["EmporiumHost"]}' > build/assets/shell.json
           "$BT/aapt2" compile --dir packages/fire/res -o build/res.zip
           "$BT/aapt2" link -o build/base.apk -I "$PLAT/android.jar" --manifest packages/fire/AndroidManifest.xml \
@@ -98,6 +117,10 @@ jobs:
           unzip -p "$RUNNER_TEMP/$APK" assets/Lakay.html | sha256sum | cut -d' ' -f1 > "$RUNNER_TEMP/inside.txt"
           echo "page inside $(cat "$RUNNER_TEMP/inside.txt"), recorded $(cut -d' ' -f1 app/Lakay.html.sha256)"
           test "$(cat "$RUNNER_TEMP/inside.txt")" = "$(cut -d' ' -f1 app/Lakay.html.sha256)"
+          unzip -p "$RUNNER_TEMP/$APK" assets/clavis/clavis.html | sha256sum | cut -d' ' -f1 > "$RUNNER_TEMP/clavis.txt"
+          CLAVIS_SHA=$(python3 -c "import json;print(json.load(open('app/clavis.json'))['sha256'])")
+          echo "Clavis's page inside $(cat "$RUNNER_TEMP/clavis.txt"), recorded $CLAVIS_SHA"
+          test "$(cat "$RUNNER_TEMP/clavis.txt")" = "$CLAVIS_SHA"
 
       - name: Put it on the Releases page and in builds/
         env:

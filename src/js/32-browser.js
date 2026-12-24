@@ -118,6 +118,50 @@
     try { if (W.LakayShell && typeof W.LakayShell.browse === "function") return function (u, priv) { return W.LakayShell.browse(u, night() ? "night" : "day", E.lang, !!priv) !== false; }; } catch (e) { }
     return null;
   }
+  /* Build 31: on iPhone, iPad and the Fire tablet the app carries Clavis's page too (checked by its size and SHA-256 when the app is
+     built) and opens it in a view of its own over Lakay, at an address of Clavis's own, never Lakay's, the same for everyone, with a
+     store of its own for each person at the till (iPhone and iPad from iOS 17; a Fire tablet whose web view keeps profiles apart), as
+     the desktop keeps each person's tabs in a profile of their own: so Clavis keeps each person's library apart, never reaches the
+     store's books, and the sources it searches cannot tell which person at the till is searching. Where the app cannot keep stores
+     apart, it offers no Clavis, and Lakay searches the web, as before. The page sends only the words, its look, its language and the
+     person's fingerprint (as the desktop's tabs are named, never the person's name); the app makes the address. */
+  var PHONE, VIEWS;
+  /* whether the app offers Clavis */
+  function phone() {
+    if (PHONE !== undefined) return PHONE; PHONE = null;
+    try { var hs = W.webkit && W.webkit.messageHandlers; if (hs && hs.lakayClavis) PHONE = { ios: hs.lakayClavis }; } catch (e) { }
+    try { if (!PHONE && W.LakayShell && typeof W.LakayShell.clavis === "function" && W.LakayShell.hasClavis() === true) PHONE = { fire: W.LakayShell }; } catch (e) { }
+    return PHONE;
+  }
+  /* the app's views over Lakay (a site's, Clavis's), told when Lakay locks or turns, whether or not the app offers Clavis */
+  function views() {
+    if (VIEWS !== undefined) return VIEWS; VIEWS = null;
+    try { var hs = W.webkit && W.webkit.messageHandlers; if (hs && hs.lakayViews) VIEWS = { ios: hs.lakayViews }; } catch (e) { }
+    try { if (!VIEWS && W.LakayShell && typeof W.LakayShell.closeViews === "function" && typeof W.LakayShell.look === "function") VIEWS = { fire: W.LakayShell }; } catch (e) { }
+    return VIEWS;
+  }
+  function phoneSend(o) {
+    var v = views(); if (!v) return false;
+    try {
+      if (v.ios) { v.ios.postMessage(JSON.stringify(o)); return true; }
+      if (o.close) { v.fire.closeViews(); return true; }
+      if (o.look) { v.fire.look(o.look); return true; }
+    } catch (e) { }
+    return false;
+  }
+  function phoneClavis(q) {
+    return whoKey().then(function (who) {
+      var p = phone(); if (!p || !who) return false;
+      var o = { q: String(q || ""), night: night(), lang: E.lang, who: who };
+      try {
+        if (p.ios) { p.ios.postMessage(JSON.stringify(o)); return true; }
+        return p.fire.clavis(o.q, o.night ? "night" : "day", String(o.lang || "en"), who) === true;
+      } catch (e) { return false; }
+    });
+  }
+  /* the look Lakay is in, told to the app as it turns (Auto at dusk and dawn included), so the views over Lakay turn with it */
+  var LOOK = "";
+  function phoneLook() { var l = night() ? "night" : "day"; if (l === LOOK || !views()) return; LOOK = l; phoneSend({ look: l }); }
   var NATIVE = false, FEAT = {}, PLATFORM = "", HELLO = null, CLAVIS = "";
   /* a record of how the browser fares (Ingenium 8.27's), shown in About under what is running: only the site's name, in memory */
   var REC = [], HELLO_MS = -1, HELLO_FAIL = 0;
@@ -1010,11 +1054,13 @@
      for Clavis on this computer (127.0.0.1), so Clavis keeps its library and searches in its own store, never in Lakay's books. It
      opens only when used: words typed in the address, its round way on Home, or More. The program tells Clavis whether Lakay is in
      its Day or its Night, and in which language, and brings every link Clavis opens to a tab of Lakay's browser. */
-  function engOk() { return NATIVE && !!CLAVIS && !viewerOnly(); }
+  function engOk() { return (NATIVE && !!CLAVIS && !viewerOnly()) || (!hostable() && !!phone()); }
   function viewerOnly() { return false; }
   function clavisUrl(u) { if (!CLAVIS || !u) return false; try { var a = new URL(u), b = new URL(CLAVIS); return a.origin === b.origin && a.pathname === b.pathname; } catch (e) { return false; } }
   function engAddr(q) { return CLAVIS + (q ? "#/search?q=" + encodeURIComponent(String(q)) + "&m=everyday" : "#/home"); }
   function engShow(q) {
+    /* Build 31: on iPhone, iPad and the Fire tablet, Clavis's own view over Lakay; where it cannot open (no one at the till), the web */
+    if (!hostable() && phone()) { phoneClavis(q).then(function (ok) { if (ok) return; if (q) openUrl(searchUrl(q), {}); else say(T("engNot"), "warn"); }); return; }
     if (!engOk()) { if (q) openUrl(searchUrl(q), {}); else if (hostable()) hello().then(function () { if (engOk()) engShow(""); else say(T("engNot"), "warn"); }); else say(T("engNot"), "warn"); return; }
     var e = ENGTAB ? byId(ENGTAB) : null;
     if (e) { if (q) { upsert({ id: e.id, url: engAddr(q) }); call("load", e.id, engAddr(q)); } showTab(e.id); return; }
@@ -1027,6 +1073,18 @@
     q = String(q || "").trim(); if (!q || !B.can("web")) return;
     ui.go("web");
     hello().then(function () { if (engOk()) engShow(q); else openUrl(searchUrl(q), {}); });
+  };
+  /* Build 31: on iPhone, iPad and the Fire tablet, a site Clavis opens comes here first, as a site opened from Lakay's own browser does
+     (on Windows and the Mac it opens in one of Lakay's tabs): it is kept in the person's history, never a private one, under what the
+     store's owner has chosen may be seen, then the app opens it over Clavis. "refused" when nobody is at the till or the person may not
+     use the browser; "" when the page cannot take it, and the app then opens it itself. */
+  WB.fromClavis = function (u, priv) {
+    if (NATIVE || !phone()) return "";
+    if (!B.user || !B.isOpen || !B.can("web")) return "refused";
+    var p = !!priv; u = clean(safe(u), p); if (!u) return "refused";
+    var v = viewer(); if (!v) return "";
+    if (!p) remember({ url: u, title: hostOf(u) });
+    try { return v(u, p) ? "opened" : ""; } catch (e) { return ""; }
   };
 
   /* ---------- in view, and out of it ---------- */
@@ -1044,7 +1102,7 @@
   W.addEventListener("resize", function () { if (VIS) layout(); });
   try {
     new MutationObserver(function () {
-      theme(); if (D.documentElement.classList.contains("wb-clear")) reground();
+      theme(); phoneLook(); if (D.documentElement.classList.contains("wb-clear")) reground();
       if (VIS) { if (frame()) renderTabs(); else { lastSig = ""; paint(); } }
     }).observe(D.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   } catch (e) { }
@@ -1056,12 +1114,14 @@
     natives().forEach(function (tb) { if (NATIVE) call("close", tb.id, 0); });
     list = []; ENGTAB = 0; shut = []; ICONS = {}; LAST = null; EMPTY = null; HQ = ""; WHO = ""; DLS = []; fallback();
     if (NATIVE) { call("show", 0); call("who", ""); }
+    /* Build 31: on iPhone, iPad and the Fire tablet the views over Lakay close too: the site's and Clavis's */
+    phoneSend({ close: true });
     if (VIS) { VIS = false; D.documentElement.classList.remove("wb-full"); unwatch(); ground(false); }
     lastSig = ""; fbSig = "";
   }
   B.on("lock", closeAll);
   /* a new person at the till (the practice store changes from one to another): their own history, their own sites */
-  B.on("user", function () { if (NATIVE) { closeAll(); whoKey().then(function (w) { call("who", w); }); } else { LAST = null; lastSig = ""; } });
+  B.on("user", function () { if (NATIVE) { closeAll(); whoKey().then(function (w) { call("who", w); }); } else { LAST = null; lastSig = ""; phoneSend({ close: true }); } });
   B.on("open", function () { LAST = null; lastSig = ""; if (NATIVE) whoKey().then(function (w) { call("who", w); }); });
   /* the store's own sites came from another device: the Home shows them at once (the room itself is not drawn again) */
   B.on("synced", function () { if (VIS) { lastSig = ""; paint(); } });

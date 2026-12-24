@@ -31,7 +31,8 @@ KITS = {
         "guides": ["READ ME FIRST (Mac).txt"],
     },
     "apps": {
-        "paths": ["packages/ios", "packages/fire"],
+        # Build 31: Clavis's page with its measures, which the iPhone and iPad's and the Fire tablet's workflows check and carry
+        "paths": ["packages/ios", "packages/fire", "app/clavis.html", "app/clavis.json"],
         "workflows": ["ios.yml", "fire.yml"],
         "guides": ["READ ME FIRST - IPHONE AND IPAD.txt", "READ ME FIRST - FIRE TABLET.txt"],
     },

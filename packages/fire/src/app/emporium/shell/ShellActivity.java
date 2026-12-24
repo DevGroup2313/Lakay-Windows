@@ -26,6 +26,13 @@
      by the Forge or GitHub), by this file alone, without androidx.
    - Which page, which colour and which bridges come from assets/shell.json.
 */
+/*
+   LAKAY Build 31: Clavis, the family's search engine, opens over Lakay in a view of its own, in a profile of the
+   tablet's web view for each person at the till; a private page has a profile of its own, deleted when its view
+   closes. The profiles come from AndroidX WebKit (androidx.webkit 1.9.0, as in Clavis's own Fire app), which the
+   GitHub build takes from Google's Maven store and checks by its SHA-256 (.github/workflows/fire.yml). Lakay's own
+   page is still served by this file alone.
+*/
 package app.emporium.shell;
 
 import android.Manifest;
@@ -72,6 +79,10 @@ import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import androidx.webkit.Profile;
+import androidx.webkit.ProfileStore;
+import androidx.webkit.WebViewCompat;
+import androidx.webkit.WebViewFeature;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -112,8 +123,27 @@ public class ShellActivity extends Activity {
     /* Build 28: Lakay's own browser view, over the app (LakayBrowser, below) */
     private FrameLayout root;
     private LakayBrowser browser;
-    private boolean pageNight = false;
+    private volatile boolean pageNight = false;
     private String pageLang = "en";
+
+    /* Build 31: Clavis, the family's search engine, in a view of its own over Lakay (LakayBrowser in its Clavis mode), kept while
+       the same person is at the till. Clavis's page comes from assets/clavis/ (checked by its size and SHA-256 when the app is
+       built) and is served at https://clavis.invalid/clavis.html alone, never at Lakay's own address: the same address for
+       everyone, as the program for Windows and the Mac serves it, so the sources Clavis searches see one address for everyone and
+       nothing in Clavis's requests tells them which person at the till is searching. Each person's Clavis has a profile of the
+       tablet's web view of its own (named by the fingerprint Lakay's page names them by, never their name), as the program keeps
+       each person's tabs in a profile of their own: so each person's Clavis keeps its own library, and none of it reaches the
+       store's books. Where the tablet's web view keeps no profiles apart (its MULTI_PROFILE feature, which Clavis's own Fire app
+       asks for too), Lakay does not offer Clavis: its page searches the web instead, as before Build 31. */
+    static final String CLAVIS_HOST = "clavis.invalid";
+    static final String CLAVIS_ASSET = "clavis/clavis.html";
+    static final String CLAVIS_PROFILE = "lakay-clavis-";
+    static final String PRIVATE_PROFILE = "lakay-private-";
+    private volatile LakayBrowser clavisView;
+    private volatile boolean clavisPagesInside = true;
+    private volatile boolean clavisOffered = false;
+    private volatile boolean profilesOk = false;
+    private int privateCount = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -163,17 +193,7 @@ public class ShellActivity extends Activity {
 
             @Override
             public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
-                if (filePathCallback != null) filePathCallback.onReceiveValue(null);
-                filePathCallback = callback;
-                try {
-                    Intent intent = params.createIntent();
-                    intent.addCategory(Intent.CATEGORY_OPENABLE);
-                    startActivityForResult(intent, FILE_CHOOSER_REQUEST);
-                } catch (Exception e) {
-                    filePathCallback = null;
-                    return false;
-                }
-                return true;
+                return chooseFiles(callback, params);
             }
 
             @Override
@@ -259,6 +279,27 @@ public class ShellActivity extends Activity {
         root = new FrameLayout(this);
         root.addView(web, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(root);
+
+        // Build 31: whether the tablet's web view keeps profiles apart, and so whether Clavis is offered here; the private
+        // profiles a closed view left behind are deleted
+        try { profilesOk = WebViewFeature.isFeatureSupported(WebViewFeature.MULTI_PROFILE); } catch (Throwable t) { profilesOk = false; }
+        clavisOffered = profilesOk && clavisCarried();
+        sweepPrivate();
+    }
+
+    /* the device's file picker, for Lakay's page and (Build 31) for Clavis's Bring in */
+    private boolean chooseFiles(ValueCallback<Uri[]> callback, WebChromeClient.FileChooserParams params) {
+        if (filePathCallback != null) filePathCallback.onReceiveValue(null);
+        filePathCallback = callback;
+        try {
+            Intent intent = params.createIntent();
+            intent.addCategory(Intent.CATEGORY_OPENABLE);
+            startActivityForResult(intent, FILE_CHOOSER_REQUEST);
+        } catch (Exception e) {
+            filePathCallback = null;
+            return false;
+        }
+        return true;
     }
 
     /* ------------------------------------------- Lakay's own browser view */
@@ -279,17 +320,53 @@ public class ShellActivity extends Activity {
             });
             return true;
         }
+
+        /* Build 31: whether the app offers Clavis: it carries Clavis's page, and the tablet's web view keeps profiles apart */
+        @JavascriptInterface
+        public boolean hasClavis() {
+            return clavisOffered;
+        }
+
+        /* Build 31: window.LakayShell.clavis(words, "day"|"night", lang, fingerprint): Clavis opens over Lakay, for the person at
+           the till, with the words searched, if any */
+        @JavascriptInterface
+        public boolean clavis(final String q, final String look, final String lang, final String who) {
+            if (who == null || !who.matches("[a-z0-9]{1,32}") || !clavisOffered) return false;
+            runOnUiThread(new Runnable() {
+                @Override public void run() {
+                    pageNight = "night".equals(look);
+                    if ("fr".equals(lang) || "ht".equals(lang) || "en".equals(lang)) pageLang = lang;
+                    openClavis(q == null ? "" : q, who);
+                }
+            });
+            return true;
+        }
+
+        /* Build 31: Lakay locked, or another person came to the till: every view over Lakay closes */
+        @JavascriptInterface
+        public void closeViews() {
+            runOnUiThread(new Runnable() { @Override public void run() { closeAllViews(); } });
+        }
+
+        /* Build 31: Lakay's page turned Day or Night (Auto at dusk and dawn included): the views over it turn with it */
+        @JavascriptInterface
+        public void look(final String look) {
+            if (!"day".equals(look) && !"night".equals(look)) return;
+            runOnUiThread(new Runnable() { @Override public void run() { lookChanged("night".equals(look)); } });
+        }
     }
 
     /* on the UI thread: one view at a time takes each new page of its kind; a private page never opens in an
        ordinary view, nor an ordinary page in a private one */
     private void openBrowser(String url, boolean night, String lang, boolean priv) {
-        if (browser != null && (browser.priv != priv || browser.night != night || !browser.lang.equals(lang))) closeBrowser();
+        if (browser != null && (browser.priv != priv || !browser.lang.equals(lang))) closeBrowser();
         if (browser == null) {
             browser = new LakayBrowser(this, night, lang, priv);
             root.addView(browser, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-            paintStatusBar(browser.slab, night);
+        } else {
+            browser.turn(night);   // Build 31: a view already open turns with Lakay's look, and keeps its pages
         }
+        paintStatusBar(browser.slab, browser.night);
         browser.load(url);
     }
 
@@ -299,7 +376,251 @@ public class ShellActivity extends Activity {
         browser = null;
         root.removeView(b);
         b.forget();
+        // Build 31: Clavis's view, open beneath, takes the status bar again
+        if (clavisView != null && clavisView.getVisibility() == View.VISIBLE) paintStatusBar(clavisView.slab, clavisView.night);
+        else paintLakayBar();
+    }
+
+    private void paintLakayBar() {
         paintStatusBar(background, Color.red(background) * 0.299 + Color.green(background) * 0.587 + Color.blue(background) * 0.114 < 150);
+    }
+
+    /* ------------------------------------------------------ Clavis (Build 31) */
+
+    private boolean clavisCarried() {
+        try { InputStream in = getAssets().open(CLAVIS_ASSET); in.close(); return true; } catch (Exception e) { return false; }
+    }
+
+    /* Clavis's address, the same for everyone, with the words to search, if any (as Lakay's program opens Clavis's tab) */
+    static String clavisAddress(String q) {
+        String words = q == null ? "" : q.trim();
+        // Uri.encode leaves as they are only the letters and marks the page's own encodeURIComponent leaves
+        return "https://" + CLAVIS_HOST + "/clavis.html"
+                + (words.length() == 0 ? "#/home" : "#/search?q=" + Uri.encode(words) + "&m=everyday");
+    }
+
+    static boolean clavisOwn(Uri u) {
+        return u != null && "https".equals(u.getScheme()) && CLAVIS_HOST.equals(u.getHost()) && u.getPort() == -1
+                && "/clavis.html".equals(u.getPath());
+    }
+
+    /* Clavis's page, at its own address only; anything else at Clavis's host is not found */
+    private WebResourceResponse clavisPage(Uri u) {
+        if (!clavisOwn(u)) return notFound();
+        try {
+            InputStream in = getAssets().open(CLAVIS_ASSET);
+            Map<String, String> headers = new HashMap<String, String>();
+            headers.put("Cache-Control", "no-cache");
+            return new WebResourceResponse("text/html", "utf-8", 200, "OK", headers, in);
+        } catch (Exception e) {
+            return notFound();
+        }
+    }
+
+    /* on the UI thread: Clavis's view for the person at the till, in their own profile (another person, or another language, gets a
+       new view). With no words, a view already open shows Clavis as it was left, as the program's tab does. A site opened from
+       Clavis stays over it. */
+    private void openClavis(String q, String who) {
+        String profile = CLAVIS_PROFILE + who;
+        String words = q == null ? "" : q.trim();
+        LakayBrowser c = clavisView;
+        if (c != null && (!profile.equals(c.profile) || !c.lang.equals(pageLang))) { forgetClavis(); c = null; }
+        boolean fresh = c == null;
+        if (fresh) {
+            try {
+                c = new LakayBrowser(this, pageNight, pageLang, false, profile);
+            } catch (Throwable t) {
+                Log.w(TAG, "clavis: " + t);
+                return;
+            }
+            clavisView = c;
+            root.addView(c, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            if (browser != null) browser.bringToFront();
+        } else {
+            c.turn(pageNight);
+            c.setVisibility(View.VISIBLE);
+            try { c.site.onResume(); } catch (Throwable ignored) { }
+        }
+        if (fresh || words.length() > 0) c.load(clavisAddress(words));
+        if (browser == null) paintStatusBar(c.slab, c.night);
+    }
+
+    /* Clavis's Done, and the back key at Clavis's first page: its view steps aside, as it was left, until it is opened again */
+    private void hideClavis() {
+        LakayBrowser c = clavisView;
+        if (c == null) return;
+        c.setVisibility(View.GONE);
+        try { c.site.onPause(); } catch (Throwable ignored) { }
+        if (browser == null) paintLakayBar();
+    }
+
+    private void forgetClavis() {
+        LakayBrowser c = clavisView;
+        if (c == null) return;
+        clavisView = null;
+        root.removeView(c);
+        c.forget();
+    }
+
+    private void closeAllViews() {
+        closeBrowser();
+        forgetClavis();
+        paintLakayBar();
+    }
+
+    private void lookChanged(boolean night) {
+        pageNight = night;
+        LakayBrowser c = clavisView;
+        if (c != null) c.turn(night);
+        if (browser != null) browser.turn(night);
+        LakayBrowser top = browser != null ? browser : (c != null && c.getVisibility() == View.VISIBLE ? c : null);
+        if (top != null) paintStatusBar(top.slab, top.night);
+    }
+
+    /* on the UI thread: a site Clavis opens goes to Lakay's page first, as one opened from Lakay's own browser (fromClavis in
+       32-browser.js): kept in the person's history (never a private one), then opened over Clavis. If the page cannot take it, it
+       opens here all the same; if the page refuses it, it does not open. With Clavis's Display set to open pages in the tablet's
+       browser, it opens there. */
+    private void clavisAsked(final String url, final boolean priv) {
+        if (!clavisPagesInside) { openOutside(url); return; }
+        String call = "(function(){try{var w=window.Emporium&&Emporium.web;return w&&w.fromClavis?String(w.fromClavis("
+                + JSONObject.quote(url) + "," + (priv ? "true" : "false") + ")):'';}catch(e){return '';}})()";
+        web.evaluateJavascript(call, new ValueCallback<String>() {
+            @Override public void onReceiveValue(String said) {
+                if ("\"opened\"".equals(said) || "\"refused\"".equals(said)) return;
+                openBrowser(url, pageNight, pageLang, priv);
+            }
+        });
+    }
+
+    private void openOutside(String url) {
+        try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (Exception ignored) { }
+    }
+
+    static boolean webAddress(String url) {
+        if (url == null) return false;
+        String scheme = Uri.parse(url).getScheme();
+        scheme = scheme == null ? "" : scheme.toLowerCase();
+        return scheme.equals("http") || scheme.equals("https");
+    }
+
+    /* Build 31: a private page's own profile, made for its view alone and given to it before anything else is asked of the view,
+       as the library requires; deleted when the view closes (whatever is still held, a moment later, or at the next start), as in
+       Clavis's own Fire app. Null where the tablet's web view keeps no profiles apart: the private page then keeps no storage, as
+       before Build 31. */
+    private String newPrivateProfile(WebView v) {
+        if (!profilesOk) return null;
+        String name = PRIVATE_PROFILE + System.currentTimeMillis() + "-" + (++privateCount);
+        try {
+            ProfileStore.getInstance().getOrCreateProfile(name);
+            WebViewCompat.setProfile(v, name);
+            return name;
+        } catch (Throwable t) {
+            Log.w(TAG, "private profile: " + t);
+            return null;
+        }
+    }
+
+    private void dropPrivateProfile(String name) {
+        if (name == null) return;
+        try {
+            Profile p = ProfileStore.getInstance().getProfile(name);
+            if (p != null) {
+                p.getCookieManager().removeAllCookies(null);
+                p.getWebStorage().deleteAllData();
+            }
+        } catch (Throwable ignored) {
+        }
+        root.postDelayed(new Runnable() {
+            @Override public void run() { sweepPrivate(); }
+        }, 1500);
+    }
+
+    /* every private profile not in use is deleted */
+    private void sweepPrivate() {
+        if (!profilesOk) return;
+        String keep = browser != null ? browser.profile : null;
+        try {
+            ProfileStore store = ProfileStore.getInstance();
+            for (String name : store.getAllProfileNames()) {
+                if (name.startsWith(PRIVATE_PROFILE) && !name.equals(keep)) {
+                    try { store.deleteProfile(name); } catch (Throwable ignored) { }
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /* Build 31: what Clavis's page is given in its own view, window.CarpeNative, as Clavis's own Fire app names it: its links open
+       over it in Lakay's browser view (or the tablet's browser, as its Display says), a private page in a private view, the files it
+       saves go to the Save dialog, the clipboard serves its own menus, and it is told Lakay's Day or Night. It answers only while the
+       view shows Clavis's own page; the view never holds another page (shouldInterceptRequest below). Android lends it to every frame
+       of that page, as in Clavis's own app; the page's only frame from elsewhere is its map. */
+    public class ClavisBridge {
+        private boolean own() {
+            LakayBrowser c = clavisView;
+            String at = c == null ? null : c.at;
+            return at != null && clavisOwn(Uri.parse(at));
+        }
+
+        @JavascriptInterface
+        public boolean browse(final String url, final String lang) {
+            if (!own() || !webAddress(url)) return false;
+            runOnUiThread(new Runnable() { @Override public void run() { if (clavisView != null) clavisAsked(url, false); } });
+            return true;
+        }
+
+        @JavascriptInterface
+        public boolean browsePrivate(final String url, final String lang) {
+            if (!profilesOk || !own() || !webAddress(url)) return false;
+            runOnUiThread(new Runnable() { @Override public void run() { if (clavisView != null) clavisAsked(url, true); } });
+            return true;
+        }
+
+        @JavascriptInterface
+        public boolean canPrivate() {
+            return profilesOk;
+        }
+
+        @JavascriptInterface
+        public boolean openUrl(final String url) {
+            if (!own() || !webAddress(url)) return false;
+            runOnUiThread(new Runnable() { @Override public void run() { if (clavisView != null) openOutside(url); } });
+            return true;
+        }
+
+        @JavascriptInterface
+        public void pages(final String mode) {
+            if (own()) clavisPagesInside = !"outside".equals(mode);
+        }
+
+        @JavascriptInterface
+        public boolean saveFile(String name, String mime, String b64) {
+            if (!own() || b64 == null) return false;
+            queueSave(name == null || name.length() == 0 ? "clavis" : name, mime, b64);
+            return true;
+        }
+
+        @JavascriptInterface
+        public boolean isNight() {
+            return pageNight;
+        }
+
+        @JavascriptInterface
+        public String clipboardRead() {
+            if (!own()) return null;
+            final String[] answer = new String[1];
+            if (!onUiThread(new Runnable() { @Override public void run() { answer[0] = readClipboardNow(); } })) return null;
+            return answer[0];
+        }
+
+        @JavascriptInterface
+        public boolean clipboardWrite(final String text) {
+            if (!own()) return false;
+            final boolean[] answer = new boolean[1];
+            if (!onUiThread(new Runnable() { @Override public void run() { answer[0] = writeClipboardNow(text, null); } })) return false;
+            return answer[0];
+        }
     }
 
     private void paintStatusBar(int colour, boolean night) {
@@ -325,32 +646,53 @@ public class ShellActivity extends Activity {
        page is in. The site is given nothing of Lakay: its own web view, no bridge, no files.
        A private page keeps no storage, no cache and no form data; when its view closes, its history is cleared and
        the cookies of the sites it opened are removed. (Android's web view shares one cookie store with the whole
-       app, so a cookie those sites had set before, outside a private page, goes too.) */
+       app, so a cookie those sites had set before, outside a private page, goes too.)
+       Build 31: where the tablet's web view keeps profiles apart, a private page has a profile of its own instead,
+       deleted when its view closes: nothing of it is kept, and nothing kept before is touched. The same view, in its
+       Clavis mode, holds Clavis over Lakay: Clavis's own page in the profile of the person at the till, with Done,
+       back, forward and reload (no Share and no tablet's browser: Clavis has its own). Every view turns with Lakay's
+       Day and Night at once. */
     final class LakayBrowser extends LinearLayout {
-        final boolean night, priv;
+        boolean night;
+        final boolean priv, clavis;
         final String lang;
-        final int slab, pearl, keyFace, ink, peri, fillCol, rule, woven, privInk;
+        final String profile;           // Build 31: Clavis's profile for the person at the till, a private page's own, or none
+        int slab, pearl, keyFace, ink, peri, fillCol, rule, woven, privInk;
         final WebView site;
         final TextView title;
         final Key back, forward;
-        final View fill;
+        final View fill, weave, hair;
+        final ArrayList<Key> keys = new ArrayList<Key>();
         final ArrayList<String> opened = new ArrayList<String>();
+        volatile String at = "";        // Build 31: the address the view shows (Clavis's bridge answers Clavis's own page only)
 
         LakayBrowser(Context c, boolean night, String lang, boolean priv) {
+            this(c, night, lang, priv, null);
+        }
+
+        LakayBrowser(Context c, boolean night, String lang, boolean priv, String clavisProfile) {
             super(c);
-            this.night = night; this.lang = lang; this.priv = priv;
-            slab = night ? Color.rgb(0x1f, 0x1f, 0x2d) : Color.WHITE;
-            pearl = night ? Color.rgb(0x12, 0x12, 0x1c) : Color.rgb(0xf5, 0xf4, 0xf8);
-            keyFace = night ? Color.rgb(0x2c, 0x2b, 0x45) : Color.WHITE;
-            ink = night ? Color.rgb(0xef, 0xee, 0xf7) : Color.rgb(0x21, 0x1f, 0x33);
-            peri = night ? Color.rgb(0xb0, 0xb5, 0xf5) : Color.rgb(0x4d, 0x54, 0xb8);
-            fillCol = night ? Color.rgb(0x6a, 0x72, 0xd4) : Color.rgb(0x5f, 0x67, 0xcc);
-            rule = night ? Color.argb(28, 0xd6, 0xd5, 0xf0) : Color.argb(26, 0x21, 0x1f, 0x33);
-            woven = night ? Color.argb(56, 0xb0, 0xb5, 0xf5) : Color.argb(66, 0x4d, 0x54, 0xb8);
-            privInk = night ? Color.rgb(0xb9, 0xbd, 0xf6) : Color.rgb(0x34, 0x3a, 0x8c);
+            this.lang = lang;
+            this.clavis = clavisProfile != null;
+            this.priv = priv && !clavis;
+            colours(night);
             setOrientation(VERTICAL);
-            setBackgroundColor(slab);
             setClickable(true);   // touches never fall through to Lakay's page beneath
+
+            // the web view first, and its profile before anything else is asked of it, as the library requires
+            site = new WebView(c);
+            if (clavis) {
+                try {
+                    ProfileStore.getInstance().getOrCreateProfile(clavisProfile);
+                    WebViewCompat.setProfile(site, clavisProfile);
+                } catch (Throwable t) {
+                    try { site.destroy(); } catch (Throwable ignored) { }
+                    throw new IllegalStateException("Clavis's profile: " + t);
+                }
+                profile = clavisProfile;
+            } else {
+                profile = this.priv ? newPrivateProfile(site) : null;
+            }
 
             LinearLayout bar = new LinearLayout(c);
             bar.setOrientation(HORIZONTAL);
@@ -360,16 +702,13 @@ public class ShellActivity extends Activity {
             back = key(Key.BACK, words("Back", "Retour", "Retou"));
             forward = key(Key.FORWARD, words("Forward", "Avancer", "Avanse"));
             Key reload = key(Key.RELOAD, words("Reload", "Actualiser", "Rechaje"));
-            Key share = key(Key.SHARE, words("Share", "Partager", "Pataje"));
-            Key outside = key(Key.OUTSIDE, words("Open in the tablet's browser", "Ouvrir dans le navigateur de la tablette", "Louvri l nan navigatè tablèt la"));
             title = new TextView(c);
             title.setTypeface(Typeface.SERIF);
             title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-            title.setTextColor(ink);
             title.setSingleLine(true);
             title.setEllipsize(TextUtils.TruncateAt.END);
             title.setGravity(Gravity.CENTER);
-            if (priv) {
+            if (this.priv) {
                 title.setCompoundDrawablePadding(dp(5));
                 title.setContentDescription(words("Private page", "Page privée", "Paj prive"));
             }
@@ -377,79 +716,170 @@ public class ShellActivity extends Activity {
             LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
             tl.leftMargin = dp(8); tl.rightMargin = dp(8);
             bar.addView(title, tl);
-            bar.addView(share); bar.addView(outside);
+            if (!clavis) {
+                Key share = key(Key.SHARE, words("Share", "Partager", "Pataje"));
+                Key outside = key(Key.OUTSIDE, words("Open in the tablet's browser", "Ouvrir dans le navigateur de la tablette", "Louvri l nan navigatè tablèt la"));
+                bar.addView(share); bar.addView(outside);
+                share.setOnClickListener(new OnClickListener() { @Override public void onClick(View v) {
+                    String u = site.getUrl(); if (u == null) return;
+                    Intent send = new Intent(Intent.ACTION_SEND);
+                    send.setType("text/plain");
+                    send.putExtra(Intent.EXTRA_TEXT, u);
+                    try { startActivity(Intent.createChooser(send, words("Share", "Partager", "Pataje"))); } catch (Exception ignored) { }
+                } });
+                outside.setOnClickListener(new OnClickListener() { @Override public void onClick(View v) {
+                    String u = site.getUrl(); if (u == null) return;
+                    try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u))); } catch (Exception ignored) { }
+                } });
+            }
             addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(52)));
 
-            View weave = new View(c);
-            weave.setBackgroundColor(priv ? privInk : woven);
-            addView(weave, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, priv ? dp(2) : Math.max(1, dp(1))));
-            View hair = new View(c);
-            hair.setBackgroundColor(rule);
+            weave = new View(c);
+            addView(weave, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, this.priv ? dp(2) : Math.max(1, dp(1))));
+            hair = new View(c);
             addView(hair, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1));
 
             FrameLayout body = new FrameLayout(c);
-            site = new WebView(c);
-            site.setBackgroundColor(pearl);
             site.setVerticalScrollBarEnabled(false);     // the owner's rule: no scroll bar is ever drawn
             site.setHorizontalScrollBarEnabled(false);
             WebSettings ws = site.getSettings();
             ws.setJavaScriptEnabled(true);
-            ws.setDomStorageEnabled(!priv);
-            ws.setDatabaseEnabled(!priv);
+            boolean keeps = !this.priv || profile != null;   // a private page in a profile of its own keeps nothing past its view
+            ws.setDomStorageEnabled(keeps);
+            ws.setDatabaseEnabled(keeps);
             ws.setAllowFileAccess(false);
             ws.setSaveFormData(false);
-            ws.setSupportZoom(true);
-            ws.setBuiltInZoomControls(true);
-            ws.setDisplayZoomControls(false);
-            if (priv) ws.setCacheMode(WebSettings.LOAD_NO_CACHE);
-            if (Build.VERSION.SDK_INT >= 21) { try { CookieManager.getInstance().setAcceptThirdPartyCookies(site, !priv); } catch (Throwable ignored) { } }
+            if (clavis) {
+                ws.setMediaPlaybackRequiresUserGesture(false);   // Clavis's own sounds, as Lakay's page has them
+                ws.setTextZoom(100);
+            } else {
+                ws.setSupportZoom(true);
+                ws.setBuiltInZoomControls(true);
+                ws.setDisplayZoomControls(false);
+                if (this.priv && profile == null) ws.setCacheMode(WebSettings.LOAD_NO_CACHE);
+                if (Build.VERSION.SDK_INT >= 21) { try { CookieManager.getInstance().setAcceptThirdPartyCookies(site, !this.priv); } catch (Throwable ignored) { } }
+            }
             body.addView(site, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
             fill = new View(c);
-            fill.setBackgroundColor(fillCol);
             fill.setPivotX(0);
             fill.setScaleX(0);
             body.addView(fill, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(2), Gravity.TOP));
             addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
 
-            done.setOnClickListener(new OnClickListener() { @Override public void onClick(View v) { closeBrowser(); } });
+            done.setOnClickListener(new OnClickListener() { @Override public void onClick(View v) { if (clavis) hideClavis(); else closeBrowser(); } });
             back.setOnClickListener(new OnClickListener() { @Override public void onClick(View v) { if (site.canGoBack()) site.goBack(); } });
             forward.setOnClickListener(new OnClickListener() { @Override public void onClick(View v) { if (site.canGoForward()) site.goForward(); } });
             reload.setOnClickListener(new OnClickListener() { @Override public void onClick(View v) { site.reload(); } });
-            share.setOnClickListener(new OnClickListener() { @Override public void onClick(View v) {
-                String u = site.getUrl(); if (u == null) return;
-                Intent send = new Intent(Intent.ACTION_SEND);
-                send.setType("text/plain");
-                send.putExtra(Intent.EXTRA_TEXT, u);
-                try { startActivity(Intent.createChooser(send, words("Share", "Partager", "Pataje"))); } catch (Exception ignored) { }
-            } });
-            outside.setOnClickListener(new OnClickListener() { @Override public void onClick(View v) {
-                String u = site.getUrl(); if (u == null) return;
-                try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u))); } catch (Exception ignored) { }
-            } });
 
-            site.setWebViewClient(new WebViewClient() {
-                @Override
-                public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                    Uri u = request.getUrl();
-                    if (u == null) return false;
-                    String scheme = u.getScheme() == null ? "" : u.getScheme().toLowerCase();
-                    if (scheme.equals("http") || scheme.equals("https") || scheme.equals("about") || scheme.equals("data") || scheme.equals("blob")) return false;
-                    // mail, telephone and app links go to their own apps
-                    try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception ignored) { }
-                    return true;
-                }
-                @Override public void onPageStarted(WebView view, String url, android.graphics.Bitmap icon) { note(url); paint(); }
-                @Override public void onPageFinished(WebView view, String url) { note(url); paint(); }
-            });
-            site.setWebChromeClient(new WebChromeClient() {
-                @Override public void onProgressChanged(WebView view, int p) {
-                    fill.setVisibility(p >= 100 ? View.INVISIBLE : View.VISIBLE);
-                    if (calm()) fill.setScaleX(p / 100f); else fill.animate().scaleX(p / 100f).setDuration(160).start();
-                }
-                @Override public void onReceivedTitle(WebView view, String t) { paint(); }
-                @Override public void onPermissionRequest(PermissionRequest request) { request.deny(); }   // no microphone or camera for sites
-            });
+            if (clavis) {
+                site.addJavascriptInterface(new ClavisBridge(), "CarpeNative");
+                site.setWebViewClient(new WebViewClient() {
+                    @Override
+                    public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                        Uri u = request.getUrl();
+                        if (u == null) return null;
+                        if (CLAVIS_HOST.equals(u.getHost())) return clavisPage(u);
+                        // never Lakay's own page or files here, and never another page as the view's own (a site opens over Clavis)
+                        if (HOST.equals(u.getHost()) || request.isForMainFrame()) return notFound();
+                        return null;
+                    }
+
+                    @Override
+                    public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                        Uri u = request.getUrl();
+                        if (u == null) return true;
+                        if (clavisOwn(u)) return false;
+                        String scheme = u.getScheme() == null ? "" : u.getScheme().toLowerCase();
+                        boolean webby = scheme.equals("http") || scheme.equals("https");
+                        // a frame inside Clavis's page (its map) goes where it goes; nothing else leaves the page
+                        if (!request.isForMainFrame()) return !(webby || scheme.equals("about") || scheme.equals("data") || scheme.equals("blob"));
+                        if (webby) clavisAsked(u.toString(), false);
+                        else if (scheme.equals("mailto") || scheme.equals("tel")) {
+                            try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception ignored) { }
+                        }
+                        return true;
+                    }
+
+                    @Override public void onPageStarted(WebView view, String url, android.graphics.Bitmap icon) { at = url == null ? "" : url; paint(); }
+                    @Override public void doUpdateVisitedHistory(WebView view, String url, boolean isReload) { at = url == null ? "" : url; paint(); }
+                    @Override public void onPageFinished(WebView view, String url) { paint(); }
+                });
+                site.setWebChromeClient(new WebChromeClient() {
+                    @Override public void onProgressChanged(WebView view, int p) { progress(p); }
+                    @Override public void onReceivedTitle(WebView view, String t) { paint(); }
+                    @Override public void onPermissionRequest(PermissionRequest request) { request.deny(); }   // Lakay asks the tablet for no microphone or camera
+                    @Override public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
+                        return chooseFiles(callback, params);   // Clavis's Bring in
+                    }
+                });
+            } else {
+                site.setWebViewClient(new WebViewClient() {
+                    @Override
+                    public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                        Uri u = request.getUrl();
+                        if (u == null) return false;
+                        String scheme = u.getScheme() == null ? "" : u.getScheme().toLowerCase();
+                        if (scheme.equals("http") || scheme.equals("https") || scheme.equals("about") || scheme.equals("data") || scheme.equals("blob")) return false;
+                        // mail, telephone and app links go to their own apps
+                        try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception ignored) { }
+                        return true;
+                    }
+                    @Override public void onPageStarted(WebView view, String url, android.graphics.Bitmap icon) { at = url == null ? "" : url; note(url); paint(); }
+                    @Override public void onPageFinished(WebView view, String url) { note(url); paint(); }
+                });
+                site.setWebChromeClient(new WebChromeClient() {
+                    @Override public void onProgressChanged(WebView view, int p) { progress(p); }
+                    @Override public void onReceivedTitle(WebView view, String t) { paint(); }
+                    @Override public void onPermissionRequest(PermissionRequest request) { request.deny(); }   // no microphone or camera for sites
+                });
+            }
+            apply();
             paint();
+        }
+
+        /* Lakay's dress: by Day a white slab on pearl, by Night the indigo of the house */
+        void colours(boolean n) {
+            night = n;
+            slab = n ? Color.rgb(0x1f, 0x1f, 0x2d) : Color.WHITE;
+            pearl = n ? Color.rgb(0x12, 0x12, 0x1c) : Color.rgb(0xf5, 0xf4, 0xf8);
+            keyFace = n ? Color.rgb(0x2c, 0x2b, 0x45) : Color.WHITE;
+            ink = n ? Color.rgb(0xef, 0xee, 0xf7) : Color.rgb(0x21, 0x1f, 0x33);
+            peri = n ? Color.rgb(0xb0, 0xb5, 0xf5) : Color.rgb(0x4d, 0x54, 0xb8);
+            fillCol = n ? Color.rgb(0x6a, 0x72, 0xd4) : Color.rgb(0x5f, 0x67, 0xcc);
+            rule = n ? Color.argb(28, 0xd6, 0xd5, 0xf0) : Color.argb(26, 0x21, 0x1f, 0x33);
+            woven = n ? Color.argb(56, 0xb0, 0xb5, 0xf5) : Color.argb(66, 0x4d, 0x54, 0xb8);
+            privInk = n ? Color.rgb(0xb9, 0xbd, 0xf6) : Color.rgb(0x34, 0x3a, 0x8c);
+        }
+
+        /* the dress laid on the view: when it is made, and again when Lakay turns Day or Night */
+        void apply() {
+            setBackgroundColor(slab);
+            title.setTextColor(ink);
+            weave.setBackgroundColor(priv ? privInk : woven);
+            hair.setBackgroundColor(rule);
+            site.setBackgroundColor(pearl);
+            fill.setBackgroundColor(fillCol);
+            for (int i = 0; i < keys.size(); i++) keys.get(i).dress(peri, keyFace, night);
+        }
+
+        /* Build 31: Lakay turned Day or Night: the view turns with it at once, and Clavis asks Lakay's look again at once (it asks
+           on its own each minute, and whenever its window comes back) */
+        void turn(boolean n) {
+            if (n == night) return;
+            colours(n);
+            apply();
+            if (clavis) {
+                try {
+                    site.evaluateJavascript("(function(){try{if(window.LV&&typeof LV.askDevice==='function')LV.askDevice();"
+                            + "else window.dispatchEvent(new Event('focus'));}catch(e){}})()", null);
+                } catch (Throwable ignored) {
+                }
+            }
+        }
+
+        void progress(int p) {
+            fill.setVisibility(p >= 100 ? View.INVISIBLE : View.VISIBLE);
+            if (calm()) fill.setScaleX(p / 100f); else fill.animate().scaleX(p / 100f).setDuration(160).start();
         }
 
         String words(String en, String fr, String ht) { return "fr".equals(lang) ? fr : ("ht".equals(lang) ? ht : en); }
@@ -462,10 +892,15 @@ public class ShellActivity extends Activity {
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(dp(40), dp(36));
             lp.leftMargin = dp(3); lp.rightMargin = dp(3);
             k.setLayoutParams(lp);
+            keys.add(k);
             return k;
         }
 
-        void load(String url) { note(url); site.loadUrl(url); }
+        void load(String url) {
+            if (clavis) at = url;   // the address is the app's own: Clavis's first asks are answered at once
+            note(url);
+            site.loadUrl(url);
+        }
 
         void note(String url) {
             if (!priv || url == null) return;
@@ -477,9 +912,12 @@ public class ShellActivity extends Activity {
             back.setEnabled(site.canGoBack());
             forward.setEnabled(site.canGoForward());
             String t = site.getTitle();
-            if (t == null || t.trim().length() == 0 || t.startsWith("http")) {
-                String u = site.getUrl();
-                t = u == null ? "" : (Uri.parse(u).getHost() == null ? "" : Uri.parse(u).getHost());
+            if (t == null || t.trim().length() == 0 || t.startsWith("http") || (clavis && t.contains(CLAVIS_HOST))) {
+                if (clavis) t = "Clavis";
+                else {
+                    String u = site.getUrl();
+                    t = u == null ? "" : (Uri.parse(u).getHost() == null ? "" : Uri.parse(u).getHost());
+                }
             }
             title.setText(priv ? "\uD83D\uDD12 " + t.trim() : t.trim());
         }
@@ -489,10 +927,11 @@ public class ShellActivity extends Activity {
             return false;
         }
 
-        /* a private page leaves nothing behind it */
+        /* a private page leaves nothing behind it; Clavis's view lets its page go (its profile keeps the person's library) */
         void forget() {
             try { site.stopLoading(); } catch (Throwable ignored) { }
-            if (priv) {
+            if (clavis) { try { site.removeJavascriptInterface("CarpeNative"); } catch (Throwable ignored) { } }
+            if (priv && profile == null) {
                 try { site.clearHistory(); site.clearFormData(); site.clearCache(true); } catch (Throwable ignored) { }
                 try {
                     CookieManager cm = CookieManager.getInstance();
@@ -509,6 +948,7 @@ public class ShellActivity extends Activity {
                 } catch (Throwable ignored) { }
             }
             try { site.destroy(); } catch (Throwable ignored) { }
+            if (priv && profile != null) dropPrivateProfile(profile);
         }
     }
 
@@ -531,17 +971,23 @@ public class ShellActivity extends Activity {
             this.kind = kind;
             setClickable(true);
             setFocusable(true);
-            pen.setColor(mark);
             pen.setStyle(Paint.Style.STROKE);
             pen.setStrokeCap(Paint.Cap.ROUND);
             pen.setStrokeJoin(Paint.Join.ROUND);
+            dress(mark, face, night);
+            if (Build.VERSION.SDK_INT >= 21) setElevation(2 * getResources().getDisplayMetrics().density);
+        }
+
+        /* Build 31: the key's dress, laid again when Lakay turns Day or Night */
+        void dress(int mark, int face, boolean night) {
+            pen.setColor(mark);
             GradientDrawable g = new GradientDrawable();
             g.setColor(face);
             g.setCornerRadius(9 * getResources().getDisplayMetrics().density);
             g.setStroke(Math.max(1, Math.round(getResources().getDisplayMetrics().density)),
                     night ? Color.argb(51, 0xb0, 0xb5, 0xf5) : Color.argb(51, 0x4d, 0x54, 0xb8));
             setBackground(g);
-            if (Build.VERSION.SDK_INT >= 21) setElevation(2 * getResources().getDisplayMetrics().density);
+            invalidate();
         }
 
         @Override public void setEnabled(boolean on) { super.setEnabled(on); setAlpha(on ? 1f : 0.38f); }
@@ -627,6 +1073,8 @@ public class ShellActivity extends Activity {
         if (path == null || !path.startsWith(PREFIX)) return notFound();
         String rel = Uri.decode(path.substring(PREFIX.length()));
         if (rel.length() == 0 || rel.contains("..")) return notFound();
+        // Build 31: Clavis's page is served at its own address alone (clavisPage), never at Lakay's
+        if (rel.startsWith("clavis/") || rel.startsWith("/")) return notFound();
         try {
             InputStream in = getAssets().open(rel);
             String mime = mimeOf(rel);
@@ -883,6 +1331,8 @@ public class ShellActivity extends Activity {
     public void onBackPressed() {
         // Build 28: the browser view first: its site goes back, else the view closes
         if (browser != null) { if (!browser.goBack()) closeBrowser(); return; }
+        // Build 31: then Clavis's view: Clavis goes back, else its view steps aside
+        if (clavisView != null && clavisView.getVisibility() == View.VISIBLE) { if (!clavisView.goBack()) hideClavis(); return; }
         if (web != null && web.canGoBack()) web.goBack(); else super.onBackPressed();
     }
 }
