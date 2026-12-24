@@ -1062,7 +1062,12 @@
   function viewerOnly() { return false; }
   function clavisUrl(u) { if (!CLAVIS || !u) return false; try { var a = new URL(u), b = new URL(CLAVIS); return a.origin === b.origin && a.pathname === b.pathname; } catch (e) { return false; } }
   function engRoute(q) { return q ? "#/search?q=" + encodeURIComponent(String(q)) + "&m=everyday" : "#/home"; }
-  function engAddr(q) { return CLAVIS + engRoute(q); }
+  /* Build 33 (her answer, 24 December 2026, "Fix the door too"): on Windows and the Mac too, words take Clavis straight past its
+     welcome door to their search, with Clavis's own mark (cvwin), as in the web app since Build 32. Clavis's tab is a web view of its
+     own, whose first page shows the door, and the door's key Open the search engine goes to Clavis's Home, leaving the words behind.
+     With no words, Clavis opens as it opens on its own. A tab opened with no words is opened once more, with the mark, when words
+     come to it; after that, words change only Clavis's route in it. */
+  function engAddr(q) { return CLAVIS + (q ? "?cvwin=1" : "") + engRoute(q); }
   /* Build 32: in a new tab of the browser Clavis shows its welcome door, whose first key goes to Clavis's Home, so words handed to it
      would be lost behind it. Words therefore take Clavis straight past its door to their search, as whatever is handed to Clavis does
      (Clavis build 173, her words of 3 December 2026: "it should be wired in to go straight through"): the mark cvwin, which Clavis reads

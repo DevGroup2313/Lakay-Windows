@@ -53,7 +53,10 @@ final class ClavisSchemeHandler: NSObject, WKURLSchemeHandler {
             // as the page's own encodeURIComponent: only these are left as they are, every other letter is written in %
             let allowed = CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_.!~*'()")
             guard let q = words.addingPercentEncoding(withAllowedCharacters: allowed) else { return nil }
-            route = "#/search?q=" + q + "&m=everyday"
+            // Build 33 (her answer, 24 December 2026, "Fix the door too"): words take Clavis straight past its welcome door to
+            // their search, with Clavis's own mark (cvwin, which Clavis reads only to leave its door shut in this view), as Lakay's
+            // programs and its web app send them; with no words, Clavis opens as it opens on its own
+            route = "?cvwin=1#/search?q=" + q + "&m=everyday"
         }
         return URL(string: scheme + "://" + host + "/clavis.html" + route)
     }

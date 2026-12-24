@@ -391,12 +391,15 @@ public class ShellActivity extends Activity {
         try { InputStream in = getAssets().open(CLAVIS_ASSET); in.close(); return true; } catch (Exception e) { return false; }
     }
 
-    /* Clavis's address, the same for everyone, with the words to search, if any (as Lakay's program opens Clavis's tab) */
+    /* Clavis's address, the same for everyone, with the words to search, if any (as Lakay's program opens Clavis's tab). Build 33 (her
+       answer, 24 December 2026, "Fix the door too"): words take Clavis straight past its welcome door to their search, with Clavis's
+       own mark (cvwin, which Clavis reads only to leave its door shut in this view), as Lakay's programs and its web app send them;
+       with no words, Clavis opens as it opens on its own */
     static String clavisAddress(String q) {
         String words = q == null ? "" : q.trim();
         // Uri.encode leaves as they are only the letters and marks the page's own encodeURIComponent leaves
         return "https://" + CLAVIS_HOST + "/clavis.html"
-                + (words.length() == 0 ? "#/home" : "#/search?q=" + Uri.encode(words) + "&m=everyday");
+                + (words.length() == 0 ? "#/home" : "?cvwin=1#/search?q=" + Uri.encode(words) + "&m=everyday");
     }
 
     static boolean clavisOwn(Uri u) {
