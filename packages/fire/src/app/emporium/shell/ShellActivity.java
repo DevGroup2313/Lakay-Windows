@@ -54,6 +54,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.util.Base64;
 import android.provider.Settings;
 import android.text.TextUtils;
@@ -478,6 +479,38 @@ public class ShellActivity extends Activity {
         if (browser != null) browser.turn(night);
         LakayBrowser top = browser != null ? browser : (c != null && c.getVisibility() == View.VISIBLE ? c : null);
         if (top != null) paintStatusBar(top.slab, top.night);
+    }
+
+    /* Build 34, her answer (24 December 2026), "Count touches in views": a hand on a view over Lakay (a site's or Clavis's) is
+       use, as a touch on Lakay's own page is, so Lakay does not lock itself while a person reads there. While a view lies over
+       Lakay's page (it covers all of it), every touch, and a mouse's or a trackpad's pointer moving and its scrolling, which
+       Lakay's page counts on itself too, is told to the page at most once every five seconds; its hook (Emporium.web.touched,
+       32-browser.js) only puts the idle lock off, and never opens a locked store. Each touch then goes on to the view as
+       before: nothing here takes it. The keys of the on-screen keyboard are not on the view, and are not counted. */
+    static final long USE_EVERY_MS = 5000;
+    static final String USED_JS = "(function(){try{var w=window.Emporium&&Emporium.web;if(w&&w.touched)w.touched();}catch(e){}})()";
+    private long useTold = Long.MIN_VALUE;
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent e) {
+        viewUsed();
+        return super.dispatchTouchEvent(e);
+    }
+
+    @Override
+    public boolean dispatchGenericMotionEvent(MotionEvent e) {
+        viewUsed();
+        return super.dispatchGenericMotionEvent(e);
+    }
+
+    private void viewUsed() {
+        LakayBrowser c = clavisView;
+        boolean over = browser != null || (c != null && c.getVisibility() == View.VISIBLE);
+        if (!over || web == null) return;
+        long now = SystemClock.uptimeMillis();
+        if (useTold != Long.MIN_VALUE && now - useTold < USE_EVERY_MS) return;
+        useTold = now;
+        try { web.evaluateJavascript(USED_JS, null); } catch (Throwable ignored) { }
     }
 
     /* on the UI thread: a site Clavis opens goes to Lakay's page first, as one opened from Lakay's own browser (fromClavis in

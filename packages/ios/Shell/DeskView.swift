@@ -5,6 +5,7 @@
    Emporium's page, instead of by Fabrica on a device. */
 
 import UIKit
+import UIKit.UIGestureRecognizerSubclass   // Build 34: LakayUseNotice, below, follows touches without taking them
 import WebKit
 
 /* INGENIUM 6.0 · the app's page, served from the app's own bundle (www/) at a
@@ -71,6 +72,8 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
     private var clavisView: LakayBrowserViewController? = nil
     private var clavisWho = ""
     private var clavisPagesInside = true
+    /* Build 34: when Lakay's page was last told of a hand on a view over it (viewUsed), by the device's own running clock */
+    private var useTold: TimeInterval? = nil
 
     override func loadView() {
         let config = WKWebViewConfiguration()
@@ -393,6 +396,18 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
         clavisView?.turn(night: night)
     }
 
+    /// Build 34, her answer (24 December 2026), "Count touches in views": a hand on a view over Lakay (a site's or Clavis's,
+    /// LakayUseNotice) is use, as a touch on Lakay's own page is, so Lakay does not lock itself while a person reads there.
+    /// Lakay's page is told at most once every five seconds; its hook (Emporium.web.touched, 32-browser.js) only puts the
+    /// idle lock off, and never opens a locked store.
+    func viewUsed() {
+        let now = ProcessInfo.processInfo.systemUptime
+        if let told = useTold, now - told < 5 { return }
+        useTold = now
+        webView.evaluateJavaScript("(function(){try{var w=window.Emporium&&Emporium.web;if(w&&w.touched)w.touched();}catch(e){}})()",
+                                   completionHandler: nil)
+    }
+
     /// a string as JavaScript writes it, quotes included
     static func js(_ s: String) -> String {
         guard let data = try? JSONSerialization.data(withJSONObject: [s], options: []),
@@ -528,6 +543,7 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
             return
         }
         let browser = LakayBrowserViewController(url: url, lang: pageLang, night: night, priv: priv)
+        browser.desk = self   // Build 34: a hand on the site's view reaches Lakay's idle lock (viewUsed)
         browser.modalPresentationStyle = .fullScreen
         if let open = topController() as? LakayBrowserViewController, !open.isClavis {
             // a private page never opens in an ordinary view, nor an ordinary page in a private one
@@ -855,6 +871,12 @@ final class LakayBrowserViewController: UIViewController, WKNavigationDelegate, 
             webView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
         ])
 
+        // Build 34: a hand anywhere on this view is use, so Lakay does not lock itself while a person reads here
+        LakayUseNotice.watch(view) { [weak self] in
+            guard let self = self, !self.forgotten else { return }
+            self.desk?.viewUsed()
+        }
+
         watching = [
             webView.observe(\.canGoBack, options: [.initial, .new]) { [weak self] _, _ in self?.paintBar() },
             webView.observe(\.canGoForward, options: [.initial, .new]) { [weak self] _, _ in self?.paintBar() },
@@ -1032,6 +1054,72 @@ final class LakayKey: UIButton {
         }
         if UIAccessibility.isReduceMotionEnabled { change(); self.transform = .identity; return }
         UIView.animate(withDuration: down ? 0.08 : 0.18, delay: 0, options: [.allowUserInteraction, .beginFromCurrentState], animations: change)
+    }
+}
+
+/* ------------------------------------------------ use in a view (Build 34) */
+
+/* Build 34, her answer (24 December 2026), "Count touches in views": a hand on a view over Lakay (a site's or Clavis's) is
+   use, as a touch on Lakay's own page is, so Lakay does not lock itself while a person reads there
+   (DeskViewController.viewUsed). This notices a finger, the Apple Pencil or a click anywhere on the view, and on an iPad
+   with a mouse or a trackpad its pointer moving and its scrolling, which Lakay's page counts on itself too, and does
+   nothing else: it never recognizes a gesture of its own, never delays or cancels a touch, and every gesture of the view
+   and of its site goes on as before. The keys of the on-screen keyboard are not on the view, and are not counted. */
+final class LakayUseNotice: UIGestureRecognizer, UIGestureRecognizerDelegate {
+
+    private var noticed: (() -> Void)?
+
+    static func watch(_ view: UIView, _ noticed: @escaping () -> Void) {
+        let touch = LakayUseNotice(target: nil, action: nil)
+        touch.noticed = noticed
+        // the pointer moving over the view, and a trackpad's or a mouse wheel's scrolling (scroll events only, never a finger)
+        let hover = UIHoverGestureRecognizer(target: touch, action: #selector(LakayUseNotice.seen))
+        let scroll = UIPanGestureRecognizer(target: touch, action: #selector(LakayUseNotice.seen))
+        scroll.allowedScrollTypesMask = .all
+        scroll.allowedTouchTypes = []
+        for g in [touch, hover, scroll] as [UIGestureRecognizer] {
+            g.cancelsTouchesInView = false
+            g.delaysTouchesBegan = false
+            g.delaysTouchesEnded = false
+            g.delegate = touch
+            view.addGestureRecognizer(g)
+        }
+    }
+
+    @objc private func seen() { noticed?() }
+
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {
+        super.touchesBegan(touches, with: event)
+        noticed?()
+    }
+
+    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent) {
+        super.touchesMoved(touches, with: event)
+        noticed?()
+    }
+
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent) {
+        super.touchesEnded(touches, with: event)
+        stepAside(event)
+    }
+
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent) {
+        super.touchesCancelled(touches, with: event)
+        stepAside(event)
+    }
+
+    /// once every touch it follows has ended, it steps aside, as a gesture that did not happen, until the next touch
+    private func stepAside(_ event: UIEvent) {
+        let all = event.touches(for: self) ?? []
+        if all.allSatisfy({ $0.phase == .ended || $0.phase == .cancelled }) { state = .failed }
+    }
+
+    override func canPrevent(_ preventedGestureRecognizer: UIGestureRecognizer) -> Bool { false }
+    override func canBePrevented(by preventingGestureRecognizer: UIGestureRecognizer) -> Bool { false }
+
+    func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
+                           shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool {
+        return true
     }
 }
 

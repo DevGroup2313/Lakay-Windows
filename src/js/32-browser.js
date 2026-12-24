@@ -1104,6 +1104,14 @@
     if (!p) remember({ url: u, title: hostOf(u) });
     try { return v(u, p) ? "opened" : ""; } catch (e) { return ""; }
   };
+  /* Build 34, her answer (24 December 2026), "Count touches in views", to the question "Should reading in a site's or Clavis's
+     view on the phones hold off Lakay's idle lock?". On the iPhone, the iPad and the Fire tablet the views over Lakay (a site's and
+     Clavis's) cover its page, so a hand in them never reached the page, and Lakay locked itself after the minutes set in Settings
+     while a person was still reading there. The apps now tell the page when a hand touches a view over it, at most once every five
+     seconds, and the page counts it as use, as it counts a touch on itself (ui.touch, 10-ui.js). It only puts the lock off: it opens
+     nothing, and counts nothing while the books are shut. No site can call it, for no site's view is given a way to Lakay's page;
+     on Windows, on the Mac and in the web app nothing calls it. */
+  WB.touched = function () { if (!B.isOpen || !E.settings) return false; ui.touch(); return true; };
 
   /* ---------- in view, and out of it ---------- */
   function seen() {
