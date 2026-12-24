@@ -1,0 +1,17 @@
+{
+ "name": "Clavis",
+ "short_name": "Clavis",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fbfaf5",
+ "theme_color": "#fbfaf5",
+ "description": "The Offline Project's search engine: the open web and the scholarly record online, everything you keep offline. No AI.",
+ "categories": ["productivity", "education", "reference"],
+ "icons": [
+  {"src": "icons/seal-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "icons/seal-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "icons/seal-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+  {"src": "icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}
+ ]
+}
