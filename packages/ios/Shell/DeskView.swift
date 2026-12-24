@@ -25,7 +25,9 @@ import WebKit
    - the microphone for the app's own page only;
    - if iOS ends the page's process to free memory, the page comes back;
    - the strip behind the status bar takes the page's own colour;
-   - 9s58: its own menu's Paste and Copy reach the clipboard (ShellClipboard). */
+   - 9s58: its own menu's Paste and Copy reach the clipboard (ShellClipboard);
+   - Build 31: Clavis, the family's search engine, opens over Lakay in a view of its own, with a store of its
+     own for each person at the till (ClavisSchemeHandler.swift), and closes when Lakay locks. */
 
 final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDelegate,
                                 WKScriptMessageHandler, WKDownloadDelegate {
@@ -64,6 +66,11 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
     /* Build 28: what the page last told the browser view: its look and its language */
     private var pageNight: Bool? = nil
     private var pageLang = "en"
+    /* Build 31: Clavis's view, kept while the same person is at the till, so Clavis is as they left it; who they are
+       (the fingerprint Lakay's page names them by); and where Clavis's links open (its own Display: Lakay's view or Safari) */
+    private var clavisView: LakayBrowserViewController? = nil
+    private var clavisWho = ""
+    private var clavisPagesInside = true
 
     override func loadView() {
         let config = WKWebViewConfiguration()
@@ -76,6 +83,10 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
         scripts.add(self, name: "shellEdge")
         scripts.add(self, name: "shellLog")
         scripts.add(self, name: "lakayBrowse")   // Build 28: a site opens in Lakay's own browser view
+        scripts.add(self, name: "lakayViews")    // Build 31: the views over Lakay close when it locks, and turn with its look
+        if ClavisSchemeHandler.carried {
+            scripts.add(self, name: "lakayClavis")   // Build 31: Clavis opens in a view of its own over Lakay
+        }
         // 9s58: the clipboard for the page's own menu, with a reply (ShellClipboard, below)
         scripts.addScriptMessageHandler(ShellClipboard(), contentWorld: .page, name: "shellClipboard")
         scripts.addUserScript(WKUserScript(source: DeskViewController.bridge,
@@ -265,9 +276,128 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
                let scheme = url.scheme?.lowercased(), ["http", "https"].contains(scheme) {
                 openPage(url, priv: (o["private"] as? Bool) ?? false)
             }
+        case "lakayClavis", "lakayViews":
+            // Build 31: 32-browser.js sends JSON text: {close} when Lakay locks or another person comes and {look} as
+            // Lakay turns Day or Night (lakayViews, whether or not Clavis is offered here), and {q, night, lang, who} to
+            // open Clavis (lakayClavis, offered only where ClavisSchemeHandler.carried); only the app's own page is heard
+            guard message.frameInfo.securityOrigin.protocol == DeskViewController.appScheme,
+                  message.frameInfo.isMainFrame else { return }
+            var body = message.body as? [String: Any]
+            if body == nil, let text = message.body as? String, let data = text.data(using: .utf8) {
+                body = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
+            }
+            guard let o = body else { return }
+            if (o["close"] as? Bool) == true {
+                closeViews()
+                return
+            }
+            if let look = o["look"] as? String, look == "day" || look == "night" {
+                lookChanged(night: look == "night")
+                return
+            }
+            guard message.name == "lakayClavis", ClavisSchemeHandler.carried else { return }
+            if let night = o["night"] as? Bool { pageNight = night }
+            if let lang = o["lang"] as? String, ["en", "fr", "ht"].contains(lang) { pageLang = lang }
+            if let who = o["who"] as? String {
+                openClavis((o["q"] as? String) ?? "", who: who)
+            }
         default:
             break
         }
+    }
+
+    /* ------------------------------------------------- Clavis (Build 31) */
+
+    /// Clavis opens over Lakay in its own view, in the store of the person at the till, with the words searched, if any.
+    /// The view is kept while the same person is there (another person, or another language, gets a new one).
+    private func openClavis(_ q: String, who: String) {
+        guard ClavisSchemeHandler.fingerprint(who), let target = ClavisSchemeHandler.address(search: q) else { return }
+        let night = pageNight ?? !lightTop
+        if who != clavisWho || clavisView?.lang != pageLang { forgetClavis() }
+        if let view = clavisView {
+            // with no words, Clavis shows as it was left, as the program's tab does
+            if q.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { view.turn(night: night) } else { view.load(target, night: night) }
+            if view.presentingViewController == nil { topController().present(view, animated: true) }
+            return
+        }
+        let view = LakayBrowserViewController(clavis: target, who: who, lang: pageLang, night: night, desk: self)
+        view.modalPresentationStyle = .fullScreen
+        clavisView = view
+        clavisWho = who
+        topController().present(view, animated: true)
+    }
+
+    /// what Clavis's page asked through its bridge (LakayBrowserViewController.clavisBridge)
+    func clavisAsked(_ o: [String: Any]) {
+        if let mode = o["pages"] as? String {
+            clavisPagesInside = mode != "outside"
+            return
+        }
+        if (o["save"] as? Bool) == true {
+            guard let b64 = o["b64"] as? String,
+                  let data = Data(base64Encoded: b64, options: .ignoreUnknownCharacters) else { return }
+            let name = (o["name"] as? String) ?? "clavis"
+            saveQueue.append((data, nil, name.isEmpty ? "clavis" : name))
+            nextSave()
+            return
+        }
+        if let text = o["outside"] as? String, let url = URL(string: text),
+           let scheme = url.scheme?.lowercased(), ["http", "https"].contains(scheme) {
+            UIApplication.shared.open(url)
+            return
+        }
+        guard let text = o["browse"] as? String, let url = URL(string: text),
+              let scheme = url.scheme?.lowercased(), ["http", "https"].contains(scheme) else { return }
+        let priv = (o["private"] as? Bool) ?? false
+        if !clavisPagesInside {
+            UIApplication.shared.open(url)
+            return
+        }
+        // the site goes to Lakay's page first, as one opened from Lakay's own browser (E.web.fromClavis): kept in the
+        // person's history unless it is private, then opened over Clavis. If the page cannot take it, it opens here.
+        let call = "(function(){try{var w=window.Emporium&&Emporium.web;return w&&w.fromClavis?String(w.fromClavis("
+            + DeskViewController.js(url.absoluteString) + "," + (priv ? "true" : "false") + ")):'';}catch(e){return '';}})()"
+        webView.evaluateJavaScript(call) { [weak self] result, error in
+            let said = (error == nil ? result as? String : nil) ?? ""
+            if said == "opened" || said == "refused" { return }
+            self?.openPage(url, priv: priv)
+        }
+    }
+
+    /// Lakay locked, or another person came to the till, or Lakay's page started again: every view over Lakay
+    /// closes (the sites' and Clavis's), and Clavis's view is forgotten
+    private func closeViews() {
+        var shown: UIViewController? = presentedViewController
+        while let v = shown, !(v is LakayBrowserViewController) { shown = v.presentedViewController }
+        if let v = shown, let below = v.presentingViewController { below.dismiss(animated: false) }
+        forgetClavis()
+    }
+
+    private func forgetClavis() {
+        if let view = clavisView {
+            if let below = view.presentingViewController, !view.isBeingDismissed { below.dismiss(animated: false) }
+            view.forget()
+        }
+        clavisView = nil
+        clavisWho = ""
+    }
+
+    /// Lakay's page turned Day or Night (Auto at dusk and dawn included): the views over it turn with it at once
+    private func lookChanged(night: Bool) {
+        pageNight = night
+        var shown: UIViewController? = presentedViewController
+        while let v = shown {
+            (v as? LakayBrowserViewController)?.turn(night: night)
+            shown = v.presentedViewController
+        }
+        clavisView?.turn(night: night)
+    }
+
+    /// a string as JavaScript writes it, quotes included
+    static func js(_ s: String) -> String {
+        guard let data = try? JSONSerialization.data(withJSONObject: [s], options: []),
+              let text = String(data: data, encoding: .utf8), text.count >= 2 else { return "''" }
+        return String(text.dropFirst().dropLast())
     }
 
     private func nextSave() {
@@ -392,13 +522,14 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
     /// of its own that is forgotten when the view closes. An open view takes the next page of the same kind.
     private func openPage(_ url: URL, priv: Bool) {
         let night = pageNight ?? !lightTop
-        if let open = topController() as? LakayBrowserViewController, open.isPrivate == priv {
+        // Build 31: Clavis's own view is never given a site: the site opens in a view over it
+        if let open = topController() as? LakayBrowserViewController, !open.isClavis, open.isPrivate == priv {
             open.load(url, night: night)
             return
         }
         let browser = LakayBrowserViewController(url: url, lang: pageLang, night: night, priv: priv)
         browser.modalPresentationStyle = .fullScreen
-        if let open = topController() as? LakayBrowserViewController {
+        if let open = topController() as? LakayBrowserViewController, !open.isClavis {
             // a private page never opens in an ordinary view, nor an ordinary page in a private one
             open.dismiss(animated: false) { [weak self] in self?.topController().present(browser, animated: true) }
             return
@@ -416,6 +547,7 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
     /// If iOS ends the page's process to free memory, load the page again
     /// rather than leave a blank window. Your work is safe in storage.
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        closeViews()   // Build 31: Lakay starts again locked, so nothing of the last person stays open over it
         webView.load(URLRequest(url: DeskViewController.entryURL))
     }
 
@@ -472,13 +604,22 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
    strip's foot; never green. The look is the one Lakay's page is in, not the device's.
    The site is given nothing of Lakay: its own web view, no bridge, no files, no clipboard, no books.
    A private page keeps its cookies and storage in a store of its own, forgotten when the view closes.
-   Links stay here; mail and telephone go to their own apps. */
-final class LakayBrowserViewController: UIViewController, WKNavigationDelegate, WKUIDelegate {
+   Links stay here; mail and telephone go to their own apps.
+   Build 31: Clavis's own view is this view too, in its Clavis mode (init(clavis:)): Clavis's page, its bridge and
+   its clipboard, at its own address; the sites it opens come in a view of their own over it. */
+final class LakayBrowserViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
 
     private let start: URL
-    private let lang: String
+    let lang: String
     private var night: Bool
     let isPrivate: Bool
+    /* Build 31: Clavis's own view (DeskViewController.openClavis): Clavis's page from the app's bundle, in the person's own
+       store, with a bridge of its own (clavisBridge) and the clipboard for Clavis's own menus; its strip has Done, back,
+       forward, reload and the title (no Share or Safari: Clavis is the app's own page, not a site). */
+    let isClavis: Bool
+    private let who: String
+    private var forgotten = false
+    weak var desk: DeskViewController?
     private var webView: WKWebView!
     private let titleLabel = UILabel()
     private let lock = UIImageView()
@@ -510,11 +651,49 @@ final class LakayBrowserViewController: UIViewController, WKNavigationDelegate, 
         self.lang = lang
         self.night = night
         self.isPrivate = priv
+        self.isClavis = false
+        self.who = ""
+        super.init(nibName: nil, bundle: nil)
+        overrideUserInterfaceStyle = night ? .dark : .light
+    }
+
+    /// Build 31: Clavis's own view (ClavisSchemeHandler.address), in the store of the person at the till
+    init(clavis url: URL, who: String, lang: String, night: Bool, desk: DeskViewController) {
+        self.start = url
+        self.lang = lang
+        self.night = night
+        self.isPrivate = false
+        self.isClavis = true
+        self.who = who
+        self.desk = desk
         super.init(nibName: nil, bundle: nil)
         overrideUserInterfaceStyle = night ? .dark : .light
     }
 
     required init?(coder: NSCoder) { fatalError("not used") }
+
+    /* Build 31: what Clavis's page is given in its own view, frozen so nothing can change it, and only on Clavis's own address
+       (as Lakay's program for Windows and the Mac lends Clavis's tab): its links open over it in Lakay's browser view, private
+       ones in a private view; with its Display set to open pages in the device's browser, in Safari; a file it saves goes to
+       the share sheet. Clavis takes Lakay's Day or Night from the view's own look. */
+    static let clavisBridge = """
+    (function () {
+      try {
+        if (window.CarpeNative || location.protocol !== "carpe-app:" || location.host !== "clavis" || location.pathname !== "/clavis.html") return;
+        var ask = function (o) { try { window.webkit.messageHandlers.clavisAsk.postMessage(o); return true; } catch (e) { return false; } };
+        var web = function (u) { u = String(u || ""); return /^https?:\\/\\//i.test(u) ? u : ""; };
+        var lend = Object.freeze({
+          saveFile: function (name, mime, b64) { return ask({ save: true, name: String(name || "clavis"), mime: String(mime || ""), b64: String(b64 || "") }); },
+          browse: function (u, lang, priv) { u = web(u); return !!u && ask({ browse: u, "private": priv === true }); },
+          browsePrivate: function (u) { u = web(u); return !!u && ask({ browse: u, "private": true }); },
+          canPrivate: function () { return true; },
+          openUrl: function (u) { u = web(u); if (u) ask({ outside: u }); },
+          pages: function (mode) { ask({ pages: mode === "outside" ? "outside" : "clavis" }); }
+        });
+        Object.defineProperty(window, "CarpeNative", { value: lend, configurable: false, enumerable: false, writable: false });
+      } catch (e) {}
+    })();
+    """
 
     override var preferredStatusBarStyle: UIStatusBarStyle {
         return night ? .lightContent : .darkContent
@@ -527,12 +706,31 @@ final class LakayBrowserViewController: UIViewController, WKNavigationDelegate, 
     /// the next page, in the look Lakay's page is in now
     func load(_ url: URL, night: Bool) {
         if webView == nil { loadViewIfNeeded() }
-        if night != self.night {
-            self.night = night
-            overrideUserInterfaceStyle = night ? .dark : .light
-            setNeedsStatusBarAppearanceUpdate()
-        }
+        turn(night: night)
         webView.load(URLRequest(url: url))
+    }
+
+    /// Build 31: Lakay's page turned Day or Night: this view turns with it at once (Clavis's page with it)
+    func turn(night: Bool) {
+        if night == self.night { return }
+        self.night = night
+        overrideUserInterfaceStyle = night ? .dark : .light
+        setNeedsStatusBarAppearanceUpdate()
+    }
+
+    /// Build 31: Clavis's view is forgotten (Lakay locked, or another person came): its page stops and lets go of its bridge
+    func forget() {
+        forgotten = true
+        guard let web = webView else { return }
+        web.stopLoading()
+        web.configuration.userContentController.removeAllScriptMessageHandlers()
+        web.configuration.userContentController.removeAllUserScripts()
+        web.loadHTMLString("", baseURL: nil)
+    }
+
+    /// the name an alert from the page is shown under
+    private var askedBy: String? {
+        return isClavis ? "Clavis" : webView.url?.host
     }
 
     private func key(_ symbol: String, _ label: String, _ action: Selector) -> LakayKey {
@@ -554,6 +752,24 @@ final class LakayBrowserViewController: UIViewController, WKNavigationDelegate, 
         let config = WKWebViewConfiguration()
         config.websiteDataStore = isPrivate ? .nonPersistent() : .default()
         config.allowsInlineMediaPlayback = true
+        if isClavis {
+            // Build 31: Clavis's page in the person's own store, its bridge (on its own address only), its asks, and the
+            // clipboard for Clavis's own menus (answered on Clavis's own address only); a site's view is given none of these
+            if #available(iOS 17.0, *) {
+                config.websiteDataStore = WKWebsiteDataStore(forIdentifier: ClavisSchemeHandler.storeID(for: who))
+            } else {
+                config.websiteDataStore = .nonPersistent()   // not reached: Clavis is offered from iOS 17 (ClavisSchemeHandler.carried)
+            }
+            config.setURLSchemeHandler(ClavisSchemeHandler(), forURLScheme: ClavisSchemeHandler.scheme)
+            let scripts = config.userContentController
+            scripts.add(LakayWeakAsk(self), name: "clavisAsk")
+            let clipboard = ShellClipboard()
+            clipboard.scheme = ClavisSchemeHandler.scheme
+            clipboard.host = ClavisSchemeHandler.host
+            scripts.addScriptMessageHandler(clipboard, contentWorld: .page, name: "shellClipboard")
+            scripts.addUserScript(WKUserScript(source: LakayBrowserViewController.clavisBridge,
+                                               injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
         webView = WKWebView(frame: .zero, configuration: config)
         webView.navigationDelegate = self
         webView.uiDelegate = self
@@ -590,7 +806,8 @@ final class LakayBrowserViewController: UIViewController, WKNavigationDelegate, 
         heading.alignment = .center
         heading.spacing = 5
 
-        let bar = UIStackView(arrangedSubviews: [done, backButton, forwardButton, reload, heading, shareButton, safari])
+        let bar = UIStackView(arrangedSubviews: isClavis ? [done, backButton, forwardButton, reload, heading]
+                                                         : [done, backButton, forwardButton, reload, heading, shareButton, safari])
         bar.axis = .horizontal
         bar.alignment = .center
         bar.spacing = 5
@@ -658,7 +875,7 @@ final class LakayBrowserViewController: UIViewController, WKNavigationDelegate, 
         backButton.isEnabled = web.canGoBack
         forwardButton.isEnabled = web.canGoForward
         let t = (web.title ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-        titleLabel.text = t.isEmpty ? (web.url?.host ?? "") : t
+        titleLabel.text = t.isEmpty ? (isClavis ? "Clavis" : (web.url?.host ?? "")) : t
     }
 
     @objc private func closeTapped() { dismiss(animated: true) }
@@ -687,6 +904,28 @@ final class LakayBrowserViewController: UIViewController, WKNavigationDelegate, 
             decisionHandler(.allow)
             return
         }
+        if isClavis {
+            // Build 31: only Clavis's own page fills Clavis's view; a site it opens goes to a site's view over it (through
+            // Lakay's page, DeskViewController.clavisAsked), and what Clavis frames inside itself stays in its frames
+            if forgotten {   // once forgotten, only the blank page that lets Clavis's page go
+                decisionHandler(scheme == "about" ? .allow : .cancel)
+                return
+            }
+            let mainFrame = navigationAction.targetFrame?.isMainFrame ?? true
+            let inner = ["http", "https", "about", "data", "blob", ClavisSchemeHandler.scheme].contains(scheme)
+            let stays = mainFrame ? ClavisSchemeHandler.owns(url) : inner
+            if stays {
+                decisionHandler(.allow)
+                return
+            }
+            decisionHandler(.cancel)
+            if ["http", "https"].contains(scheme) {
+                desk?.clavisAsked(["browse": url.absoluteString, "private": false])
+            } else if !["about", "data", "blob", ClavisSchemeHandler.scheme].contains(scheme) {
+                UIApplication.shared.open(url)
+            }
+            return
+        }
         if ["http", "https", "about", "data", "blob"].contains(scheme) {
             decisionHandler(.allow)
             return
@@ -695,23 +934,38 @@ final class LakayBrowserViewController: UIViewController, WKNavigationDelegate, 
         decisionHandler(.cancel)
     }
 
-    /* a link that asks for a new window opens here */
+    /* a link that asks for a new window opens here (from Clavis: in a site's view over it) */
     func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
                  for navigationAction: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
+        if isClavis {
+            if let url = navigationAction.request.url, let scheme = url.scheme?.lowercased(), ["http", "https"].contains(scheme) {
+                desk?.clavisAsked(["browse": url.absoluteString, "private": false])
+            }
+            return nil
+        }
         if navigationAction.targetFrame == nil { webView.load(navigationAction.request) }
         return nil
     }
 
+    /* Build 31: what Clavis's page asks through its bridge; only Clavis's own page, in its own address, is heard */
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard isClavis, message.name == "clavisAsk", message.frameInfo.isMainFrame,
+              message.frameInfo.securityOrigin.protocol == ClavisSchemeHandler.scheme,
+              message.frameInfo.securityOrigin.host == ClavisSchemeHandler.host,
+              let o = message.body as? [String: Any] else { return }
+        desk?.clavisAsked(o)
+    }
+
     func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String,
                  initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping () -> Void) {
-        let alert = UIAlertController(title: webView.url?.host, message: message, preferredStyle: .alert)
+        let alert = UIAlertController(title: askedBy, message: message, preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler() })
         present(alert, animated: true)
     }
 
     func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String,
                  initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (Bool) -> Void) {
-        let alert = UIAlertController(title: webView.url?.host, message: message, preferredStyle: .alert)
+        let alert = UIAlertController(title: askedBy, message: message, preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: words("Cancel", "Annuler", "Anile"), style: .cancel) { _ in completionHandler(false) })
         alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler(true) })
         present(alert, animated: true)
@@ -720,7 +974,7 @@ final class LakayBrowserViewController: UIViewController, WKNavigationDelegate, 
     func webView(_ webView: WKWebView, runJavaScriptTextInputPanelWithPrompt prompt: String,
                  defaultText: String?, initiatedByFrame frame: WKFrameInfo,
                  completionHandler: @escaping (String?) -> Void) {
-        let alert = UIAlertController(title: webView.url?.host, message: prompt, preferredStyle: .alert)
+        let alert = UIAlertController(title: askedBy, message: prompt, preferredStyle: .alert)
         alert.addTextField { field in field.text = defaultText }
         alert.addAction(UIAlertAction(title: words("Cancel", "Annuler", "Anile"), style: .cancel) { _ in completionHandler(nil) })
         alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler(alert.textFields?.first?.text) })
@@ -805,11 +1059,16 @@ final class ShellClipboard: NSObject, WKScriptMessageHandlerWithReply {
 
     static let textType = "public.utf8-plain-text"
     static let htmlType = "public.html"
+    /// the one page answered: the app's own (carpe-app, DeskViewController.appScheme); Build 31: Clavis's view is given
+    /// one of its own, for Clavis's own address only (carpe-app://clavis)
+    var scheme = "carpe-app"
+    var host: String? = nil
 
     func userContentController(_ userContentController: WKUserContentController,
                                didReceive message: WKScriptMessage,
                                replyHandler: @escaping (Any?, String?) -> Void) {
-        guard message.frameInfo.securityOrigin.protocol == DeskViewController.appScheme,
+        guard message.frameInfo.securityOrigin.protocol == scheme,
+              host == nil || message.frameInfo.securityOrigin.host == host,
               let body = message.body as? [String: Any],
               let op = body["op"] as? String else {
             replyHandler(nil, "not available here")

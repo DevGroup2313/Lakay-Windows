@@ -12,7 +12,9 @@ Lakay app".
 
 TEXT below is Ingenium's own (source/licence/make_licence.py in Ingenium 7.58), copied word for word. LAKAY lists the few places
 where Lakay differs from Ingenium, each replaced whole: a store's books are the store's (3.6 and its plain-words line); Lakay
-Relay and the Guidebook are part of Lakay (1(b)); the work of others is in the programs for computers only (1(h), 13.1); parts
+Relay and the Guidebook are part of Lakay (1(b)); the work of others is in the programs for computers and, since Build 31 (24
+December 2026: Clavis's page in the apps, AndroidX WebKit in the Fire tablet's), in the apps for the iPhone, the iPad and the Fire
+tablet, never in Lakay's page itself (1(h), 13.1); parts
 of Lakay come from the owner's other apps (14.1); how a release lists its fingerprints and its build stamp (9.2, 9.4); its seal
 and logo (3.4); its technical measures (5.1(h)). The layout (render) is Ingenium's too."""
 import os, sys, textwrap
@@ -21,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 OWNER = "Yannie D. Forest"
 VERSION, DATE = "3", "25 October 2026"
-MADE_FOR = "made for Lakay on 21 November 2026"
+MADE_FOR = "made for Lakay on 21 November 2026, revised on 24 December 2026"
 
 APPS = {
     "lakay": {"name": "Lakay", "file": os.path.join(ROOT, "LICENCE.txt"),
@@ -196,7 +198,7 @@ LAKAY = [
     ("* What you make with {A}, such as your own writing and apps, is yours.",
      "* What a store records with {A}, such as its books, receipts and reports, is the store's own."),
     ("(h) \"The work of others\" means the software, fonts and models made by other people that {A} carries, listed in THIRD_PARTY_NOTICES.txt.",
-     "(h) \"The work of others\" means the software made by other people that {A}'s programs for computers carry, listed in THIRD_PARTY_NOTICES.txt."),
+     "(h) \"The work of others\" means the software, word lists, data, fonts and pictures made by other people that {A}'s programs for computers and its apps for the iPhone, the iPad and the Fire tablet carry, listed in THIRD_PARTY_NOTICES.txt."),
     ("3.4 The name {A}, its seal, the crest of The Offline Project, and the names and seals of the owner's other apps are the owner's marks.",
      "3.4 The name {A}, its seal and its logo, the crest of The Offline Project, and the names and seals of the owner's other apps are the owner's marks."),
     ("3.6 What a person makes with {A}, such as their own writing, documents, data and apps, is not {A}. It is not a derived work only because {A} helped to make it, or because it carries parts of {A} that {A} put there itself. It belongs to the person who made it, who may keep it after their permission ends. Any part of {A} that it carries, such as code, templates, sounds, pictures or the shell inside an app package, stays the owner's. Section 6.8 says how that part may go with the person's work.",
@@ -208,7 +210,7 @@ LAKAY = [
     ("9.4 Each build carries its build stamp, and a copy made for a holder may carry the holder's name and the permission's number. This is stated here openly. Removing or changing these marks breaks this notice.",
      "9.4 Each build carries its build stamp, shown in {A}'s About. This is stated here openly. Removing or changing it breaks this notice."),
     ("13.1 {A} carries software, fonts and models made by others, listed in THIRD_PARTY_NOTICES.txt, each under its own licence.",
-     "13.1 {A}'s programs for computers carry software made by others, listed in THIRD_PARTY_NOTICES.txt, each under its own licence."),
+     "13.1 {A}'s programs for computers and its apps for the iPhone, the iPad and the Fire tablet carry the work of others, listed in THIRD_PARTY_NOTICES.txt, each under its own licence."),
     ("14.1 Some editions of {A} carry copies of other apps made by the owner. Each belongs to the owner alone.",
      "14.1 Some parts of {A} come from other apps made by the owner, such as Carpe Diem's sticky notes and name tip, and Ingenium's door. Each belongs to the owner alone."),
 ]

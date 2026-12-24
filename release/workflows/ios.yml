@@ -6,6 +6,8 @@ name: Lakay for iPhone and iPad
 # while it installs it over the cable, as Ingenium and Inkwell are installed.
 # The app is Ingenium 6.0's iPhone and iPad shell (packages/ios) holding
 # Lakay's page; made after Ingenium's shell build (build-shells.yml).
+# Build 31: Clavis's page rides beside Lakay's (Shell/clavis/clavis.html), checked
+# against app/clavis.json before it goes in and again inside the built app.
 
 on:
   push:
@@ -45,8 +47,11 @@ jobs:
         working-directory: packages/ios
         run: |
           cp ../../app/Lakay.html Shell/www/Lakay.html
+          python3 -c "import hashlib,json;m=json.load(open('../../app/clavis.json'));d=open('../../app/clavis.html','rb').read();assert len(d)==m['size'],'app/clavis.html is not the size app/clavis.json names';assert hashlib.sha256(d).hexdigest()==m['sha256'],'app/clavis.html is not the page app/clavis.json names';print('Clavis page:',m['build'],len(d),'bytes')"
+          mkdir -p Shell/clavis
+          cp ../../app/clavis.html Shell/clavis/clavis.html
           /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString 1.0.$BUILD" -c "Set :CFBundleVersion $BUILD" Shell/Info.plist
-          ls -la Shell/www Shell/Icons
+          ls -la Shell/www Shell/Icons Shell/clavis
 
       - name: Make the Xcode project
         working-directory: packages/ios
@@ -68,6 +73,9 @@ jobs:
           plutil -lint "$APP/Info.plist"
           A=$(shasum -a 256 "$APP/www/Lakay.html" | cut -d' ' -f1); B=$(cut -d' ' -f1 ../../app/Lakay.html.sha256)
           echo "page inside $A, recorded $B"; test "$A" = "$B"
+          C=$(shasum -a 256 "$APP/clavis/clavis.html" | cut -d' ' -f1)
+          D=$(python3 -c "import json;print(json.load(open('../../app/clavis.json'))['sha256'])")
+          echo "Clavis's page inside $C, recorded $D"; test "$C" = "$D"
           echo "APP=$APP" >> "$GITHUB_ENV"
 
       - name: If the build failed, show why

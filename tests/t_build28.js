@@ -211,10 +211,11 @@ function host() {
 
   console.log("10. the terms, and the page's health");
   const terms = require(path.join(ROOT, "src", "terms", "terms.json"));
-  ok(terms.version.en === "Version 2, 23 December 2026" && /^Version 2/.test(terms.version.en), "the terms are version 2 (" + terms.version.en + ")");
+  /* Build 31 raised the terms to version 3 (Clavis inside the apps): this suite asks for version 2 or later */
+  ok(+((/^Version (\d+),/.exec(terms.version.en) || [])[1] || 0) >= 2, "the terms are version 2 or later (" + terms.version.en + ")");
   const priv = fs.readFileSync(path.join(ROOT, "PRIVACY.txt"), "utf8"), tos = fs.readFileSync(path.join(ROOT, "TERMS.txt"), "utf8").replace(/\s+/g, " ");
   const privFlat = priv.replace(/\s+/g, " ");
-  ok(/\n6\. THE BROWSER AND CLAVIS\n/.test(priv) && /DuckDuckGo/.test(privFlat) && /never in a backup/.test(privFlat) && /every tab closes when Lakay locks/.test(privFlat), "the privacy notice has its part on the Browser and Clavis");
+  ok(/\n6\. THE BROWSER AND CLAVIS\n/.test(priv) && /DuckDuckGo/.test(privFlat) && /never in a backup/.test(privFlat) && /every tab (and view )?closes when Lakay locks/.test(privFlat), "the privacy notice has its part on the Browser and Clavis");
   ok(/websites opened in the Browser/.test(tos), "the terms name the sites opened in the Browser among the services made by others");
   ok(await p.evaluate(() => window.__policy.length === 0), "the page's policy refused nothing while the browser was used" + await p.evaluate(() => window.__policy.length ? " (" + window.__policy.slice(0, 3).join("; ") + ")" : ""));
   ok(outside.length === 0, "the page itself fetched nothing from outside" + (outside.length ? " (" + outside.slice(0, 3).join(" ") + ")" : ""));

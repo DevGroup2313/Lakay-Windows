@@ -22,6 +22,14 @@ notices travel inside every program, and stop the build if this file is not what
 Build 28: the programs for Windows and the Mac also carry Clavis, the family's search engine (app/clavis.html, its build named in
 app/clavis.json). Clavis's page carries the work of others that Clavis's own notices name; third_party/clavis.txt is Clavis's own
 THIRD_PARTY_NOTICES.txt for that build, copied whole from Clavis's repository whenever desktop/carry_clavis.py lays a new page.
+
+Build 31: the apps for the iPhone, the iPad and the Fire tablet carry Clavis's page too, and the app for the Fire tablet carries
+AndroidX WebKit 1.9.0 (androidx.webkit), whose AAR the Fire workflow takes from Google's Maven store and checks by its SHA-256
+(release/workflows/fire.yml). Its POM declares the Apache License 2.0 and links the text at apache.org; the AAR carries no licence
+file. It includes Chromium's support library boundary interfaces (org.chromium.support_lib_boundary), whose source files carry the
+Chromium Authors' BSD-style licence, found in Chromium's LICENSE file. third_party/androidx_webkit.txt is the Apache License 2.0 as
+apache.org gives it (www.apache.org/licenses/LICENSE-2.0.txt), and third_party/chromium_boundary.txt is the LICENSE file at the top
+of Chromium's source (chromium.googlesource.com/chromium/src), both taken on 24 December 2026.
 """
 import json
 import os
@@ -33,7 +41,8 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 TEXTS = os.path.join(HERE, "third_party")
 OUT = os.path.join(ROOT, "THIRD_PARTY_NOTICES.txt")
 
-# (name, what it is, its licence, where: W for the Windows program, M for the Mac programs, R for Lakay Relay once packaged, its text)
+# (name, what it is, its licence, where: W for the Windows program, M for the Mac programs, F for the app for the Fire tablet,
+#  R for Lakay Relay once packaged, its text)
 COMPONENTS = [
     ("Python 3.12", "the language the programs run on, from python.org", "Python Software Foundation License", "WMR", "python.txt"),
     ("PyInstaller 6.22.3", "packs each program; its bootloader starts it", "GNU GPL 2.0 or later with the Bootloader Exception; its run-time hooks and modules, Apache License 2.0", "WMR", "pyinstaller.txt"),
@@ -48,6 +57,8 @@ COMPONENTS = [
     ("typing_extensions", "used by pywebview", "Python Software Foundation License (the same text as Python's, below)", "WM", None),
     ("PyObjC", "pyobjc-core and its Cocoa, Quartz, WebKit, Security and UniformTypeIdentifiers frameworks, the Mac window's way to macOS", "MIT License", "M", "pyobjc.txt"),
     ("Inno Setup", "makes the Windows installer; its setup program is Inno Setup's", "Inno Setup License", "W", "innosetup.txt"),
+    ("AndroidX WebKit 1.9.0", "androidx.webkit, which lets the app keep a profile of the tablet's web view apart for each person's Clavis and for each private page", "Apache License 2.0", "F", "androidx_webkit.txt"),
+    ("Chromium's support library boundary interfaces", "inside AndroidX WebKit, its way to the tablet's web view", "BSD 3-Clause License (the Chromium Authors)", "F", "chromium_boundary.txt"),
 ]
 
 
@@ -57,9 +68,10 @@ def wrap(s):
 
 def render():
     out = ["LAKAY: THIRD-PARTY NOTICES", "==========================", ""]
-    out.append(wrap("Lakay itself is the work of Yannie D. Forest; see LICENCE.txt. Lakay's page (the app, and the web app) carries no software, fonts or pictures made by others. Lakay's programs for Windows and the Mac carry the open-source software listed here, each under its own licence, whose texts follow. Lakay Relay, once packaged as a program, carries Python and PyInstaller too. The programs for Windows and the Mac also carry Clavis, the family's search engine, whose page carries the work of others that Clavis's own notices name (part 4). The apps for the iPhone, the iPad and the Fire tablet carry nothing made by others: they use only the devices' own parts."))
+    out.append(wrap("Lakay itself is the work of Yannie D. Forest; see LICENCE.txt. Lakay's page (the app, and the web app) carries no software, fonts or pictures made by others. Lakay's programs for Windows and the Mac carry the open-source software listed here, each under its own licence, whose texts follow, and so does its app for the Fire tablet (AndroidX WebKit). Lakay Relay, once packaged as a program, carries Python and PyInstaller too. The programs for Windows and the Mac and the apps for the iPhone, the iPad and the Fire tablet also carry Clavis, the family's search engine, whose page carries the work of others that Clavis's own notices name (part 4). Besides Clavis, the app for the iPhone and the iPad carries nothing made by others: it uses only the device's own parts."))
     out += ["", "1. WHAT EACH PROGRAM CARRIES", ""]
-    for where, title in (("W", "The Windows program and its installer:"), ("M", "The Mac programs (Apple silicon and Intel):"), ("R", "Lakay Relay, once packaged as a program:")):
+    for where, title in (("W", "The Windows program and its installer:"), ("M", "The Mac programs (Apple silicon and Intel):"),
+                         ("F", "The app for the Fire tablet:"), ("R", "Lakay Relay, once packaged as a program:")):
         out.append(title)
         for name, what, lic, places, _ in COMPONENTS:
             if where in places:
@@ -83,8 +95,8 @@ def render():
         clavis = json.load(f)["build"]
     with open(os.path.join(TEXTS, "clavis.txt"), encoding="utf-8") as f:
         ctext = f.read().rstrip("\n")
-    out += ["", "", "4. CLAVIS, CARRIED IN THE PROGRAMS FOR WINDOWS AND THE MAC", ""]
-    out.append(wrap("Lakay's programs for Windows and the Mac carry %s, the family's search engine, made by the same owner, as its own page (app/clavis.html), opened in a tab of its own. Clavis's page carries the work of others that Clavis's own notices name. Those notices follow whole, as Clavis publishes them with that build." % clavis))
+    out += ["", "", "4. CLAVIS, CARRIED IN LAKAY'S PROGRAMS AND APPS", ""]
+    out.append(wrap("Lakay's programs for Windows and the Mac and its apps for the iPhone, the iPad and the Fire tablet carry %s, the family's search engine, made by the same owner, as its own page (app/clavis.html), opened in a tab of its own in the programs and in a view of its own in the apps. Clavis's page carries the work of others that Clavis's own notices name. Those notices follow whole, as Clavis publishes them with that build." % clavis))
     out += ["", "-" * 76, "Clavis's own notices (%s)" % clavis, "-" * 76, "", ctext]
     return "\n".join(out).rstrip("\n") + "\n"
 
