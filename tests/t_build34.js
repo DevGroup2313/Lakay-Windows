@@ -17,7 +17,8 @@
       never recognizes a gesture of its own, never delays or cancels a touch, and lets every other gesture go on); it is on every
       view over Lakay, a site's and Clavis's, and is quiet once a view is forgotten; the Fire tablet counts only while a view lies
       over Lakay, and hands each touch on; both tell the page at most once every five seconds, by the device's running clock, with
-      the same call; no site and no Clavis is given a way to the hook; the programs for Windows and the Mac do not call it
+      the same call; no site and no Clavis is given a way to the hook; the programs for Windows and the Mac do not call it (since
+      Build 35 they do, from their look at a shown tab, with the same call: tests/t_build35.js)
    4. the terms (version 4 or later) and the privacy notice; the page's policy is Build 27's; no page error, and nothing fetched
       from outside
    What is not run here: iOS and Android. The Swift is compiled only on GitHub's Mac, when the apps are built; the Java was compiled
@@ -171,7 +172,10 @@ function fireApp() {
   ok(swift.split(IOS_JS).length === 2 && java.split(FIRE_JS).length === 2 && bridge.length > 200 && !/touch/i.test(bridge) && !/@JavascriptInterface\s+public\s+\w+\s+\w*[Tt]ouch/.test(java),
     "no site and no Clavis is given a way to the hook: only the apps call it, from the views' touches");
   const desk = fs.readdirSync(path.join(ROOT, "desktop")).filter(f => /\.(py|js)$/.test(f));
-  ok(desk.length > 3 && !desk.some(f => /\.touched\(|web\.touched/.test(read("desktop/" + f))), "the programs for Windows and the Mac do not call it: their tabs are as before");
+  /* Build 35: the programs call it too, from their look at a shown tab (desktop/lakay_web.py, use_look), with the apps' own call */
+  const callers = desk.filter(f => /\.touched\(|web\.touched/.test(read("desktop/" + f)));
+  ok(desk.length > 3 && callers.join() === "lakay_web.py" && read("desktop/lakay_web.py").split(IOS_JS).length === 2,
+    "the programs for Windows and the Mac call it in one place only, with the apps' own call (Build 35: tests/t_build35.js)");
 
   console.log("4. the terms, the policy, errors and the outside world");
   const terms = require(path.join(ROOT, "src", "terms", "terms.json"));

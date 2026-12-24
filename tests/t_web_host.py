@@ -2,7 +2,9 @@
 """Build 28: the desktop program's half of Lakay's browser (desktop/lakay_web.py, desktop/lakay_tabs.py). The platforms' own web views
 are stood in for here. GitHub's Windows and Mac computers only open the real program once (release/workflows/mac.yml,
 .github/workflows/windows.yml); a real site in a real tab is still to be tried there. Build 30: Clavis's bridge, lent to Clavis's
-tab alone (section 7; tests/t_build30.js tries its script on Clavis's own page).
+tab alone (section 7; tests/t_build30.js tries its script on Clavis's own page). Build 35: a hand on a shown tab is use of Lakay
+(section 8): the look with stand-ins on every computer; on Windows (GitHub's Windows computer runs this test before it builds the
+program) the computer's own count of its last use, and whether a window of this program is in front, are read for real.
     python3 -I tests/t_web_host.py"""
 import hashlib, http.client, json, os, re, shutil, subprocess, sys, tempfile, threading, time, types, urllib.parse
 sys.dont_write_bytecode = True
@@ -32,6 +34,7 @@ sys.modules.update({"webview": wv, "webview.util": wvu, "webview.platforms.edgec
 sys.path.insert(0, DESK)
 import lakay_web as LW
 import lakay_tabs as LT
+LW._USE["read"] = False   # Build 35's look is tried in part 8, with stand-ins; until then the page's hello does not begin it
 
 logged = []
 tmp = tempfile.mkdtemp(prefix="lakayweb")
@@ -301,6 +304,142 @@ ok({"t": "new", "id": tid, "url": FARE, "active": True, "loading": True, "privat
    "and tells Lakay's page of the new private tab, as it tells of a page's own new window")
 th2 = LT.TabHost(Win(), 1); th2.native = N(False)
 ok(th2.open_for_clavis(FARE, True) == 0 and th2.native.made == [], "where this computer's tabs cannot keep nothing, no tab is opened and called private")
+
+print("8. Build 35: a hand on a shown tab is use of Lakay (the owner's answer, 24 December 2026: \"Count tabs too\")")
+swift = open(os.path.join(HERE, "..", "packages", "ios", "Shell", "DeskView.swift"), encoding="utf-8").read()
+java = open(os.path.join(HERE, "..", "packages", "fire", "src", "app", "emporium", "shell", "ShellActivity.java"), encoding="utf-8").read()
+ok(('webView.evaluateJavaScript("%s",' % LW.USED_JS) in swift and ('static final String USED_JS = "%s";' % LW.USED_JS) in java and "w.touched()" in LW.USED_JS,
+   "the program's call to Lakay's page is the very one the iPhone, iPad and Fire apps make (Build 34)")
+ok(LW.USE_EVERY == 5.0, "the program looks every five seconds, as the apps tell the page at most once every five seconds")
+
+
+class Shown:
+    """the tab host as the look sees it: the tab in front of the page (0: Lakay's own page), the tabs open, and whether a sheet of
+    Lakay's has set the tab aside"""
+    def __init__(self): self.active, self.info, self.lowered = 0, {}, False
+w8 = Win(); LW.attach(w8); h8 = Shown(); LW._S["host"] = h8
+closing = [False]
+w8.events.closing.is_set = lambda: closing[0]
+asked, now8 = [], {"idle": 1.0, "front": True}
+def idle8():
+    asked.append("idle"); return now8["idle"]
+def front8():
+    asked.append("front"); return now8["front"]
+def told():
+    return sum(1 for c in w8.js if c == LW.USED_JS)
+LW._USE["read"] = (idle8, front8)
+ok(LW.use_look(5.0) is False and asked == [] and told() == 0, "no tab shown (Lakay's own page in front of its tabs): nothing is read, and the page is not told")
+h8.info, h8.active = {7: {}}, 7
+ok(LW.use_look(5.0) is True and told() == 1 and asked == ["front", "idle"] and w8.js[-1] == LW.USED_JS,
+   "a site's tab shown, Lakay in front, the keys or pointer used a second ago: the page is told, once, with run_js")
+ok(LW.use_look(0.5) is False and told() == 1, "used a second ago, the last look half a second ago: not told twice for the same use")
+now8["idle"] = 7.0
+ok(LW.use_look(5.0) is False and told() == 1, "the keys and pointer not used since the last look: not told")
+now8.update(idle=1.0, front=False); asked.clear()
+ok(LW.use_look(5.0) is False and told() == 1 and asked == ["front"], "another program in front: not told, and the time is not even read")
+now8["front"] = True; h8.lowered = True
+ok(LW.use_look(5.0) is False and told() == 1, "the tab set aside under a sheet of Lakay's (the page then feels the hand itself): not told")
+h8.lowered = False; h8.active = 8
+ok(LW.use_look(5.0) is False and told() == 1, "a tab no longer open: not told")
+h8.active = 7
+for v in (None, -1.0):
+    now8["idle"] = v
+    ok(LW.use_look(5.0) is False and told() == 1, "the computer gave %s: not told" % ("no answer" if v is None else "a time that cannot be"))
+now8["idle"] = 1.0; closing[0] = True
+ok(LW.use_look(5.0) is False and told() == 1, "Lakay's window closing: not told")
+closing[0] = False
+LW._S["window"] = None
+ok(LW.use_look(5.0) is False and told() == 1, "no window of Lakay's: never told")
+LW.attach(w8)
+LW._USE["read"] = False
+ok(LW.use_look(5.0) is False and told() == 1, "a computer whose last use cannot be read: never told")
+
+hh = Host(); hh.active, hh.lowered = 0, False
+LW._S["host"] = hh
+LW._USE.update(read=(idle8, front8), thread=None, every=0.05)
+route(w8, "lakay.web", {"fn": "hello", "args": [{"who": "", "night": False}], "id": 81}, "81")
+answers(w8, 1)
+t0 = time.time()
+while time.time() - t0 < 3 and LW._USE["thread"] is None:
+    time.sleep(0.02)
+th8 = LW._USE["thread"]
+ok(th8 is not None and th8.name == "lakay-use" and th8.daemon and th8.is_alive(),
+   "the look begins when the page first opens its tabs (hello), on a thread of its own, which ends with the program")
+n0 = told(); time.sleep(0.4)
+ok(told() == n0, "while no tab is shown, the look tells nothing")
+hh.info, hh.active = {7: {}}, 7
+now8.update(idle=0.0, front=True)
+time.sleep(0.6)
+ok(told() - n0 >= 3, "a tab shown and the computer in use: the page is told at each look (%d times in six tenths of a second, with a look every twentieth here)" % (told() - n0))
+route(w8, "lakay.web", {"fn": "hello", "args": [{"who": "", "night": False}], "id": 82}, "82")
+answers(w8, 2)
+time.sleep(0.1)
+ok(LW._USE["thread"] is th8 and sum(1 for t in threading.enumerate() if t.name == "lakay-use") == 1, "the page saying hello again begins no second look")
+def broken8():
+    raise RuntimeError("no answer")
+logged.clear()
+LW._USE["read"] = (idle8, broken8)
+time.sleep(0.4)
+ok(sum("did not go through" in t for t in logged) == 1 and th8.is_alive(), "a look that fails is noted once in the program's log, and the looks go on")
+LW._USE["read"] = (idle8, front8)
+n1 = told(); time.sleep(0.3)
+ok(told() > n1, "and the next looks tell the page again")
+hh.active = 0
+time.sleep(0.15)
+n2 = told(); time.sleep(0.3)
+ok(told() == n2, "the tab put away (Lakay's page in front again, or Lakay locked and every tab closed): the look tells nothing")
+LW._USE["every"] = 3600.0
+
+real = LW.use_readers()
+if sys.platform in ("win32", "darwin"):
+    ok(real is not None, "this computer's own count can be read (%s)" % sys.platform)
+    idle_r, front_r = real if real else (lambda: None, lambda: None)
+    a = idle_r()
+    ok(isinstance(a, float) and a >= 0, "seconds since this computer's keys or pointer were last used, as it counts them: %s" % a)
+    f = front_r()
+    ok(isinstance(f, bool), "whether a window of this program is in front: %s (this test opens no window of its own here)" % f)
+    if sys.platform == "win32":
+        import ctypes
+        from ctypes import wintypes as wt
+
+        class MOUSEINPUT(ctypes.Structure):
+            _fields_ = [("dx", wt.LONG), ("dy", wt.LONG), ("mouseData", wt.DWORD), ("dwFlags", wt.DWORD), ("time", wt.DWORD), ("dwExtraInfo", ctypes.c_size_t)]
+
+        class INPUT(ctypes.Structure):
+            _fields_ = [("type", wt.DWORD), ("mi", MOUSEINPUT)]   # the mouse's part is the largest of the three Windows names
+        u8 = ctypes.WinDLL("user32")
+        u8.SendInput.restype, u8.SendInput.argtypes = wt.UINT, [wt.UINT, ctypes.POINTER(INPUT), ctypes.c_int]
+        u8.GetForegroundWindow.restype, u8.GetForegroundWindow.argtypes = wt.HWND, []
+        u8.GetAncestor.restype, u8.GetAncestor.argtypes = wt.HWND, [wt.HWND, wt.UINT]
+        time.sleep(1.2)
+        before = idle_r()
+        moves = (INPUT * 2)(INPUT(0, MOUSEINPUT(1, 0, 0, 1, 0, 0)), INPUT(0, MOUSEINPUT(-1, 0, 0, 1, 0, 0)))   # the pointer one step and back
+        sent = u8.SendInput(2, moves, ctypes.sizeof(INPUT))
+        time.sleep(0.2)
+        after = idle_r()
+        if sent == 2:
+            secs = lambda v: "no answer" if v is None else "%.2f s" % v
+            ok(after is not None and after < 1.0, "Windows: the pointer moved one step and back is in the count at once (%s before, %s after)" % (secs(before), secs(after)))
+        else:
+            print("NOTE Windows would not take a move of the pointer from this test (%d of 2); that reading was not tried" % sent)
+        try:
+            import tkinter
+            tk = tkinter.Tk()
+            tk.title("Lakay test window"); tk.geometry("240x120+40+40")
+            tk.update(); tk.deiconify(); tk.lift(); tk.attributes("-topmost", True); tk.focus_force(); tk.update()
+            mine = u8.GetAncestor(tk.winfo_id(), 2)
+            t0 = time.time()
+            while time.time() - t0 < 3 and u8.GetAncestor(u8.GetForegroundWindow() or 0, 2) != mine:
+                tk.update(); time.sleep(0.05)
+            if mine and u8.GetAncestor(u8.GetForegroundWindow() or 0, 2) == mine:
+                ok(front_r() is True, "Windows: with a window of this program in front, this program is the one in front")
+            else:
+                print("NOTE Windows would not bring this test's window in front here; that reading was not tried")
+            tk.destroy()
+        except Exception as e:
+            print("NOTE no window could be made here (%s); that reading was not tried" % e)
+else:
+    ok(real is None, "a computer that is neither Windows nor a Mac (%s): nothing is read, and no look begins" % sys.platform)
 
 print("\n%d passed, %d failed" % (passed, failed))
 sys.exit(1 if failed else 0)
