@@ -691,7 +691,10 @@ final class LakayBrowserViewController: UIViewController, WKNavigationDelegate, 
     /* Build 31: what Clavis's page is given in its own view, frozen so nothing can change it, and only on Clavis's own address
        (as Lakay's program for Windows and the Mac lends Clavis's tab): its links open over it in Lakay's browser view, private
        ones in a private view; with its Display set to open pages in the device's browser, in Safari; a file it saves goes to
-       the share sheet. Clavis takes Lakay's Day or Night from the view's own look. */
+       the share sheet. Clavis takes Lakay's Day or Night from the view's own look.
+       Build 37: inside Lakay only Lakay's side keys stand at the side (the owner's rule, 24 December 2026: "only the hosting app's
+       side buttons should be there"): Clavis's own column of side keys (#fabs) and its float key (#fab-float) are put out of view
+       by a rule of style set as the page begins, as Lakay's program for Windows and the Mac does, and as Ingenium and Phaistos do. */
     static let clavisBridge = """
     (function () {
       try {
@@ -707,6 +710,10 @@ final class LakayBrowserViewController: UIViewController, WKNavigationDelegate, 
           pages: function (mode) { ask({ pages: mode === "outside" ? "outside" : "clavis" }); }
         });
         Object.defineProperty(window, "CarpeNative", { value: lend, configurable: false, enumerable: false, writable: false });
+        var D = document;
+        var side = function () { try { if (D.getElementById("lakay-side")) return; var s = D.createElement("style"); s.id = "lakay-side"; s.textContent = "#fabs,#fab-float{display:none!important}"; (D.head || D.documentElement).appendChild(s); } catch (e) {} };
+        if (D.documentElement) side(); else { try { var mo = new MutationObserver(function () { if (D.documentElement) { mo.disconnect(); side(); } }); mo.observe(D, { childList: true }); } catch (e) {} }
+        D.addEventListener("DOMContentLoaded", side);
       } catch (e) {}
     })();
     """
