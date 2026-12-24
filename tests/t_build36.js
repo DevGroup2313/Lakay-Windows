@@ -299,6 +299,8 @@ function contrast(a, b) {
   await p.click('.sticky-note[data-sn-id="n2"] .sn-body', { button: "right" }); await p.waitForSelector("#cd-em-menu");
   const copyRow = await p.$eval('#cd-em-menu .cd-em-row:has(span:text-is("Copy"))', b => b.getAttribute("aria-disabled"));
   ok(copyRow !== "true", "a right press on a note that holds no chosen words still offers Copy for the words chosen on the page");
+  const cutRow = await p.$eval('#cd-em-menu .cd-em-row:has(span:text-is("Cut"))', b => b.getAttribute("aria-disabled"));
+  ok(cutRow === "true", "but not Cut: words chosen outside the note cannot be cut from it, so Cut stays off, as in Build 35");
   await p.click('#cd-em-menu .cd-em-row:has(span:text-is("Copy"))'); await wait(p, 300);
   const clip = await p.evaluate(() => navigator.clipboard.readText());
   ok(clip === sel && sel.length > 3, "Copy puts those words on the clipboard (\"" + clip.slice(0, 40) + "\")");

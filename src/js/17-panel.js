@@ -7,7 +7,7 @@
    Build 36, the parity pass: Copy is there for the words one chose, wherever the press falls, even on a field that holds none of them
    (Ingenium 8.23, her words of 1 December 2026: "Half of the time the copy function does not even show up on the list, just the paste
    choice and a lot of times the words on the right click panel itself would be selected instead of my selected text"); the menu's own
-   words can never be chosen (lakay.css); a small "Copied" says so once the words are on the clipboard (Ingenium 8.20); and a right press
+   words can never be chosen (lakay.css); a small "Copied" says so once the words are on the clipboard (Ingenium 8.23); and a right press
    on a sticky note offers its typeface and size (Ingenium 8.20, module r426). */
 "use strict";
 (function () {
@@ -183,7 +183,7 @@
       { label: t("ctx.undo"), hint: key("Z"), act: function () { f.focus(); document.execCommand("undo", false, null); tell(f); }, off: ro },
       { label: t("ctx.redo"), hint: key("Z", true), act: function () { f.focus(); document.execCommand("redo", false, null); tell(f); }, off: ro },
       { sep: true },
-      { label: t("ctx.cut"), hint: key("X"), act: function () { copy(selectionIn(f), true); }, off: !chosen || secret || ro },
+      { label: t("ctx.cut"), hint: key("X"), act: function () { copy(selectionIn(f), true); }, off: !own || secret || ro },
       { label: t("ctx.copy"), hint: key("C"), act: function () { if (own) copy(selectionIn(f)); else copy(other); }, off: !chosen || (secret && !!own) },
       { label: t("ctx.paste"), hint: key("V"), act: function () { paste(false); }, keepOpen: true, off: ro },
       { label: t("ctx.pastePlain"), hint: key("V", true), act: function () { paste(true); }, keepOpen: true, off: ro },

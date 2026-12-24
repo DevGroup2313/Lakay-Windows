@@ -221,6 +221,9 @@ const OWNER_PW = "a long owner sentence for two devices", JEAN_PW = "Jean counts
   await pp.click('.sn-menu .sn-dot[data-sn-col="larimar"]'); await wait(pp, 300);
   const lar = await pp.evaluate(() => getComputedStyle(document.querySelector(".sticky-note")).backgroundImage);
   ok(/rgb\(220, 239, 255\)/.test(lar) && /rgb\(182, 224, 255\)/.test(lar), "a Larimar note wears Carpe Diem's own light blue by day, #dcefff to #b6e0ff");
+  /* Build 36: a paper chosen changes the note in place, so the swatch pressed stays under the pointer, and a press hides a name tip
+     until the pointer comes onto a key again (09-nametip.js); the pointer rests on another swatch first, as a hand moving would */
+  await pp.hover('.sn-menu .sn-dot[data-sn-col="citrine"]'); await wait(pp, 200);
   await pp.hover('.sn-menu .sn-dot[data-sn-col="larimar"]'); await wait(pp, 300);
   const tipDay = await pp.evaluate(() => { const t = document.getElementById("name-tip"); return t && getComputedStyle(t).display !== "none" ? { text: t.innerText.replace(/\s+/g, " ").trim(), chip: !!t.querySelector(".nt-chip") } : null; });
   ok(tipDay && tipDay.text === "Larimar sky blue" && tipDay.chip, "resting the pointer on a swatch shows its name and its colour, with a chip of the paper, as in Carpe Diem (" + JSON.stringify(tipDay) + ")");
