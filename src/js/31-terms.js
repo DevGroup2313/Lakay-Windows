@@ -233,6 +233,8 @@
      window), so that no key reaches the rooms behind the sheet: the register's keys, the scanner, the rail's shortcuts. */
   function trap(e) {
     if (!V) return;
+    /* Build 37: the language list opened from the sheet's flag lies above the sheet, and takes its own keys */
+    if (e.target && e.target.closest && e.target.closest("#lkLangPop")) return;
     e.stopPropagation();
     if (e.key === "Escape") { e.preventDefault(); return; }
     if (!V.contains(e.target) && e.key !== "Tab") { e.preventDefault(); return; }
@@ -246,6 +248,9 @@
   function paintSheet() {
     var s = V && V.firstChild; if (!s) return;
     U.clear(s);
+    /* Build 37 (Ingenium 8.45 and 8.72): the flag stands at the head of the sheet, dressed as its tabs; pressed, the list of every
+       language opens below it, and the sheet, and what lies under it, are drawn again in the language chosen */
+    s.appendChild(E.ui.langKey("tgLang", function () { paintSheet(); under(); }, "inv-tab.tg-lang"));
     if (ST === "no") {
       s.appendChild(h("span.tg-chip.no", null, t("gate.noChip")));
       s.appendChild(h("h2", null, t("gate.noH")));
@@ -272,6 +277,11 @@
     cb.addEventListener("change", function () { TICK = cb.checked; agr.disabled = !TICK; });
     s.appendChild(h("div.tg-row", null, [key(t("gate.decline"), "", function () { ST = "no"; paintSheet(); }, "tgDecline"), agr]));
     try { (V.querySelector('.tg-tab[aria-selected="true"]') || rd).focus({ preventScroll: true }); } catch (e) { }
+  }
+  /* what lies under the sheet, drawn again in a new language: the welcome door, or the rooms */
+  function under() {
+    if (document.querySelector("#app .shell")) E.ui.shell();
+    else if (E.door && E.door.view) E.door.view();
   }
   function agree() {
     if (!TICK) return;

@@ -317,6 +317,28 @@ button.brand:focus-visible .lk-crest { outline: 2.5px solid var(--pri-ring); out
 :root[data-fold="1"] .dock .grp-label, :root[data-fold="1"] .nav-btn .long, :root[data-fold="1"] .nav-btn .nav-count, :root[data-fold="1"] .dock-foot, :root[data-fold="1"] .brand .bname { display: none; }
 :root[data-fold="1"] .nav-btn { justify-content: center; padding: 9px 0; }
 :root[data-fold="1"] .dock-brand { flex-direction: column; gap: 8px; padding-left: 2px; }
+/* Build 37: each group's name is a key that folds its rooms away, as in Ingenium (8.25, 8.27 and 8.39): the chevron turns, and a
+   small periwinkle jewel stands for each room put away, by Day a pale periwinkle with a fine rim, by Night a lit one on the dark */
+.grp-label.grp-fold { display: flex; align-items: center; gap: 6px; width: calc(100% - 12px); padding: 2px 0; border: 0; border-radius: 6px; background: transparent;
+  cursor: pointer; text-align: left; -webkit-user-select: none; user-select: none; transition: color .16s ease; }
+.grp-label.grp-fold:hover { color: var(--pri-text); }
+.grp-label.grp-fold:focus-visible { outline: 2px solid var(--pri-ring); outline-offset: 2px; }
+.grp-fold .grp-chev { display: inline-block; font-size: 9px; letter-spacing: 0; transition: transform .3s var(--spring); }
+.grp-fold[aria-expanded="false"] .grp-chev { transform: rotate(-90deg); }
+.grp-fold .grp-dots { display: none; align-items: center; gap: 3px; margin-left: 2px; }
+.grp-fold[aria-expanded="false"] .grp-dots { display: inline-flex; }
+.grp-fold .grp-dots i { display: block; flex: none; width: 5px; height: 5px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e6e8fc, var(--pri-jhi) 55%, var(--pri-lo));
+  box-shadow: 0 0 0 .6px rgba(67, 74, 166, .8), 0 1px 1.5px rgba(34, 28, 60, .25); transition: transform .16s ease; }
+:root[data-theme="night"] .grp-fold .grp-dots i { background: radial-gradient(circle at 35% 30%, #f0f1ff, #b0b5f5 55%, #6a72d4);
+  box-shadow: 0 0 0 .6px rgba(176, 181, 245, .55), 0 1px 2px rgba(0, 0, 0, .55); }
+.grp-fold:hover .grp-dots i { transform: translateY(-1px); }
+.dock .nav-btn.grp-folded { display: none; }
+.dock .nav-btn.grp-unfold { animation: grpUnfold .32s var(--spring) backwards; }
+@keyframes grpUnfold { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+:root[data-fold="1"] .dock .nav-btn.grp-folded { display: flex; }
+@media (max-width: 760px) { .grp-label.grp-fold { display: none; } .dock .nav-btn.grp-folded { display: flex; } }
+@media (prefers-reduced-motion: reduce) { .dock .nav-btn.grp-unfold { animation: none; } .grp-fold .grp-chev, .grp-fold .grp-dots i { transition: none; } }
 .main { flex: 1; min-width: 0; max-width: 100%; padding: 40px 8px 40px; outline: none; }
 .main > * { max-width: 1680px; margin-left: auto; margin-right: auto; }
 #room > * { animation: rise .32s var(--ease) both; }

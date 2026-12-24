@@ -236,6 +236,30 @@
                 ["nav.g.owner", [["studio", "edit"]]]];
   ui.rooms = {};
   ui.current = null;
+  /* Build 37: each group of the side menu folds away, as Ingenium's do (Ingenium 8.25, 8.27 and 8.39, modules/r431.js): the
+     group's name is a key with a chevron that turns; pressed, it puts the group's rooms away or shows them again, and a small
+     periwinkle dot stands for each room put away (Ingenium's are amethyst). Each group stays as it is left, on this device; going
+     to a room in a folded group opens it. Only the wide menu folds its groups: the narrow menu and a small screen show no names,
+     so there every room stays in view. */
+  function groupFolded(id) { return U.prefGet("grp." + id, "0") === "1"; }
+  function groupKey(id, n) {
+    var dots = h("span.grp-dots", { "aria-hidden": "true" });
+    for (var i = 0; i < n; i++) dots.appendChild(h("i"));
+    return h("button.grp-label.grp-fold", { type: "button", "data-grp": id, "aria-expanded": String(!groupFolded(id)), title: t("menu.grpFold", { g: t(id) }),
+      onclick: function () { U.prefSet("grp." + id, groupFolded(id) ? "0" : "1"); paintGroup(document.querySelector("nav.dock"), id, true); } },
+      [h("span.grp-name", null, t(id)), h("span.grp-chev", { "aria-hidden": "true" }, "▾"), dots]);
+  }
+  function paintGroup(dock, id, glide) {
+    if (!dock) return;
+    var key = dock.querySelector('.grp-fold[data-grp="' + id + '"]'); if (!key) return;
+    var folded = groupFolded(id);
+    key.setAttribute("aria-expanded", String(!folded));
+    Array.prototype.forEach.call(dock.querySelectorAll('.nav-btn[data-grp="' + id + '"]'), function (b, i) {
+      b.classList.toggle("grp-folded", folded); b.classList.remove("grp-unfold"); b.style.animationDelay = "";
+      if (!folded && glide) { void b.offsetWidth; b.classList.add("grp-unfold"); b.style.animationDelay = (i * 0.035) + "s"; }
+    });
+  }
+  ui.groupOf = function (room) { for (var i = 0; i < GROUPS.length; i++) for (var j = 0; j < GROUPS[i][1].length; j++) if (GROUPS[i][1][j][0] === room) return GROUPS[i][0]; return null; };
   ui.shell = function () {
     var app = document.getElementById("app"); U.clear(app);
     var st = B.state();
@@ -251,12 +275,13 @@
     GROUPS.forEach(function (g) {
       var mine = g[1].filter(function (r) { return ui.allowed(r[0]); });
       if (!mine.length) return;
-      dock.appendChild(h("div.grp-label", null, t(g[0])));
+      dock.appendChild(groupKey(g[0], mine.length));
       mine.forEach(function (r) {
-        dock.appendChild(h("button.nav-btn", { type: "button", "data-room": r[0], title: t("room." + r[0]), onclick: function () { ui.go(r[0]); } },
+        dock.appendChild(h("button.nav-btn", { type: "button", "data-room": r[0], "data-grp": g[0], title: t("room." + r[0]), onclick: function () { ui.go(r[0]); } },
           [U.icon(r[1]), h("span.long", null, t("room." + r[0]))]));
       });
     });
+    GROUPS.forEach(function (g) { paintGroup(dock, g[0], false); });
     var main = h("main#room.main", { tabindex: "-1" });
     app.appendChild(h("div.shell", null, [dock, main]));
     app.appendChild(ui.cluster());
@@ -283,6 +308,9 @@
     Array.prototype.forEach.call(document.querySelectorAll(".nav-btn[data-room]"), function (b) {
       if (b.getAttribute("data-room") === room) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
     });
+    /* Build 37: going to a room opens its group, if it was folded away (a room drawn again, quiet, leaves the groups as they are) */
+    var grp = ui.groupOf(room);
+    if (!quiet && grp && groupFolded(grp)) { U.prefSet("grp." + grp, "0"); paintGroup(document.querySelector("nav.dock"), grp, true); }
     var main = document.getElementById("room"); if (!main) return;
     U.clear(main);
     /* a room may say what a scanned code does there (the Register adds it, Inventory opens it): 23-scan.js */
@@ -340,13 +368,13 @@
 
   /* ---------- the top keys: Carpe Diem's floating capsule ---------- */
   ui.doorBar = function (onLang) {
-    var NEXT = { en: "fr", fr: "ht", ht: "en" }, next = NEXT[E.lang] || "fr";
     return h("div#doorBar.cl-cluster.door-bar", { role: "toolbar", "aria-label": t("top.tools") }, [
       h("button.cl-key#doorDisplay", { type: "button", title: t("top.display"), onclick: ui.displayPanel }, t("top.display")),
       h("button.cl-key#doorAbout", { type: "button", title: t("top.about"), onclick: ui.about }, t("top.about")),
       h("button.cl-key#doorRefresh", { type: "button", title: t("top.refreshTip"), onclick: ui.refreshApp }, t("top.refresh")),
       h("button.cl-key#doorReset", { type: "button", title: t("reset.tip"), onclick: function () { E.door.reset(); } }, t("reset.h")),
-      h("button.cl-key.lang#doorLang", { type: "button", title: "Langue · Language · Lang: " + t("lang." + next), "aria-label": t("lang." + next), onclick: function () { E.setLang(next); if (onLang) onLang(); } }, ui.flag(next))]);
+      /* Build 37: the flag of the language in use; pressed, the list of every language opens beside it (33-lang.js) */
+      ui.langKey("doorLang", function () { if (onLang) onLang(); })]);
   };
   ui.cluster = function () {
     var practice = B.mode === "practice", folded = U.prefGet("barFold", "0") === "1";
@@ -355,7 +383,6 @@
       var f = !c.classList.contains("folded"); c.classList.toggle("folded", f); U.prefSet("barFold", f ? "1" : "0"); fold.textContent = f ? "‹" : "›"; fold.setAttribute("aria-expanded", String(!f));
     } }, folded ? "‹" : "›");
     var alertsN = ui.alerts().length + (E.rail && E.rail.dueCount ? E.rail.dueCount() : 0);
-    var NEXT = { en: "fr", fr: "ht", ht: "en" }, next = NEXT[E.lang] || "fr";
     c.appendChild(fold);
     var me = B.user, sh = me ? B.openShift(me.id) : null, clockCls = sh ? (B.onBreak(sh) ? ".onbreak" : ".onclock") : "";
     var who = me ? me.name.split(" ")[0] : "";
@@ -380,8 +407,9 @@
     c.appendChild(h("button.cl-key#guideBtn", { type: "button", title: t("room.guide"), onclick: function () { ui.go("guide"); } }, t("top.guide")));
     c.appendChild(h("button.cl-key#aboutBtn", { type: "button", title: t("top.about") + " " + E.appName(), onclick: ui.about }, t("top.about")));
     if (webKey && webLast) c.appendChild(webKey);
-    /* one key for the language, as Carpe Diem's: it shows the flag of the language it switches to */
-    c.appendChild(h("button.cl-key.lang#langBtn", { type: "button", title: "Langue · Language · Lang: " + t("lang." + next), "aria-label": t("lang." + next), onclick: function () { E.setLang(next); ui.shell(); } }, ui.flag(next)));
+    /* one key for the language, last on the bar. Build 37 (Ingenium 8.72): it shows the flag of the language in use, and opens the list
+       of every language (33-lang.js), where until Build 36 it stepped to the next one, a press at a time */
+    c.appendChild(ui.langKey("langBtn", function () { ui.shell(); }));
     return c;
   };
   ui.refreshTop = function () { var old = document.getElementById("topCluster"); if (old) old.replaceWith(ui.cluster()); var f = document.getElementById("rail"); if (f) f.replaceWith(ui.fabs()); };
