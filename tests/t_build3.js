@@ -67,10 +67,12 @@ function ok(cond, what) { if (cond) { passed++; console.log("  ok   " + what); }
   console.log("Languages");
   const navHome = () => page.textContent('.nav-btn[data-room="home"] .long');
   const en = await navHome();
-  await page.click("#langBtn"); await page.waitForTimeout(300); const fr = await navHome();
-  await page.click("#langBtn"); await page.waitForTimeout(300); const ht = await navHome();
-  await page.click("#langBtn"); await page.waitForTimeout(300); const back = await navHome();
-  ok(en !== fr && fr !== ht && back === en, "one key goes English, French, Kreyòl and back (" + [en, fr, ht].join(" / ") + ")");
+  /* Build 37: the flag opens the list of Lakay's languages (until Build 36 it went to the next language, a press at a time) */
+  const pick = async l => { await page.click("#langBtn"); await page.waitForSelector("#lkLangPop:not([hidden])"); await page.click('#lkLangPop .lk-lp-row[data-lang="' + l + '"]'); await page.waitForTimeout(1000); };
+  await pick("fr"); const fr = await navHome();
+  await pick("ht"); const ht = await navHome();
+  await pick("en"); const back = await navHome();
+  ok(en !== fr && fr !== ht && back === en, "the flag's list goes to French, Kreyòl and back to English (" + [en, fr, ht].join(" / ") + ")");
 
   console.log("The right press panel");
   await page.click('.nav-btn[data-room="inventory"]'); await page.waitForTimeout(300);

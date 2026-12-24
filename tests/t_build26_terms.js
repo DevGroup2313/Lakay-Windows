@@ -159,8 +159,8 @@ const BUILT = (d => d.getUTCDate() + " " + d.toLocaleString("en-GB", { month: "l
   ok(dl.suggestedFilename() === "LICENCE.txt" && fs.readFileSync(saved, "utf8") === LICENCE, "Save the licence: LICENCE.txt, exactly as the repositories carry it");
   await A.click("#licenceRead .lic-notices"); await A.waitForSelector("#licNoticesText");
   const nt = await A.evaluate(() => document.getElementById("licNoticesText").textContent);
-  ok(nt === fs.readFileSync(path.join(ROOT, "THIRD_PARTY_NOTICES.txt"), "utf8") && /carries no software, fonts or pictures made by\s+others/.test(nt) && /PyInstaller 6\.22\.3/.test(nt) && /Microsoft WebView2 SDK files/.test(nt) && /Bootloader Exception/.test(nt) && /Apache License/.test(nt),
-    "the notices of others' software, exactly as THIRD_PARTY_NOTICES.txt: what each program carries, with the licences' own texts, and that the page carries none");
+  ok(nt === fs.readFileSync(path.join(ROOT, "THIRD_PARTY_NOTICES.txt"), "utf8") && /carries no software or fonts made by others, and\s+only five pictures: Microsoft's flat Fluent Emoji drawings/.test(nt) && /PyInstaller 6\.22\.3/.test(nt) && /Microsoft WebView2 SDK files/.test(nt) && /Bootloader Exception/.test(nt) && /Apache License/.test(nt),
+    "the notices of others' software, exactly as THIRD_PARTY_NOTICES.txt: what each program carries, with the licences' own texts, and that the page carries only the five Fluent drawings (Build 37)");
   await A.evaluate(() => document.querySelectorAll(".layer").forEach(l => l.remove()));
 
   console.log("Settings, Ownership: in the practice store");
