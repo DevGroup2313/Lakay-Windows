@@ -101,7 +101,8 @@ function host() {
   await forget();
   await p.fill("input.wb-in", "Haitian proverbs about the sea"); await p.press("input.wb-in", "Enter"); await wait(p, 700);
   const cl = (await calls("open"))[0];
-  ok(!!cl && cl.args[0] === CLAVIS_AT + "#/search?q=" + encodeURIComponent("Haitian proverbs about the sea") + "&m=everyday", "words typed in the address go to Clavis (" + (cl && cl.args[0]) + ")");
+  /* Build 33: with Clavis's own mark (cvwin), which takes the words past its welcome door */
+  ok(!!cl && cl.args[0] === CLAVIS_AT + "?cvwin=1#/search?q=" + encodeURIComponent("Haitian proverbs about the sea") + "&m=everyday", "words typed in the address go to Clavis (" + (cl && cl.args[0]) + ")");
   ok(await p.evaluate(() => E.web.api.engineTab() > 100), "Clavis has a tab of its own, apart from Lakay's page");
   ok(!(await p.evaluate(() => !!document.querySelector("iframe, webview, object, embed"))), "Lakay's page itself holds no frame of any site or of Clavis");
 
