@@ -44,6 +44,23 @@ def main():
     ROLES = ["edge", "plate", "engr", "hshadow", "sshadow", "halo", "sside", "shell", "lattice", "pearl", "sparks"]
     mark = {th: {r: b64png("spiral-%s-%s.png" % (th, r)) for r in ROLES} for th in ("day", "night")}
     js = js.replace('"/*@@MARK@@*/"', json.dumps(mark))
+    # Build 37: five of Microsoft's flat Fluent Emoji drawings (MIT License), which the rail's keys show on Windows 10 and older
+    # only (src/js/34-emoji-pics.js). Each must be the drawing src/emoji/README.txt names, by its SHA-256.
+    EMO = os.path.join(SRC, "emoji")
+    EMOJI = {"\U0001F5D2": "spiral_notepad_flat.svg", "\U0001F6D2": "shopping_cart_flat.svg", "\U0001F50E": "magnifying_glass_tilted_right_flat.svg",
+             "\u2600": "sun_flat.svg", "\U0001F319": "crescent_moon_flat.svg"}
+    with open(os.path.join(EMO, "README.txt"), encoding="utf-8") as f:
+        sums = dict(re.findall(r"^(\S+_flat\.svg)\s+\d+ bytes\s+SHA-256 ([0-9a-f]{64})$", f.read(), re.M))
+    pics = {}
+    for ch, fn in EMOJI.items():
+        with open(os.path.join(EMO, fn), "rb") as f:
+            raw = f.read()
+        if sums.get(fn) != hashlib.sha256(raw).hexdigest():
+            sys.exit("build stopped: %s is not the drawing src/emoji/README.txt names" % fn)
+        pics[ch] = "data:image/svg+xml;base64," + base64.b64encode(raw).decode("ascii")
+    if js.count('"/*@@EMOJI@@*/"') != 1:
+        sys.exit("build stopped: the place for the emoji pictures was not found in the code")
+    js = js.replace('"/*@@EMOJI@@*/"', json.dumps(pics))
     # Ownership, terms and privacy (Build 26, src/js/31-terms.js): the licence (LICENCE.txt, made by
     # release/licence/make_licence.py), the terms and the privacy notice (src/terms/terms.json, in English, French and Kreyòl)
     # and the notices of others' software (THIRD_PARTY_NOTICES.txt) go into the page as text. They go in after the checks

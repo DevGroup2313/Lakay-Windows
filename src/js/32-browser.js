@@ -18,7 +18,8 @@
      never in a backup, never sent to the store's other devices. When Lakay locks, every tab closes.
    - Her rule (8 December 2026), and of the notes over a site (2 December 2026, in Ingenium): the notes, the calculator and the side
      keys float over a live site and never stop it, never a column: the Mac's page is made clear over the site, Windows cuts Lakay's
-     parts out of the site's window. A site is set aside under its still picture only under a sheet over all of it. */
+     parts out of the site's window. A site is set aside under its still picture only under a sheet over all of it, and (Build 37)
+     only on Windows: on the Mac it never is. */
 "use strict";
 (function () {
   var U = E.util, h = U.h, t = E.t, B = E.books, ui = E.ui, W = window, D = document;
@@ -968,7 +969,10 @@
     return { rects: rects.slice(0, 64), modal: modal };
   }
   var mo = null, pend = 0, later = 0, tick = 0;
-  function sendSolid() { if (!frame()) return; var s = solids(), k = JSON.stringify(s); if (k !== lastSolid) { lastSolid = k; call("solid", s); } setLowered(!!s.modal || !whole()); }
+  /* Build 37 (the parity list's E1; Ingenium's modules/r428.js, sendSolid): on the Mac, where Lakay's page lies clear over the site, the
+     site is never set aside under its still picture, so it goes on running under a sheet too. Only on Windows is it set aside, under a
+     sheet over all of it or while its place is partly scrolled out of view. */
+  function sendSolid() { if (!frame()) return; var s = solids(), k = JSON.stringify(s); if (k !== lastSolid) { lastSolid = k; call("solid", s); } if (!FEAT.float) setLowered(!!s.modal || !whole()); }
   function check() {
     if (!frame()) return;
     if (overLive()) { if (!solidT) solidT = requestAnimationFrame(function () { solidT = 0; sendSolid(); }); clearTimeout(later); later = setTimeout(sendSolid, 300); return; }

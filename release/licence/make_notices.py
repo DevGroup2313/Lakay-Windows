@@ -33,6 +33,11 @@ file. It includes Chromium's support library boundary interfaces (org.chromium.s
 Chromium Authors' BSD-style licence, found in Chromium's LICENSE file. third_party/androidx_webkit.txt is the Apache License 2.0 as
 apache.org gives it (www.apache.org/licenses/LICENSE-2.0.txt), and third_party/chromium_boundary.txt is the LICENSE file at the top
 of Chromium's source (chromium.googlesource.com/chromium/src), both taken on 24 December 2026.
+
+Build 37: Lakay's page carries five of Microsoft's flat Fluent Emoji drawings (src/emoji, under the MIT License), which the side
+keys show on Windows 10 and older only (src/js/34-emoji-pics.js). The page is in every program and app and in the web app, so they
+travel everywhere. third_party/fluentui_emoji.txt is the LICENSE file of github.com/microsoft/fluentui-emoji, unchanged, taken on
+24 December 2026 with the drawings (src/emoji/README.txt names the commit and each drawing's SHA-256).
 """
 import json
 import os
@@ -44,9 +49,10 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 TEXTS = os.path.join(HERE, "third_party")
 OUT = os.path.join(ROOT, "THIRD_PARTY_NOTICES.txt")
 
-# (name, what it is, its licence, where: W for the Windows program, M for the Mac programs, F for the app for the Fire tablet,
-#  R for Lakay Relay once packaged, its text)
+# (name, what it is, its licence, where: P for Lakay's page itself (in every program and app, and the web app), W for the Windows
+#  program, M for the Mac programs, F for the app for the Fire tablet, R for Lakay Relay once packaged, its text)
 COMPONENTS = [
+    ("Fluent Emoji, by Microsoft", "five of its flat drawings (the spiral notepad, the shopping cart, the magnifying glass tilted right, the sun and the crescent moon), which the side keys show on Windows 10 and older only", "MIT License", "P", "fluentui_emoji.txt"),
     ("Python 3.12", "the language the programs run on, from python.org", "Python Software Foundation License", "WMR", "python.txt"),
     ("PyInstaller 6.22.3", "packs each program; its bootloader starts it", "GNU GPL 2.0 or later with the Bootloader Exception; its run-time hooks and modules, Apache License 2.0", "WMR", "pyinstaller.txt"),
     ("pywebview 6.2.1", "the program's window, showing Lakay's page", "BSD 3-Clause License", "WM", "pywebview.txt"),
@@ -71,9 +77,9 @@ def wrap(s):
 
 def render():
     out = ["LAKAY: THIRD-PARTY NOTICES", "==========================", ""]
-    out.append(wrap("Lakay itself is the work of Yannie D. Forest; see LICENCE.txt. Lakay's page (the app, and the web app) carries no software, fonts or pictures made by others. Lakay's programs for Windows and the Mac carry the open-source software listed here, each under its own licence, whose texts follow, and so does its app for the Fire tablet (AndroidX WebKit). Lakay Relay, once packaged as a program, carries Python and PyInstaller too. The programs for Windows and the Mac, the apps for the iPhone, the iPad and the Fire tablet, and the web app also carry Clavis, the family's search engine, whose page carries the work of others that Clavis's own notices name (part 4). Besides Clavis, the app for the iPhone and the iPad carries nothing made by others: it uses only the device's own parts."))
+    out.append(wrap("Lakay itself is the work of Yannie D. Forest; see LICENCE.txt. Lakay's page (the app, and the web app) carries no software or fonts made by others, and only five pictures: Microsoft's flat Fluent Emoji drawings, under the MIT License, which its side keys show on Windows 10 and older (Build 37). Lakay's programs for Windows and the Mac carry the open-source software listed here, each under its own licence, whose texts follow, and so does its app for the Fire tablet (AndroidX WebKit). Lakay Relay, once packaged as a program, carries Python and PyInstaller too. The programs for Windows and the Mac, the apps for the iPhone, the iPad and the Fire tablet, and the web app also carry Clavis, the family's search engine, whose page carries the work of others that Clavis's own notices name (part 4). Besides Clavis and those five pictures, the app for the iPhone and the iPad carries nothing made by others: it uses only the device's own parts."))
     out += ["", "1. WHAT EACH PROGRAM CARRIES", ""]
-    for where, title in (("W", "The Windows program and its installer:"), ("M", "The Mac programs (Apple silicon and Intel):"),
+    for where, title in (("P", "Lakay's page itself, in every program and app and in the web app:"), ("W", "The Windows program and its installer:"), ("M", "The Mac programs (Apple silicon and Intel):"),
                          ("F", "The app for the Fire tablet:"), ("R", "Lakay Relay, once packaged as a program:")):
         out.append(title)
         for name, what, lic, places, _ in COMPONENTS:

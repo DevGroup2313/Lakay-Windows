@@ -64,7 +64,8 @@
       /* the lamp shows the Sun by night (to bring the day) and the Moon by day */
       var emo = k[0] === "theme" ? (isNight() ? "☀️" : "🌙") : k[0] === "calc" ? calcGlyph(36) : k[1];
       var b = h("button.rail-btn#rail-" + k[0], { type: "button", title: t(k[2]), "aria-label": t(k[2]), onclick: function () { R.press(k[0], b); } },
-        h("span", { "aria-hidden": "true" }, emo));
+        /* Build 37: on Windows 10, Microsoft's own drawing of the emoji (34-emoji-pics.js) */
+        E.emojiPics ? E.emojiPics.dress(h("span", { "aria-hidden": "true" }, emo)) : h("span", { "aria-hidden": "true" }, emo));
       b.style.bottom = "calc(" + (52 + i * 56) + "px + env(safe-area-inset-bottom, 0px))";
       box.appendChild(b);
     });

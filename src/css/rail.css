@@ -3,6 +3,8 @@
   background: transparent; cursor: pointer; display: grid; place-items: center; -webkit-tap-highlight-color: transparent;
   transition: transform .12s cubic-bezier(.34, 1.35, .64, 1), opacity .15s ease; }
 .rail-btn > span { font-size: 36px; line-height: 1; display: block; }
+/* Build 37: on Windows 10, the key's emoji is Microsoft's own flat drawing of it, at the emoji's size (34-emoji-pics.js) */
+html.lk-emoji-pics .rail-btn > span > img.lk-emo { display: block; width: 1em; height: 1em; margin: 0; border: 0; pointer-events: none; -webkit-user-drag: none; user-select: none; }
 .rail-btn:hover { transform: translateY(-2.5px) scale(1.05); }
 .rail-btn:active { transform: translateY(1px) scale(.96); transition-duration: .05s; }
 .rail-btn:focus-visible { outline: 2.5px solid var(--pri-ring); outline-offset: 2px; }
