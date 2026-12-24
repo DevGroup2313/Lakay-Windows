@@ -253,7 +253,9 @@
     var q = ui.input({ id: "guideSearch", type: "search", placeholder: t("guide.searchPh"), "aria-label": t("guide.search") });
     var list = h("ul.guide-list", { id: "guideList" }), art = h("article.guide-article.card", { id: "guideArticle", tabindex: "-1" });
     main.appendChild(ui.roomHead("room.guide", null));
-    main.appendChild(h("div.guide", null, [h("div.guide-side", null, [h("div.search-row", null, [U.icon("search"), q]), list]), art]));
+    /* Build 37: What's new, above the chapters (35-news.js) */
+    var news = ui.whatsNew ? h("button.key.guide-news#guideNews", { type: "button", onclick: function () { ui.whatsNew(); } }, [ui.emo("✨"), t("news.title")]) : null;
+    main.appendChild(h("div.guide", null, [h("div.guide-side", null, [news, h("div.search-row", null, [U.icon("search"), q]), list]), art]));
     function show(id) {
       U.clear(art);
       var paras = t("guide." + id + ".b").split("\n");

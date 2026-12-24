@@ -652,6 +652,9 @@
     ["lang.en", "English", "English", "English"], ["lang.fr", "Français", "Français", "Français"], ["lang.ht", "Kreyòl", "Kreyòl", "Kreyòl"],
     /* Build 37: the language list opened from the flag (Ingenium 8.72): each language's name in the language in use, beneath its own */
     ["lang.key", "Language: {name}", "Langue : {name}", "Lang: {name}"],
+    /* Build 37: What's new, in About and in the Guidebook (35-news.js; Clavis builds 167 and 188) */
+    ["news.title", "What's new", "Quoi de neuf", "Sa ki nouvo"], ["news.aria", "Lakay's builds, the newest first", "Les versions de Lakay, les plus récentes d'abord", "Vèsyon Lakay yo, sa ki pi nouvo yo an premye"],
+    ["news.newest", "The newest", "La plus récente", "Pi nouvo a"], ["news.more", "Read more", "Lire la suite", "Li plis"], ["news.fold", "Fold", "Replier", "Pliye"],
     ["lang.in.en", "English", "Anglais", "Anglè"], ["lang.in.fr", "French", "Français", "Fransè"], ["lang.in.ht", "Haitian Creole", "Créole haïtien", "Kreyòl ayisyen"],
     ["lang.say", "{app}'s words in the language you choose", "Les mots de {app} dans la langue que vous choisissez", "Mo {app} yo nan lang ou chwazi a"],
     ["lang.foot", "Until you choose one, {app} uses this device's own language if {app} has it, and English if not.", "Tant que vous n'en choisissez aucune, {app} utilise la langue de cet appareil si {app} l'a, et l'anglais sinon.", "Toutotan ou pa chwazi youn, {app} sèvi ak lang aparèy sa a si {app} genyen l, sinon angle."],

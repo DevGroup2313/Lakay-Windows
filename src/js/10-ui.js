@@ -588,7 +588,8 @@
       h("dl.about-facts", null, [h("dt", null, t("about.store")), h("dd", null, st.settings.storeName), h("dt", null, t("about.books")), h("dd", null, String(st.head ? st.head.seq : 0)),
         h("dt", null, t("about.lang")), h("dd", null, "English · Français · Kreyòl")]),
       h("p.hint", null, t("about.sealed")),
-      E.terms ? h("div.row-keys.about-legal", null, [h("button.key#aboutLicence", { type: "button", onclick: then(function () { E.terms.readLicence(); }) }, [ui.emo("📜"), t("about.licence")]),
+      /* Build 37: What's new, first among About's keys (35-news.js) */
+      E.terms ? h("div.row-keys.about-legal", null, [ui.whatsNew ? h("button.key#aboutNews", { type: "button", onclick: then(function () { ui.whatsNew(); }) }, [ui.emo("✨"), t("news.title")]) : null, h("button.key#aboutLicence", { type: "button", onclick: then(function () { E.terms.readLicence(); }) }, [ui.emo("📜"), t("about.licence")]),
         h("button.key#aboutTerms", { type: "button", onclick: then(function () { E.terms.read("short"); }) }, [ui.emo("🛡️"), t("terms.h")])]) : null,
       h("p.about-foot", null, [E.appName() + " · " + t("build") + " " + E.BUILD.number + " · " + E.BUILD.date, h("br"), t("foot.made") + " · © 2026 Yannie D. Forest. " + t("foot.rights")])]),
       actions: [{ label: t("close"), kind: "primary" }] });
