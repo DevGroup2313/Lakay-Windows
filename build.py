@@ -159,12 +159,27 @@ def main():
     with open(os.path.join(WEB, "index.html.sha256"), "w", encoding="ascii", newline="\n") as f:
         f.write("%s  index.html\n" % wsha)
     print("Lakay web app %s: web/ (index.html %d bytes, SHA-256 %s; manifest, service worker, %d icons)" % (build, len(web.encode("utf-8")), wsha, len(icons)))
+    # Build 32: Clavis in the web app (her choice, 24 December 2026: "Clavis in the web zip"). Clavis's own website copy, as Clavis's
+    # tools make it for its website: its page as index.html, its keeper, its manifest and its icons (desktop/carry_clavis.py, each
+    # checked above against app/clavis.json), in a folder of its own beside Lakay's page, web/clavis/. Lakay's page opens it in a new
+    # tab of the browser (src/js/32-browser.js); Clavis's keeper keeps it for use with no connection, in a keep of its own, and
+    # Lakay's keeper leaves the folder alone (src/web/sw.js). Nothing is written into Clavis's files.
+    clavis_web = [("index.html", os.path.join(HERE, "app", "clavis.html"))] + carry_clavis.web_files()
+    for name, src in clavis_web:
+        dst = os.path.join(WEB, "clavis", *name.split("/"))
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copyfile(src, dst)
+    print("Clavis in the web app: web/clavis/ (its page, %d bytes, and %d files of its website copy)"
+          % (os.path.getsize(os.path.join(WEB, "clavis", "index.html")), len(clavis_web) - 1))
 
     # The web app, ready to upload to the owner's own website (Build 15): builds/Lakay-Web.zip holds a "lakay" folder
     # and a note on putting it online. The same input always makes the same zip (fixed times), so a build that changes
     # nothing changes nothing here.
     with open(os.path.join(HERE, "release", "readme", "READ ME FIRST (web).txt"), encoding="utf-8") as f:
         note = f.read().replace("@@BUILD@@", build).replace("@@DATE@@", date).replace("@@SHA@@", wsha)
+    # Build 32: and Clavis's page beside it, by its build and its SHA-256, as app/clavis.json names them (checked above)
+    cmeta = json.load(open(os.path.join(HERE, "app", "clavis.json"), encoding="utf-8"))
+    note = note.replace("@@CLAVIS_BUILD@@", str(cmeta["build"])).replace("@@CLAVIS_SHA@@", str(cmeta["sha256"]))
     if "@@" in note:
         sys.exit("build stopped: a placeholder was left in the web app's note")
     os.makedirs(os.path.join(HERE, "builds"), exist_ok=True)
@@ -180,6 +195,10 @@ def main():
         for name in ["index.html", "manifest.json", "sw.js"] + sorted(icons):
             with open(os.path.join(WEB, name), "rb") as f:
                 put(z, "lakay/" + name, f.read())
+        # Build 32: Clavis's folder inside Lakay's, uploaded with it
+        for name, src in clavis_web:
+            with open(os.path.join(WEB, "clavis", *name.split("/")), "rb") as f:
+                put(z, "lakay/clavis/" + name, f.read())
     print("Lakay web app %s: builds/Lakay-Web.zip, %d bytes, ready to upload" % (build, os.path.getsize(zpath)))
 
 

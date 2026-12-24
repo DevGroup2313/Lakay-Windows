@@ -1,6 +1,6 @@
 # Lakay for Windows
 
-**Build 31, 24 December 2026.** Lakay is the store's own app: inventory, the register and reports. It works with no connection, and it keeps the store's books sealed on each device. This repository also holds Lakay's source.
+**Build 32, 24 December 2026.** Lakay is the store's own app: inventory, the register and reports. It works with no connection, and it keeps the store's books sealed on each device. This repository also holds Lakay's source.
 
 ## Download
 
@@ -21,8 +21,8 @@ The other devices have their own repositories, set up the same way:
 - `READ ME FIRST (Windows).txt`: installing, updating, and where the books are kept.
 - Lakay's source, for every device:
   - `src/`: the app (`src/js`, `src/css`, the mark's pictures in `src/brand`, the terms in `src/terms`). `build.py` makes `app/Lakay.html` from it, with the licence, the terms and the notices, and writes `TERMS.txt` and `PRIVACY.txt`.
-  - `tests/t_build3.js`, `tests/t_build6.js`, `tests/t_build7.js`, `tests/t_build8.js`, `tests/t_build9.js`, `tests/t_build10.js`, `tests/t_build12.js`, `tests/t_build14.js`, `tests/t_build15.js`, `tests/t_build16.js`, `tests/t_build17.js`, `tests/t_build18.js`, `tests/t_build19.js`, `tests/t_build20.js`, `tests/t_build21.js`, `tests/t_build22.js`, `tests/t_build23.js`, `tests/t_build24.js`, `tests/t_build25.js`, `tests/t_build26.js`, `tests/t_build26_terms.js`, `tests/t_build27.js`, `tests/t_build28.js`, `tests/t_build30.js` and `tests/t_build31.js`: the whole app driven in Chromium (`tests/_agreed.js` opens browsers that have agreed to the terms, for the suites that test the rooms). `tests/t_web_host.py`: the desktop program's half of the browser (`desktop/lakay_web.py`, `desktop/lakay_tabs.py`), with the platforms' web views stood in for.
-  - `desktop/`: the window program for Windows and the Mac, with their recipes; since Build 28, the browser's desktop half (`lakay_web.py`, the page's calls on the web view's own channel; `lakay_tabs.py`, the family's tab host, written by `make_lakay_tabs.py`) and Clavis carried beside the page (`app/clavis.html`, named in `app/clavis.json`, laid by `carry_clavis.py`). `packages/`: the iPhone and iPad shell and the Fire tablet's. `relay/`: Lakay Relay, the store's own mailbox for sealed changes, for the Mac minis at home.
+  - `tests/t_build3.js`, `tests/t_build6.js`, `tests/t_build7.js`, `tests/t_build8.js`, `tests/t_build9.js`, `tests/t_build10.js`, `tests/t_build12.js`, `tests/t_build14.js`, `tests/t_build15.js`, `tests/t_build16.js`, `tests/t_build17.js`, `tests/t_build18.js`, `tests/t_build19.js`, `tests/t_build20.js`, `tests/t_build21.js`, `tests/t_build22.js`, `tests/t_build23.js`, `tests/t_build24.js`, `tests/t_build25.js`, `tests/t_build26.js`, `tests/t_build26_terms.js`, `tests/t_build27.js`, `tests/t_build28.js`, `tests/t_build30.js`, `tests/t_build31.js` and `tests/t_build32.js`: the whole app driven in Chromium (`tests/_agreed.js` opens browsers that have agreed to the terms, for the suites that test the rooms). `tests/t_web_host.py`: the desktop program's half of the browser (`desktop/lakay_web.py`, `desktop/lakay_tabs.py`), with the platforms' web views stood in for.
+  - `desktop/`: the window program for Windows and the Mac, with their recipes; since Build 28, the browser's desktop half (`lakay_web.py`, the page's calls on the web view's own channel; `lakay_tabs.py`, the family's tab host, written by `make_lakay_tabs.py`) and Clavis carried beside the page (`app/clavis.html`, named in `app/clavis.json`, laid by `carry_clavis.py`, which since Build 32 also lays Clavis's website copy for the web app in `app/clavis-web/`). `packages/`: the iPhone and iPad shell and the Fire tablet's. `relay/`: Lakay Relay, the store's own mailbox for sealed changes, for the Mac minis at home.
   - `.github/workflows/windows.yml`: builds the Windows program, opens it once, installs and uninstalls it, scans it with Microsoft Defender, and puts it here and on the Releases page.
   - `release/`: `publish.py` (the Releases page and `builds/`), `device_repos.py` (makes Lakay-Mac and Lakay-Apps from this source), `licence/make_licence.py` (the owner's licence, made for Lakay), `icons.py` (every icon, from the one approved drawing of the logo), `ACTIONS.md` (the GitHub actions the builds use, each pinned by commit and checked to run on Node.js 24), the other devices' workflows, and the READ ME FIRST files.
   - `docs/`: [HANDOFF.md](docs/HANDOFF.md) (where Lakay stands and what comes next), [CHANGES.md](docs/CHANGES.md) (each build), the design and security notes, and the mark's drawings in `docs/brand`.
@@ -30,11 +30,11 @@ The other devices have their own repositories, set up the same way:
 
 ## Lakay on the web
 
-**[builds/Lakay-Web.zip](builds/Lakay-Web.zip)** is Lakay as a web app, ready to upload to the store's own website: unzip it and upload the `lakay` folder, then open `https://your-domain/lakay/`. Its READ ME FIRST says each step. The address must begin with `https://`: browsers allow Lakay's sealing only on a secure address.
+**[builds/Lakay-Web.zip](builds/Lakay-Web.zip)** is Lakay as a web app, ready to upload to the store's own website: unzip it and upload the `lakay` folder, then open `https://your-domain/lakay/`. Since Build 32 the `lakay` folder holds the folder `clavis`, Clavis's own website copy, which Lakay's Browser opens in a new tab of the browser; it goes up with the rest. Its READ ME FIRST says each step. The address must begin with `https://`: browsers allow Lakay's sealing only on a secure address.
 
 Its address bar and tabs show Lakay's logo in any browser. On an iPhone or iPad, Safari's Share, then "Add to Home Screen", puts the logo on the home screen; on a Mac, Safari's File, then "Add to Dock", puts it in the Dock; Chrome and Edge offer "Install Lakay". Once opened, it works with no connection. The books stay on each device, in the browser or the web app that opens the page; nothing is sent to the website.
 
-`build.py` makes it in `web/` (the same page, `manifest.json`, the icons, and a service worker that keeps the page for use with no connection) and packs it into `builds/Lakay-Web.zip`.
+`build.py` makes it in `web/` (the same page, `manifest.json`, the icons, a service worker that keeps the page for use with no connection, and, in `web/clavis/`, Clavis's page with its own service worker, manifest, icons and notices) and packs it into `builds/Lakay-Web.zip`.
 
 ## Building and testing
 
@@ -63,6 +63,7 @@ Its address bar and tabs show Lakay's logo in any browser. On an iPhone or iPad,
     node tests/t_build28.js       # Lakay's own browser, with Clavis: the policy unchanged, a stand-in for the desktop program, the notes and the calculator over a live site, Clavis's tab, private tabs, locking, who may use it, Day and Night, the web app, the terms
     node tests/t_build30.js       # Clavis's Travel in Lakay's private tabs: the tab host's bridge on Clavis's page as Lakay carries it
     node tests/t_build31.js       # Clavis inside the apps for the iPhone, the iPad and the Fire tablet: the apps stood in for, the views closed on lock and turned by Day and Night, the apps' sources, the terms (version 3)
+    node tests/t_build32.js       # Clavis inside the web app: the zip served as a website, Clavis in a new tab past its door (the whole Chromium, its pop-up blocker on), the two keepers apart, offline, the terms (version 4)
     python3 -I tests/t_web_host.py # the browser's desktop half: the route on the web view's own channel, the tab host, Clavis served on this computer
     node tests/t_build26_terms.js # Lakay's terms: the sheet after the welcome door, Decline and Back to the welcome door, I agree and a new version, About, Settings, Ownership, the licence as a document, three languages, a phone, night
 

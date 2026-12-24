@@ -139,8 +139,9 @@ function serve() {
 
   console.log("Lakay on the web, uploaded from builds/Lakay-Web.zip to a website");
   const inZip = fs.readdirSync(UPLOADED).sort().join();
-  ok(inZip === "apple-touch-icon.png,favicon.ico,icon-192.png,icon-512.png,icon-maskable-192.png,icon-maskable-512.png,index.html,manifest.json,sw.js" && fs.existsSync(path.join(SITE, "READ ME FIRST (web).txt")),
-    "the zip holds the lakay folder (the page, its manifest, its worker and its icons) and the note on putting it online");
+  /* Build 32: and the folder clavis, Clavis's own website copy (tests/t_build32.js tests it) */
+  ok(inZip === "apple-touch-icon.png,clavis,favicon.ico,icon-192.png,icon-512.png,icon-maskable-192.png,icon-maskable-512.png,index.html,manifest.json,sw.js" && fs.existsSync(path.join(SITE, "READ ME FIRST (web).txt")),
+    "the zip holds the lakay folder (the page, its manifest, its worker, its icons and, since Build 32, Clavis's folder) and the note on putting it online");
   ok(fs.readFileSync(path.join(UPLOADED, "index.html")).equals(fs.readFileSync(path.join(WEB, "index.html"))), "the page in the zip is web/index.html, byte for byte");
   const html = fs.readFileSync(path.join(WEB, "index.html"));
   ok(fs.readFileSync(path.join(WEB, "index.html.sha256"), "utf8").indexOf(crypto.createHash("sha256").update(html).digest("hex")) === 0, "web/index.html.sha256 matches the page");
