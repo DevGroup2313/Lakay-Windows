@@ -71,6 +71,7 @@ Its address bar and tabs show Lakay's logo in any browser. On an iPhone or iPad,
     node tests/t_build37.js       # the side menu's groups fold, the language list from each flag, the Mac's sites under Lakay's sheets, the Windows 10 drawings, What's new, and Clavis in Lakay's tab on Windows and the Mac with Lakay's side keys alone
     node tests/t_build38.js       # the four plain papers named for gems (Snow Quartz, Grey Agate, Hematite, Onyx) in three languages, by Day and by Night, and Clavis keeping its own side keys on the iPhone, the iPad and the Fire tablet
     python3 -I tests/t_web_host.py # the browser's desktop half: the route on the web view's own channel, the tab host, Clavis served on this computer, the look at a shown tab
+    python3 -I tests/t_window_seal.py # Build 39: the window opens at the size it was left at; on a Mac with macOS 26, the coin as each copy's own icon, whole
     node tests/t_build26_terms.js # Lakay's terms: the sheet after the welcome door, Decline and Back to the welcome door, I agree and a new version, About, Settings, Ownership, the licence as a document, three languages, a phone, night
 
 The build stops if the code uses `eval`, `innerHTML`, `document.write` or an address outside the page. The page's Content Security Policy allows only its own script, named by its SHA-256.

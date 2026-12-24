@@ -94,6 +94,8 @@ jobs:
           if ($LASTEXITCODE -ne 0) { Write-Error "Clavis's page inside the program is not app/clavis.html as carried."; exit 1 }
           python tests\t_web_host.py
           if ($LASTEXITCODE -ne 0) { Write-Error "The browser's desktop half failed its checks."; exit 1 }
+          python tests\t_window_seal.py
+          if ($LASTEXITCODE -ne 0) { Write-Error "The window's kept size or the Mac seal failed its checks (Build 39)."; exit 1 }
           exit 0
 
       - name: Open the program once

@@ -128,16 +128,20 @@ const tip = p => p.evaluate(() => { const t = document.getElementById("name-tip"
   ok(!/White, Light grey/.test(G.en) && !/Blanc, Gris clair/.test(G.fr) && !/Blan, Gri klè/.test(G.ht), "and the old names are gone from it");
 
   console.log("6. What's new: Build 38");
-  const N = await p.evaluate(() => ({ n: E.news[0][0], t: E.news[0][1], build: E.BUILD.number }));
-  ok(N.n === "38" && String(N.build) === "38", "the newest card is Build 38, this build (" + N.build + ")");
+  /* Build 39: Build 38's card is found by its number, and is the newest only while this is Build 38 */
+  const N = await p.evaluate(() => { const x = E.news.find(c => c[0] === "38"); return { n: x && x[0], t: x ? x[1] : [], newest: E.news[0][0], build: E.BUILD.number }; });
+  const NEWEST = Number(N.build);
+  ok(N.n === "38" && NEWEST >= 38 && N.newest === String(NEWEST), "Build 38's card is there, and the newest card is this build's (" + N.build + ")");
   ok(N.t.length === 3 && N.t[0] !== N.t[1] && N.t[0] !== N.t[2] && N.t[1] !== N.t[2], "written in English, French and Kreyòl, each its own");
   ok(/^Clavis keeps its own side keys wherever Lakay's are not beside it\./.test(N.t[0]) && /Snow Quartz, Grey Agate, Hematite and Onyx/.test(N.t[0]), "its headline is the side keys, and it names the four gem names");
   ok(/^Clavis garde ses propres touches de côté/.test(N.t[1]) && /Quartz neige, Agate grise, Hématite et Onyx/.test(N.t[1]) && /^Clavis kenbe pwòp bouton sou kote li yo/.test(N.t[2]) && /Kwats nèj, Agat gri, Ematit ak Oniks/.test(N.t[2]),
     "in French and Kreyòl in their own words");
   ok(N.t.every(s => !/[\u2013\u2014]|\s-\s/.test(s)), "no dashes in its words");
   await p.evaluate(() => E.ui.about()); await wait(p, 500); await p.click("#aboutNews"); await wait(p, 900);
-  const first = await p.evaluate(() => { const c = document.querySelector(".lk-nw-b"); return c && { n: c.dataset.n, open: c.dataset.open, isNew: c.classList.contains("lk-nw-new"), h: c.querySelector(".lk-nw-h").textContent, pts: c.querySelectorAll(".lk-nw-pts li").length }; });
-  ok(first && first.n === "38" && first.open === "1" && first.isNew && /^Build 38: Clavis keeps its own side keys/.test(first.h) && first.pts === 4, "About's What's new opens on Build 38's card, open, its headline and four points in view (" + JSON.stringify(first) + ")");
+  const first = await p.evaluate(() => { const one = c => c && { n: c.dataset.n, open: c.dataset.open, isNew: c.classList.contains("lk-nw-new"), h: c.querySelector(".lk-nw-h").textContent, pts: c.querySelectorAll(".lk-nw-pts li").length };
+    return { top: one(document.querySelector(".lk-nw-b")), b38: one(document.querySelector('.lk-nw-b[data-n="38"]')) }; });
+  ok(first.top && first.top.n === String(NEWEST) && first.top.open === "1" && first.top.isNew && first.b38 && /^Build 38: Clavis keeps its own side keys/.test(first.b38.h) && first.b38.pts === 4 &&
+    (NEWEST > 38 || first.b38 === null || first.top.n === "38"), "About's What's new opens on this build's card, open; Build 38's card has its headline and four points (" + JSON.stringify(first) + ")");
   for (const m of ["day", "night"]) { await theme(p, m); await wait(p, 250); ok(!greenIn(await looks(p, ".lk-nw, .lk-nw *")), m + ": What's new carries no green"); }
   await theme(p, "day"); await p.keyboard.press("Escape"); await wait(p, 300);
   ok(errors.length === 0, "no page error (" + errors.slice(0, 3).join(" | ") + ")");
