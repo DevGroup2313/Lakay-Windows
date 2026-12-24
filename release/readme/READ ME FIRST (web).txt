@@ -7,9 +7,14 @@ PUT IT ONLINE
    (with your host's File Manager, or by FTP).
 3. Open https://YOUR-DOMAIN/lakay/ in a browser.
 
+Inside the "lakay" folder, the folder "clavis" is Clavis, the family's search
+engine. Upload it with the rest: Lakay opens it in a new tab of the browser
+when words are typed in the address of Lakay's own browser.
+
 To have Lakay at the main address (https://YOUR-DOMAIN/) instead, upload what is
 inside the "lakay" folder rather than the folder itself. Do this only if nothing
-else lives there: it would replace an index.html that is already there.
+else lives there: it would replace an index.html, or a folder called "clavis",
+that is already there.
 
 THE ADDRESS MUST BEGIN WITH https://
 Lakay seals the store's books, and browsers allow that only on a secure address.
@@ -23,20 +28,27 @@ ON A PHONE, A TABLET OR A COMPUTER
 - Windows, Mac or Android with Chrome or Edge: choose "Install Lakay" in the
   address bar or in the browser's menu.
 The logo also shows in the browser's tab and address bar.
-Once Lakay has been opened, it opens again with no connection.
+Once Lakay has been opened, it opens again with no connection, and so does
+Clavis once it has been opened from Lakay.
 
 THE BOOKS STAY ON EACH DEVICE
-Nothing the store types is sent to your website or anywhere else. Each browser,
-and each Lakay added to a home screen or the Dock, keeps its own books, sealed
-with the store's password. Use one place for the store's books on each device,
-and keep a backup (Settings, Backups).
+Nothing in the store's books is sent to your website or anywhere else. Each
+browser, and each Lakay added to a home screen or the Dock, keeps its own books,
+sealed with the store's password. Use one place for the store's books on each
+device, and keep a backup (Settings, Backups). The Browser and Clavis go online
+only when someone opens a site or searches. Clavis keeps its own things, such
+as its settings and its library, in the same browser: one store for everyone
+who uses that browser, apart from the books.
 
 A NEW BUILD
-Upload the new "lakay" folder over the old one. Each device takes the new build
-the next time Lakay opens with a connection. The books are not touched.
+Upload the new "lakay" folder over the old one, with the "clavis" folder inside
+it. Each device takes the new build the next time Lakay, or Clavis, opens with
+a connection. The books are not touched.
 
 CHECKING THE FILES
 The SHA-256 fingerprint of lakay/index.html is
 @@SHA@@
+and that of Clavis's page, lakay/clavis/index.html (@@CLAVIS_BUILD@@), is
+@@CLAVIS_SHA@@
 
 Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED.

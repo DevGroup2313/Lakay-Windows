@@ -210,7 +210,10 @@ function fireApp(clavis) {
   ok(lines.every(([a, b]) => a !== b && !/Version|undefined|\{/.test(a + b)), "each line is its own, with nothing left unfilled");
   await words.close();
   const terms = require(path.join(ROOT, "src", "terms", "terms.json"));
-  ok(terms.version.en === "Version 3, 24 December 2026" && terms.version.fr === "Version 3, 24 décembre 2026" && terms.version.ht === "Vèsyon 3, 24 desanm 2026", "the terms are version 3, of 24 December 2026, in each language");
+  /* Build 32 made version 4 (Clavis in the web app), of the same day */
+  const vn = (s, w) => +((new RegExp("^" + w + " (\\d+), ").exec(s) || [])[1] || 0);
+  ok(vn(terms.version.en, "Version") >= 3 && vn(terms.version.fr, "Version") >= 3 && vn(terms.version.ht, "Vèsyon") >= 3 && /24 December 2026$/.test(terms.version.en) && /24 décembre 2026$/.test(terms.version.fr) && /24 desanm 2026$/.test(terms.version.ht),
+    "the terms are version 3 or later, of 24 December 2026, in each language (" + terms.version.en + ")");
   const priv = read("PRIVACY.txt").replace(/\s+/g, " ");
   ok(/iPhone and the iPad from iOS 17/.test(priv) && /Fire tablet whose web view can keep each person apart/.test(priv), "the privacy notice names the apps that carry Clavis");
   ok(/at the same address for everyone, with a store of its own for each person at the till/.test(priv) && /they see one address for everyone, and never a person's name/.test(priv), "it says the sources see one address for everyone, and never a person's name");
@@ -219,7 +222,7 @@ function fireApp(clavis) {
   ok(/à partir d'iOS 17/.test(fr) && /à la caisse/.test(fr) && /depi iOS 17/.test(ht) && /nan kès la/.test(ht), "the French and Kreyòl say the same");
   const notices = read("THIRD_PARTY_NOTICES.txt");
   ok(/The app for the Fire tablet:\n- AndroidX WebKit 1\.9\.0/.test(notices) && /Apache License\s+Version 2\.0, January 2004/.test(notices) && /Copyright 2015 The Chromium Authors/.test(notices), "the notices name AndroidX WebKit and Chromium's boundary interfaces in the Fire app, with their licences' texts");
-  ok(/4\. CLAVIS, CARRIED IN LAKAY'S PROGRAMS AND APPS/.test(notices), "the notices say Clavis is carried in the apps too");
+  ok(/4\. CLAVIS, CARRIED IN LAKAY'S PROGRAMS(, | AND )APPS/.test(notices), "the notices say Clavis is carried in the apps too");
   let fresh = false; try { execFileSync("python3", ["-I", path.join(ROOT, "release", "licence", "make_notices.py"), "check"], { stdio: "pipe" }); fresh = true; } catch (e) { }
   ok(fresh, "the notices are as their maker writes them");
   const html = read("app/Lakay.html");

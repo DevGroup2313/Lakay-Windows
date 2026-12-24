@@ -1053,12 +1053,25 @@
      The desktop program carries Clavis's page beside Lakay's (checked by its size and SHA-256) and serves it at Lakay's own address
      for Clavis on this computer (127.0.0.1), so Clavis keeps its library and searches in its own store, never in Lakay's books. It
      opens only when used: words typed in the address, its round way on Home, or More. The program tells Clavis whether Lakay is in
-     its Day or its Night, and in which language, and brings every link Clavis opens to a tab of Lakay's browser. */
-  function engOk() { return (NATIVE && !!CLAVIS && !viewerOnly()) || (!hostable() && !!phone()); }
+     its Day or its Night, and in which language, and brings every link Clavis opens to a tab of Lakay's browser.
+     Build 32 (her choice, 24 December 2026: "Clavis in the web zip"): the web app carries Clavis's own website copy in a folder beside
+     Lakay's page (clavis/, in Lakay-Web.zip). There Clavis opens in a new tab of the browser, with no hold on Lakay's page (noopener),
+     and keeps its own store in that browser, apart from the books. */
+  function webClavis() { return !NATIVE && !hostable() && !phone() && !!D.querySelector('meta[name="lakay-web"]'); }
+  function engOk() { return (NATIVE && !!CLAVIS && !viewerOnly()) || (!hostable() && !!phone()) || webClavis(); }
   function viewerOnly() { return false; }
   function clavisUrl(u) { if (!CLAVIS || !u) return false; try { var a = new URL(u), b = new URL(CLAVIS); return a.origin === b.origin && a.pathname === b.pathname; } catch (e) { return false; } }
-  function engAddr(q) { return CLAVIS + (q ? "#/search?q=" + encodeURIComponent(String(q)) + "&m=everyday" : "#/home"); }
+  function engRoute(q) { return q ? "#/search?q=" + encodeURIComponent(String(q)) + "&m=everyday" : "#/home"; }
+  function engAddr(q) { return CLAVIS + engRoute(q); }
+  /* Build 32: in a new tab of the browser Clavis shows its welcome door, whose first key goes to Clavis's Home, so words handed to it
+     would be lost behind it. Words therefore take Clavis straight past its door to their search, as whatever is handed to Clavis does
+     (Clavis build 173, her words of 3 December 2026: "it should be wired in to go straight through"): the mark cvwin, which Clavis reads
+     only to leave its door shut in that tab. Opened with no words, Clavis opens as on its own website, at its door until the person
+     turns on its "Open straight to the search from now on". */
+  function webEngAddr(q) { try { return new URL("clavis/index.html" + (q ? "?cvwin=1" : ""), W.location.href).href + engRoute(q); } catch (e) { return ""; } }
   function engShow(q) {
+    /* Build 32: in the web app, Clavis's copy beside Lakay's page, in a new tab of the browser */
+    if (webClavis()) { var wu = webEngAddr(q); if (wu) { try { W.open(wu, "_blank", "noopener"); } catch (e) { } } return; }
     /* Build 31: on iPhone, iPad and the Fire tablet, Clavis's own view over Lakay; where it cannot open (no one at the till), the web */
     if (!hostable() && phone()) { phoneClavis(q).then(function (ok) { if (ok) return; if (q) openUrl(searchUrl(q), {}); else say(T("engNot"), "warn"); }); return; }
     if (!engOk()) { if (q) openUrl(searchUrl(q), {}); else if (hostable()) hello().then(function () { if (engOk()) engShow(""); else say(T("engNot"), "warn"); }); else say(T("engNot"), "warn"); return; }
