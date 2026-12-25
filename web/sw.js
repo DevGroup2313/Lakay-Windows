@@ -6,7 +6,7 @@
    Build 32: Clavis's folder beside Lakay's page (clavis/) is Clavis's own. Clavis's keeper keeps it, in a keep of its own,
    so this one never answers for it, never keeps any of it, and never puts Lakay's page in its place. */
 "use strict";
-var CACHE = "lakay-web-40";
+var CACHE = "lakay-web-41";
 var FILES = ["./", "index.html", "manifest.json", "apple-touch-icon.png", "favicon.ico", "icon-192.png", "icon-512.png", "icon-maskable-192.png", "icon-maskable-512.png"];
 var CLAVIS = new URL("clavis/", self.registration.scope).pathname;
 self.addEventListener("install", function (e) {

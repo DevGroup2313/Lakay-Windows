@@ -1,6 +1,6 @@
 # Lakay for Windows
 
-**Build 40, 25 December 2026.** Lakay is the store's own app: inventory, the register and reports. It works with no connection, and it keeps the store's books sealed on each device. This repository also holds Lakay's source.
+**Build 41, 25 December 2026.** Lakay is the store's own app: inventory, the register and reports. It works with no connection, and it keeps the store's books sealed on each device. This repository also holds Lakay's source.
 
 ## Download
 
@@ -71,6 +71,7 @@ Its address bar and tabs show Lakay's logo in any browser. On an iPhone or iPad,
     node tests/t_build37.js       # the side menu's groups fold, the language list from each flag, the Mac's sites under Lakay's sheets, the Windows 10 drawings, What's new, and Clavis in Lakay's tab on Windows and the Mac with Lakay's side keys alone
     node tests/t_build38.js       # the four plain papers named for gems (Snow Quartz, Grey Agate, Hematite, Onyx) in three languages, by Day and by Night, and Clavis keeping its own side keys on the iPhone, the iPad and the Fire tablet
     node tests/t_build40.js       # a tip on every key (its name and what it does, in three languages, by Day and by Night, after Clavis's pause), and the reminders' snooze and desktop alerts
+    node tests/t_build41.js       # eight languages: the five new word files whole, the first opening in the device's language, every room with no English left, the list of eight seen whole on a desktop and a phone, dates and voices, the terms, What's new, no word cut
     python3 -I tests/t_web_host.py # the browser's desktop half: the route on the web view's own channel, the tab host, Clavis served on this computer, the look at a shown tab
     python3 -I tests/t_window_seal.py # Build 39: the window opens at the size it was left at; on a Mac with macOS 26, the coin as each copy's own icon, whole
     node tests/t_build26_terms.js # Lakay's terms: the sheet after the welcome door, Decline and Back to the welcome door, I agree and a new version, About, Settings, Ownership, the licence as a document, three languages, a phone, night
