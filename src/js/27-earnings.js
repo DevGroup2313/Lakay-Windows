@@ -13,11 +13,9 @@
   function nameOf(id) { var u = B.state().users[id]; return u ? u.name : id; }
   function staff() { return B.people().filter(function (u) { return u.role !== "owner" && u.active !== false; }); }
   function today() { return U.dayKey(); }
-  /* a day as "9 Nov", with the year only when it is not this year's */
-  function dshort(k) {
-    var d = typeof k === "string" ? U.fromDayKey(k) : k, s = E.fmtDate(d, "short"), y = " " + new Date().getFullYear();
-    return s.slice(-y.length) === y ? s.slice(0, -y.length) : s;
-  }
+  /* a day as "9 Nov", with the year only when it is not this year's (Build 43: E.fmtDay, each language's own form; cutting the
+     year off the end left Portuguese with "30 de dez. de") */
+  function dshort(k) { return E.fmtDay(typeof k === "string" ? U.fromDayKey(k) : k); }
   function span(p) { return p.from === p.to ? dshort(p.from) : t("rep.range", { a: dshort(p.from), b: dshort(p.to) }); }
   function dur(min) { return ui.dur(min * 60000); }
   function perHour(c) { return t("ea.perHour", { m: money(c) }); }

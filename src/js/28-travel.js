@@ -11,12 +11,12 @@
 
   /* ---------- small helpers ---------- */
   function today() { return U.dayKey(); }
-  function dshort(k) {
-    var d = typeof k === "string" ? U.fromDayKey(k) : k, s = E.fmtDate(d, "short"), y = " " + new Date().getFullYear();
-    return s.slice(-y.length) === y ? s.slice(0, -y.length) : s;
-  }
-  /* "Fri 20 Nov": the day of the week, cut to three letters, and the day */
-  function dday(k) { var w = E.fmtDate(U.fromDayKey(k), "long").split(" ")[0]; return w.charAt(0).toUpperCase() + w.slice(1, 3) + " " + dshort(k); }
+  /* a day as "9 Nov", with the year only when it is not this year's (Build 43: E.fmtDay, each language's own form) */
+  function dshort(k) { return E.fmtDay(typeof k === "string" ? U.fromDayKey(k) : k); }
+  /* "Fri 20 Nov": the day of the week as the schedule writes it short, and the day. Build 43: the long name cut to three letters
+     gave German "Mit" and "Don" and Dutch "Woe"; the schedule's own short names give "Mi", "Do" and "Wo", and the other six
+     languages read as before (French and Kreyòl without their point, as before). */
+  function dday(k) { var w = t("sch.dow." + U.fromDayKey(k).getDay()).replace(/\.$/, ""); return w.charAt(0).toUpperCase() + w.slice(1) + " " + dshort(k); }
   function route(b) { return b.from + " → " + b.to; }
   function nameOf(id) { var u = B.state().users[id]; return u ? u.name : id; }
   var ERR = { place: "tv.err.place", days: "tv.err.days", pax: "tv.err.pax", amount: "tv.err.amount", over: "tv.err.over", card: "tv.err.card", idnum: "tv.err.idnum",

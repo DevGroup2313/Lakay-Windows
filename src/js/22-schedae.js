@@ -547,7 +547,8 @@
     var a = new Date(ts), b = new Date(now); return a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear() ? "month" : "older";
   }
   function whenText(ts) { ts = +ts || 0; if (!ts) return ""; var d = new Date(ts); return E.fmtDate(d, "long") + ", " + E.fmtTime(d); }
-  function dayOf(ts) { var d = new Date(+ts), s = E.fmtDate(d); return d.getFullYear() === new Date().getFullYear() ? s.replace(/\s\d{4}$/, "") : s; }
+  /* Build 43: E.fmtDay, each language's own form without this year (cutting the year off the end left Portuguese with "de") */
+  function dayOf(ts) { return E.fmtDay(new Date(+ts)); }
   function filtered() { return F.when !== DEF.when || F.which !== DEF.which || F.col !== DEF.col || F.sort !== DEF.sort; }
   function countWords(n, all) { return n === all ? (all === 1 ? t("sn.count1") : t("sn.countN", { n: all })) : t("sn.countOf", { n: n, all: all }); }
   function filters(changed) {

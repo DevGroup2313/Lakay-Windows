@@ -181,17 +181,18 @@ const hasWord = (text, w) => new RegExp("(^|[^\\p{L}])" + w.replace(/[.*+?^${}()
   p = await ctx.newPage(); errors = []; p.on("pageerror", e => errors.push(e.message));
   await p.goto(PAGE); await p.waitForSelector("#introEnter", { timeout: 20000 });
   const fs = require("fs"), rd = f => fs.readFileSync(path.join(ROOT, f), "utf8");
-  const NW = await p.evaluate(() => ({ first: E.news[0][0], three: E.news[0][1], build: E.BUILD.number }));
+  const NW = await p.evaluate(() => { const c = E.news.find(x => x[0] === "42"); return { first: E.news[0][0], has: !!c, three: c ? c[1] : [], build: E.BUILD.number }; });
   const SRC = JSON.parse(rd("src/lang/source.json")), info = JSON.parse(rd("build.json"));
   const five = ["es", "pt", "it", "nl", "de"].map(l => [l, JSON.parse(rd("src/lang/" + l + ".json"))["news.42"]]);
   const DASH = /[\u2012\u2013\u2014\u2015]| - /;
-  ok(NW.first === "42" && Number(info.build) === 42 && Number(NW.build) === 42, "Build 42, and What's new's first card is Build 42's");
+  /* Build 43: Build 42's card is found by its number; the first card is the newest build's */
+  ok(NW.has && Number(info.build) >= 42 && Number(NW.build) === Number(info.build) && NW.first === String(info.build), "Build " + info.build + ", What's new's first card is its own, and Build 42's card is there");
   ok(SRC["news.42"] === NW.three[0] && NW.three.every(x => x && x.length > 200) && five.every(([l, x]) => x && x.length > 200 && x !== NW.three[0]) && ![...NW.three, ...five.map(x => x[1])].some(x => DASH.test(x)),
     "its card in English, French and Kreyòl, and in the five from their files, whose English source is today's; no dashes");
   const heads = [];
   for (const l of ALL) {
     await p.evaluate(l => { E.setLang(l); }, l);
-    heads.push(await p.evaluate(() => { const x = E.news[0][1], i = ["en", "fr", "ht"].indexOf(E.lang); const s = i >= 0 ? x[i] : E.dict[E.lang]["news.42"]; return s.split(/(?<=[.!?])\s/)[0]; }));
+    heads.push(await p.evaluate(() => { const x = E.news.find(c => c[0] === "42")[1], i = ["en", "fr", "ht"].indexOf(E.lang); const s = i >= 0 ? x[i] : E.dict[E.lang]["news.42"]; return s.split(/(?<=[.!?])\s/)[0]; }));
   }
   ok(heads.length === 8 && new Set(heads).size === 8, "a headline of its own in each language: " + heads.join(" | "));
   allErrors.push(...errors); await ctx.close();

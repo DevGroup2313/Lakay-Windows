@@ -2564,11 +2564,34 @@
     ["web.cur.USD", "US dollar", "dollar américain", "dola ameriken"], ["web.cur.CAD", "Canadian dollar", "dollar canadien", "dola kanadyen"],
     ["web.cur.EUR", "euro", "euro", "ewo"], ["web.cur.HTG", "Haitian gourde", "gourde haïtienne", "goud ayisyen"]);
 
+  /* Build 43: Portuguese and Italian write a preposition and the article after it as one word: "em o site" is "no site", "su il
+     sito" is "sul sito". Where a word put into a line (a website, a name, a reason) begins with an article in small letters, the
+     preposition just before the blank takes its joined form, as each language writes it; a name with a capital, such as
+     "O Boticário", is left as written, and "em um" stays, as Brazil writes it. Only a line in the language itself is joined, never
+     the English a missing line falls back to. The blanks are filled in one pass, so braces typed in a word are never filled. */
+  var JOIN = {
+    pt: { em: { o: "no", a: "na", os: "nos", as: "nas" }, de: { o: "do", a: "da", os: "dos", as: "das" },
+      por: { o: "pelo", a: "pela", os: "pelos", as: "pelas" }, a: { o: "ao", a: "à", os: "aos", as: "às" } },
+    it: { su: { il: "sul", lo: "sullo", la: "sulla", i: "sui", gli: "sugli", le: "sulle", "l'": "sull'" },
+      di: { il: "del", lo: "dello", la: "della", i: "dei", gli: "degli", le: "delle", "l'": "dell'" },
+      a: { il: "al", lo: "allo", la: "alla", i: "ai", gli: "agli", le: "alle", "l'": "all'" },
+      da: { il: "dal", lo: "dallo", la: "dalla", i: "dai", gli: "dagli", le: "dalle", "l'": "dall'" },
+      "in": { il: "nel", lo: "nello", la: "nella", i: "nei", gli: "negli", le: "nelle", "l'": "nell'" } } };
+  function fill(s, vars, J) {
+    return s.replace(/(?:(^|[\s(«“„‘"])([A-Za-zÀ-ÿ]+) )?\{(\w+)\}/g, function (m, pre, w, k) {
+      if (vars[k] === undefined) return m;
+      var v = String(vars[k]), head = w ? (pre || "") + w + " " : "";
+      var row = J && w && J[w.toLowerCase()], a = row && /^(?:(l')|([a-z]+) )/.exec(v), j = a && row[a[1] || a[2]];
+      if (!j) return head + v;
+      if (w.charAt(0) !== w.charAt(0).toLowerCase()) j = j.charAt(0).toUpperCase() + j.slice(1);
+      return (pre || "") + j + (a[1] ? "" : " ") + v.slice(a[0].length);
+    });
+  }
   E.t = function (key, vars) {
-    var c = E.custom && E.custom.words && E.custom.words[E.lang], s = c && typeof c[key] === "string" && c[key] ? c[key] : DICT[E.lang][key];
+    var c = E.custom && E.custom.words && E.custom.words[E.lang], s = c && typeof c[key] === "string" && c[key] ? c[key] : DICT[E.lang][key], own = s !== undefined;
     if (s === undefined) s = DICT.en[key];
     if (s === undefined) { E.missing[key] = 1; return key; }
-    if (vars) s = s.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] !== undefined ? String(vars[k]) : m; });
+    if (vars) s = fill(s, vars, own ? JOIN[E.lang] : null);
     return s;
   };
   E.has = function (key) { return DICT.en[key] !== undefined; };
@@ -2599,9 +2622,11 @@
     it: ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"],
     nl: ["jan.", "feb.", "mrt.", "apr.", "mei", "jun.", "jul.", "aug.", "sep.", "okt.", "nov.", "dec."],
     de: ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."] };
+  /* the long form, the short form, and (Build 43) the short form without its year */
   var FORM = {
-    es: ["{W}, {D} de {M} de {Y}", "{D} {M} {Y}"], pt: ["{W}, {D} de {M} de {Y}", "{D} de {M} de {Y}"],
-    it: ["{W} {D} {M} {Y}", "{D} {M} {Y}"], nl: ["{W} {D} {M} {Y}", "{D} {M} {Y}"], de: ["{W}, {D}. {M} {Y}", "{D}. {M} {Y}"] };
+    es: ["{W}, {D} de {M} de {Y}", "{D} {M} {Y}", "{D} {M}"], pt: ["{W}, {D} de {M} de {Y}", "{D} de {M} de {Y}", "{D} de {M}"],
+    it: ["{W} {D} {M} {Y}", "{D} {M} {Y}", "{D} {M}"], nl: ["{W} {D} {M} {Y}", "{D} {M} {Y}", "{D} {M}"],
+    de: ["{W}, {D}. {M} {Y}", "{D}. {M} {Y}", "{D}. {M}"] };
   var DAYS = {
     en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
     fr: ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"],
@@ -2615,12 +2640,15 @@
     var l = MONTHS[E.lang] ? E.lang : "en", m = MONTHS[l][d.getMonth()];
     if (FORM[l]) {
       var long = style === "long";
-      return FORM[l][long ? 0 : 1].replace("{W}", DAYS[l][d.getDay()]).replace("{D}", String(d.getDate()))
+      return FORM[l][long ? 0 : style === "day" ? 2 : 1].replace("{W}", DAYS[l][d.getDay()]).replace("{D}", String(d.getDate()))
         .replace("{M}", long ? m : SHORT[l][d.getMonth()]).replace("{Y}", String(d.getFullYear()));
     }
     if (style === "long") return (l === "en" ? DAYS.en[d.getDay()] + " " : DAYS[l][d.getDay()] + " ") + d.getDate() + " " + m + " " + d.getFullYear();
-    return d.getDate() + " " + (m.length > 4 ? m.slice(0, 3) + (l === "en" ? "" : ".") : m) + " " + d.getFullYear();
+    return d.getDate() + " " + (m.length > 4 ? m.slice(0, 3) + (l === "en" ? "" : ".") : m) + (style === "day" ? "" : " " + d.getFullYear());
   };
+  /* Build 43: a day as "9 Nov", with its year only when it is not this year's, in each language's own form. Cutting the year
+     off the end of the short form, as the travel cards, Earnings and the notes' days did, left Portuguese with "30 de dez. de". */
+  E.fmtDay = function (d) { return E.fmtDate(d, d.getFullYear() === new Date().getFullYear() ? "day" : "short"); };
   E.fmtTime = function (d, h24) {
     var hh = d.getHours(), mm = (d.getMinutes() < 10 ? "0" : "") + d.getMinutes();
     if (h24 || E.lang !== "en") return (hh < 10 ? "0" : "") + hh + ":" + mm;
