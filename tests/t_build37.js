@@ -224,7 +224,7 @@ const PROGRAMS = [
   const kt = await key(tp, "tgLang");
   ok(!!kt && kt.title === "Language: English" && kt.flag && await tp.evaluate(() => !!document.querySelector("#termsGate .tg #tgLang")), "the terms' sheet has the flag, at its top corner");
   await tp.click("#tgLang"); await wait(tp, 450); L = await list(tp);
-  ok(!L.hidden && L.rows.length === 3 && L.box.y >= 0 && L.box.y + L.box.h <= 800, "pressed, the same list opens over the sheet");
+  ok(!L.hidden && L.rows.length === 8 && L.box.y >= 0 && L.box.y + L.box.h <= 800, "pressed, the same list (eight rows since Build 41) opens over the sheet, wholly in the window");
   await tp.keyboard.press("Escape"); await shut(tp);
   ok(await tp.evaluate(() => document.activeElement.id) === "tgLang" && !!(await tp.$("#termsGate .tg")), "Escape closes the list and leaves the sheet as it was");
   await tp.click("#tgLang"); await wait(tp, 400); await tp.keyboard.press("k"); await tp.keyboard.press("Enter"); await wait(tp, 1000);
