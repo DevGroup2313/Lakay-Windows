@@ -110,3 +110,15 @@ html.lk-emoji-pics .rail-btn > span > img.lk-emo { display: block; width: 1em; h
 .rail-btn > span > .calc-glyph { display: block; width: 1em; height: 1em; filter: drop-shadow(0 1px 1px rgba(34, 28, 60, .18)); }
 .calc-title { display: inline-flex; align-items: center; gap: 6px; }
 .calc-title .calc-glyph { flex: none; }
+/* Build 40 (parity item D6, Clavis's bell): the snooze keys under a reminder that waits, and the desktop alerts at the foot of the
+   reminders; the keys are Lakay's own small keys, so they turn with the night as every key does */
+.rp-snooze { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+.rp-snooze .rp-snz { min-height: 24px; padding: 2px 9px; font-size: .72rem; }
+.desk-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-top: 4px; padding: 10px 12px; border-radius: 11px;
+  background: rgba(var(--pri-rgb), .05); border: 1px solid var(--line); }
+.desk-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.desk-text b { font-size: .86rem; color: var(--ink); }
+.desk-text p { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
+.desk-text .desk-how { color: var(--ink-2); }
+.desk-text .desk-no { color: var(--danger); }
+.desk-row .seg { flex: none; margin-top: 1px; }

@@ -4,7 +4,9 @@ are stood in for here. GitHub's Windows and Mac computers only open the real pro
 .github/workflows/windows.yml); a real site in a real tab is still to be tried there. Build 30: Clavis's bridge, lent to Clavis's
 tab alone (section 7; tests/t_build30.js tries its script on Clavis's own page). Build 35: a hand on a shown tab is use of Lakay
 (section 8): the look with stand-ins on every computer; on Windows (GitHub's Windows computer runs this test before it builds the
-program) the computer's own count of its last use, and whether a window of this program is in front, are read for real.
+program) the computer's own count of its last use, and whether a window of this program is in front, are read for real. Build 40:
+the reminders' desktop alerts (section 9), with stand-ins for the Mac's Dock and Windows's forms on every computer, and on Windows,
+Windows's own notice and taskbar for real (release/workflows/mac.yml tries the Mac's own Dock before it builds the app).
     python3 -I tests/t_web_host.py"""
 import hashlib, http.client, json, os, re, shutil, subprocess, sys, tempfile, threading, time, types, urllib.parse
 sys.dont_write_bytecode = True
@@ -440,6 +442,109 @@ if sys.platform in ("win32", "darwin"):
             print("NOTE no window could be made here (%s); that reading was not tried" % e)
 else:
     ok(real is None, "a computer that is neither Windows nor a Mac (%s): nothing is read, and no look begins" % sys.platform)
+
+
+print("9. Build 40: the reminders' desktop alerts (the owner's answer, 25 December 2026: \"All of D2 to D7\")")
+# The page asks (36-desk-alerts.js); here the program's half is tried with stand-ins for the Mac's AppKit and Windows's forms on every
+# computer, and on GitHub's Windows computer, where this test runs before the program is built, with Windows's own notice and taskbar.
+ok(LW.OPS.get("alert") is LW.op_alert, "the page's call \"alert\" is one the route takes")
+SECRET9 = "Pay the rice supplier"
+real_platform = LW._platform
+
+
+class Tile:
+    def __init__(self): self.badges = []
+    def setBadgeLabel_(self, s): self.badges.append(s)
+class MacApp:
+    def __init__(self): self.tile, self.active, self.hops = Tile(), True, []
+    def dockTile(self): return self.tile
+    def isActive(self): return self.active
+    def requestUserAttention_(self, k): self.hops.append(k)
+mac_app = MacApp()
+later = []
+appkit = types.ModuleType("AppKit"); appkit.NSApplication = types.SimpleNamespace(sharedApplication=lambda: mac_app)
+pyobjc = types.ModuleType("PyObjCTools"); helper = types.ModuleType("PyObjCTools.AppHelper"); helper.callAfter = lambda f: later.append(f); pyobjc.AppHelper = helper
+saved9 = {k: sys.modules.get(k) for k in ("AppKit", "PyObjCTools", "PyObjCTools.AppHelper")}
+sys.modules.update({"AppKit": appkit, "PyObjCTools": pyobjc, "PyObjCTools.AppHelper": helper})
+LW._platform = lambda: "darwin"
+def mac(o):
+    later.clear(); r = LW.op_alert(o)
+    for f in later: f()   # the Mac's main thread, where AppKit is used
+    return r
+ok(mac({"n": 3, "due": False, "say": False, "title": "Lakay", "body": ""}) is True and mac_app.tile.badges[-1] == "3" and not mac_app.hops and len(later) == 1,
+   "the Mac: 3 reminders wait: the number 3 on Lakay's icon in the Dock, set on the Mac's main thread, and no hop")
+mac_app.active = False
+ok(mac({"n": 3, "due": True}) is True and mac_app.hops == [LW.NSInformationalRequest] and LW.NSInformationalRequest == 10,
+   "a reminder comes due with another program in front: the icon hops once (an informational request, not the critical one that hops until answered)")
+mac_app.active = True; mac_app.hops.clear()
+ok(mac({"n": 3, "due": True}) is True and not mac_app.hops, "with Lakay in front: no hop (Lakay's own ring and toast say it)")
+ok(mac({"n": 0}) is True and mac_app.tile.badges[-1] == "", "none waiting, or the books locked: the number is taken away")
+ok(mac({"n": 5000}) is True and mac_app.tile.badges[-1] == "999" and mac({"n": "x"}) is True and mac_app.tile.badges[-1] == "" and mac(None) is True and mac_app.tile.badges[-1] == "",
+   "a count that cannot be is kept within 0 and 999, and anything else is none")
+ok(mac({"n": 2, "say": True, "body": SECRET9}) is True and all(SECRET9 not in str(b) for b in mac_app.tile.badges), "the Mac shows no words at all, whatever is sent")
+logged.clear()
+appkit.NSApplication = types.SimpleNamespace(sharedApplication=lambda: (_ for _ in ()).throw(RuntimeError("no Dock")))
+ok(mac({"n": 1}) is True and sum("Dock" in t for t in logged) == 1, "a Mac that will not answer: noted in the program's log, and nothing breaks")
+appkit.NSApplication = types.SimpleNamespace(sharedApplication=lambda: mac_app)
+
+
+class Handle:
+    def ToInt64(self): return 4242
+class Form:
+    def __init__(self): self.calls, self.Handle, self.Icon = [], Handle(), "form icon"
+    def BeginInvoke(self, a): self.calls.append(a); a()
+seen9 = {"notice": [], "flash": []}
+real_notice, real_flash = LW.win_notice, LW.win_flash
+LW.win_notice = lambda form, title, body: seen9["notice"].append((title, body))
+LW.win_flash = lambda form: seen9["flash"].append(form)
+system = types.ModuleType("System"); system.Action = lambda f: f
+saved9["System"] = sys.modules.get("System"); sys.modules["System"] = system
+LW._platform = lambda: "win32"
+form9 = Form(); w9 = Win(); w9.native = form9; LW.attach(w9)
+front9 = [False]
+LW._ALERT["front"] = lambda: front9[0]
+ok(LW.op_alert({"n": 0, "due": False, "say": True, "title": "Lakay", "body": "2 reminders wait."}) is True and seen9["notice"] == [("Lakay", "2 reminders wait.")] and not seen9["flash"]
+   and len(form9.calls) == 1, "Windows: the summary is a notice from Lakay at the corner of the screen, made on the window's own thread, and the taskbar is not lit")
+ok(LW.op_alert({"due": True, "say": True, "body": "A reminder is due."}) is True and seen9["notice"][-1] == ("Lakay", "A reminder is due.") and seen9["flash"] == [form9],
+   "a reminder comes due with another program in front: the notice, and Lakay's key on the taskbar lit")
+seen9["notice"].clear(); seen9["flash"].clear(); front9[0] = True
+ok(LW.op_alert({"due": True, "say": False, "body": ""}) is True and not seen9["notice"] and not seen9["flash"], "with Lakay in front: neither")
+ok(LW.op_alert({"say": False, "body": SECRET9}) is True and not seen9["notice"], "words sent with no notice asked for are never shown")
+ok(LW.op_alert({"say": True, "title": "  Lakay\n\n<b>", "body": "x" * 500}) is True and seen9["notice"][-1] == ("Lakay <b>", "x" * 160),
+   "a notice's words are one line each, cut to 60 and 160 characters (Windows shows them as plain words)")
+LW._S["window"] = None
+ok(LW.op_alert({"say": True, "body": "One reminder waits."}) is False, "no window of Lakay's: nothing is shown")
+LW.attach(w9)
+LW._platform = lambda: "linux"
+ok(LW.op_alert({"n": 1, "say": True, "body": "One reminder waits."}) is False, "a computer that is neither (the page offers nothing there): nothing is done")
+LW.win_notice, LW.win_flash, LW._platform = real_notice, real_flash, real_platform
+for k, v in saved9.items():
+    if v is None:
+        sys.modules.pop(k, None)
+    else:
+        sys.modules[k] = v
+LW._ALERT["front"] = None
+src9 = open(os.path.join(DESK, "lakay_web.py"), encoding="utf-8").read()
+ok("ShowBalloonTip(10000, title, body," in src9 and "FLASHW_TRAY | FLASHW_TIMERNOFG" in src9 and "setBadgeLabel_" in src9,
+   "the program's own calls are the ones named: Windows's notice and taskbar, the Mac's Dock")
+
+if sys.platform == "win32":
+    # Windows's own notice and taskbar, for real, on a hidden window of this test's own (GitHub's Windows computer)
+    try:
+        import clr
+        clr.AddReference("System.Windows.Forms"); clr.AddReference("System.Drawing")
+        from System.Windows.Forms import Form as WinForm, Application
+        f9 = WinForm(); f9.ShowInTaskbar = True; f9.Opacity = 0.0; f9.Show(); Application.DoEvents()
+        ni9 = LW.win_notice(f9, "Lakay", "This is Lakay's test notice.")
+        Application.DoEvents()
+        ok(ni9 is not None and bool(ni9.Visible) and ni9.Text == "Lakay" and ni9.Icon is not None,
+           "Windows: Lakay's notice is shown, with Lakay's name and its icon, at the corner of the screen")
+        ok(LW.win_notice(f9, "Lakay", "And a second one.") is ni9, "a second notice uses the same small icon (no icons are left behind)")
+        ok(LW.win_flash(f9) is True, "Windows: the taskbar's key is told to light up until the window comes in front (FlashWindowEx)")
+        ni9.Visible = False; ni9.Dispose(); LW._ALERT["icon"] = None
+        f9.Close(); Application.DoEvents()
+    except Exception as e:
+        ok(False, "Windows's own notice and taskbar could not be tried: %s" % e)
 
 print("\n%d passed, %d failed" % (passed, failed))
 sys.exit(1 if failed else 0)

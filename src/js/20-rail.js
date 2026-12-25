@@ -89,6 +89,7 @@
     if (n && !dot) a.appendChild(h("span.cnt", { "aria-hidden": "true" })); else if (!n && dot) dot.remove();
     a.setAttribute("aria-label", t("top.alerts") + (n ? " (" + n + ")" : ""));
     a.classList.toggle("ringing", pad().reminders.some(function (r) { return !r.done && new Date(r.at).getTime() <= now; }));
+    if (E.deskAlerts) E.deskAlerts.count(R.dueCount());   /* Build 40: the Mac's number on Lakay's icon in the Dock, kept in step */
   };
   R.press = function (k, b) {
     if (k === "calc") { closePop(); return calc.toggle(); }
@@ -123,14 +124,25 @@
     var text = h("input#remText", { type: "text", maxlength: "160", placeholder: t("rem.what"), autocomplete: "off" });
     var d = new Date(Date.now() + 3600000); d.setMinutes(0, 0, 0);
     var at = h("input#remWhen", { type: "datetime-local", value: d.getFullYear() + "-" + U.pad2(d.getMonth() + 1) + "-" + U.pad2(d.getDate()) + "T" + U.pad2(d.getHours()) + ":00" });
-    var list = h("ul.rp-list");
+    var list = h("ul.rp-list"), tonight = new Date(); tonight.setHours(23, 59, 59, 999);
+    /* Build 40 (parity item D6, Clavis's bell): a reminder that waits by tonight, as the Alerts key's dot counts them, can be put off
+       for three days or a week, from its own time or from now, whichever is later; it rings again then */
+    function snooze(r, days, key) {
+      return h("button.key.sm.rp-snz", { type: "button", "data-days": String(days), onclick: function () {
+        var q = pad(), to = null;
+        q.reminders.forEach(function (x) { if (x.id === r.id) { to = new Date(Math.max(Date.parse(x.at) || 0, Date.now()) + days * 864e5); x.at = to.toISOString(); x.rung = false; } });
+        if (!to) return;
+        save(q, "reminder.snoozed").then(function () { snd("soft"); ui.toast(t("rem.snoozed", { t: when(to.toISOString()) })); again(); });
+      } }, t(key));
+    }
     p.reminders.slice().sort(function (a, b) { return a.at < b.at ? -1 : 1; }).forEach(function (r) {
-      var late = !r.done && new Date(r.at).getTime() <= Date.now();
+      var late = !r.done && new Date(r.at).getTime() <= Date.now(), waits = !r.done && new Date(r.at).getTime() <= tonight.getTime();
       list.appendChild(h("li" + (r.done ? ".done" : "") + (late ? ".late" : ""), null, [
         h("button.rp-check", { type: "button", "aria-pressed": String(!!r.done), title: t("rem.done"), "aria-label": t("rem.done"), onclick: function () {
           var q = pad(); q.reminders.forEach(function (x) { if (x.id === r.id) x.done = !x.done; }); save(q, "reminder.done").then(again);
         } }, r.done ? "✓" : ""),
-        h("div.rp-text", null, [h("span", null, r.text), h("small", null, when(r.at))]),
+        h("div.rp-text", null, [h("span", null, r.text), h("small", null, when(r.at)),
+          waits ? h("div.rp-snooze", null, [snooze(r, 3, "rem.snooze3"), snooze(r, 7, "rem.snooze7")]) : null]),
         h("button.rp-del", { type: "button", title: t("delete"), "aria-label": t("delete"), onclick: function () {
           var q = pad(); q.reminders = q.reminders.filter(function (x) { return x.id !== r.id; }); save(q, "reminder.deleted").then(again);
         } }, "×")]));
@@ -142,6 +154,7 @@
       save(q, "reminder.added").then(function () { snd("sale"); again(); });
     } }, [text, h("div.rp-row", null, [at, h("button.key.primary.sm", { type: "submit" }, t("rem.add"))])]);
     box.appendChild(head("🔔", "rail.bell")); box.appendChild(list); box.appendChild(form);
+    var desk = E.deskAlerts && E.deskAlerts.row(again); if (desk) box.appendChild(desk);   /* Build 40: the desktop alerts (36-desk-alerts.js) */
   }
   R.reminders = bellPanel;
   /* reminders ring when they come due */
@@ -149,7 +162,7 @@
     if (!B.isOpen) return;
     var p = pad(), now = Date.now(), rang = false;
     p.reminders.forEach(function (r) { if (!r.done && !r.rung && new Date(r.at).getTime() <= now) { r.rung = true; rang = true; ui.toast("🔔 " + r.text, "good"); } });
-    if (rang) { snd("welcome"); save(p, "reminder.rang"); } else R.badges();
+    if (rang) { snd("welcome"); save(p, "reminder.rang"); if (E.deskAlerts) E.deskAlerts.due(); } else R.badges();
   }, 20000);
 
   /* 🛒 a new sale: straight to the register, ready to scan */

@@ -194,6 +194,25 @@
     ["low.none", "Nothing is low. Well stocked.", "Rien n'est bas. Bien approvisionné.", "Anyen pa ba. Stòk la bon."], ["low.receive", "Receive", "Recevoir", "Resevwa"],
     ["low.receiveTip", "Receive a delivery of this item", "Recevoir une livraison de cet article", "Resevwa yon livrezon atik sa a"], ["low.all", "All of Inventory", "Tout l'inventaire", "Tout envantè a"],
     ["rem.what", "What to remember", "Ce qu'il faut retenir", "Sa pou sonje"], ["rem.add", "Add", "Ajouter", "Ajoute"], ["rem.none", "No reminders yet.", "Aucun rappel pour l'instant.", "Poko gen rapèl."], ["rem.done", "Done", "Fait", "Fini"],
+    /* Build 40, at the owner's answer "All of D2 to D7" (25 December 2026): the reminders' snooze and the desktop alerts, as Clavis's bell has them */
+    ["rem.snooze3", "Snooze 3 days", "Reporter de 3 jours", "Ranvwaye 3 jou"], ["rem.snooze7", "Snooze 1 week", "Reporter d'une semaine", "Ranvwaye 1 semèn"],
+    ["rem.snoozed", "Reminder moved: {t}.", "Rappel reporté : {t}.", "Rapèl la ranvwaye: {t}."],
+    ["desk.h", "Desktop alerts", "Alertes du bureau", "Alèt sou òdinatè a"],
+    ["desk.b", "When a reminder comes due, the computer tells you even with Lakay behind other windows, and once as you sign in if reminders wait. It says how many, never what a reminder says.",
+      "Quand un rappel arrive à échéance, l'ordinateur vous prévient même si Lakay est derrière d'autres fenêtres, et une fois à l'ouverture si des rappels attendent. Il dit combien, jamais ce que dit un rappel.",
+      "Lè yon rapèl rive, òdinatè a avèti w menm si Lakay dèyè lòt fenèt, epi yon fwa lè w antre si gen rapèl k ap tann. Li di konbyen, li pa janm di sa yon rapèl di."],
+    ["desk.mac", "On this Mac: the number shows on Lakay's icon in the Dock, and the icon hops once when a reminder comes due.",
+      "Sur ce Mac : le nombre s'affiche sur l'icône de Lakay dans le Dock, et l'icône sautille une fois quand un rappel arrive à échéance.",
+      "Sou Mac sa a: kantite a parèt sou ikòn Lakay nan Dock la, epi ikòn nan sote yon fwa lè yon rapèl rive."],
+    ["desk.win", "On this computer: a notice from Lakay at the corner of the screen, and Lakay's key on the taskbar lights up until you bring Lakay in front.",
+      "Sur cet ordinateur : un avis de Lakay dans le coin de l'écran, et la touche de Lakay dans la barre des tâches s'allume jusqu'à ce que vous rameniez Lakay devant.",
+      "Sou òdinatè sa a: yon avi Lakay nan kwen ekran an, epi bouton Lakay sou ba travay la limen jiskaske w mete Lakay devan."],
+    ["desk.web", "Your browser shows the notice. It asks you once whether Lakay may.", "Votre navigateur affiche l'avis. Il vous demande une fois si Lakay le peut.", "Navigatè w la montre avi a. Li mande w yon fwa si Lakay gen dwa."],
+    ["desk.refused", "Your browser said no. You can allow Lakay's notices in the browser's settings, then turn this on again.",
+      "Votre navigateur a refusé. Vous pouvez autoriser les avis de Lakay dans ses réglages, puis activer ceci de nouveau.",
+      "Navigatè a di non. Ou ka pèmèt avi Lakay yo nan reglaj navigatè a, epi limen sa a ankò."],
+    ["desk.due", "A reminder is due.", "Un rappel arrive à échéance.", "Gen yon rapèl ki rive."], ["desk.wait1", "One reminder waits.", "Un rappel attend.", "Yon rapèl ap tann."],
+    ["desk.waitN", "{n} reminders wait.", "{n} rappels attendent.", "{n} rapèl ap tann."],
     
     
     

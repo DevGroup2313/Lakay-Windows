@@ -113,6 +113,10 @@
   function call(name) { var args = [].slice.call(arguments, 1); return post(name, args).then(null, function () { return null; }); }
   /* Lakay's desktop program answers the clipboard's mailbox a few times a second (window.__lakayDesk): only there are tabs asked for */
   function hostable() { return !!channel() && !!W.__lakayDesk; }
+  /* Build 40: the reminders' desktop alerts (36-desk-alerts.js) reach the program on this same route; on the iPhone, the iPad and the
+     Fire tablet (the app's own views over Lakay) they are not offered */
+  WB.call = call; WB.channel = channel; WB.hostable = hostable;
+  WB.inShell = function () { return !!(phone() || views()); };
   /* on iPhone, iPad and the Fire tablet: the shell's own browser view over Lakay, one page at a time (as Clavis's on phones) */
   function viewer() {
     try { if (W.webkit && W.webkit.messageHandlers && W.webkit.messageHandlers.lakayBrowse) return function (u, priv) { W.webkit.messageHandlers.lakayBrowse.postMessage(JSON.stringify({ url: u, night: night(), lang: E.lang, private: !!priv })); return true; }; } catch (e) { }
