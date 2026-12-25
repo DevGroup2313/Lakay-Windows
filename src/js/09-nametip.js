@@ -6,11 +6,16 @@
    and for a moment when a swatch is touched. It takes the place of the browser's own small tooltip, which it keeps aside
    while it shows and gives back after.
    A key gives its name by data-tip-name (with data-tip-day and data-tip-night), or by its title or its aria-label: a
-   title such as "Day or night: the lamp of the whole store" shows "Day or night" with the rest on a second line. */
+   title such as "Day or night: the lamp of the whole store" shows "Day or night" with the rest on a second line.
+   Build 40 (parity item D7, after Clavis's tips): a key with words of its own has a tip too, in the same card: its name, and
+   what it does on the second line (09-keytips.js). It comes after a short pause under the pointer (450 ms, as Clavis's), so
+   that a pointer passing over the keys raises nothing, and goes at once when the pointer leaves, a key is pressed or typed,
+   the page scrolls or the window changes size. A key with no words still shows its name at once, as since Build 24. */
 "use strict";
 (function () {
-  var doc = document, tip = null, cur = null, touchWait = null;
-  var KEYS = '[data-tip-name],button,[role="button"],a.key,summary';
+  var doc = document, tip = null, cur = null, touchWait = null, wait = null, pending = null;
+  var KEYS = '[data-tip-name],button,[role="button"],a.key,summary,[role="tab"]';
+  var PAUSE = 450;   /* Clavis's pause before a key with words shows its tip */
   function night() { return doc.documentElement.getAttribute("data-theme") === "night"; }
 
   /* ---------- colours: the surface beneath a key, as the eye sees it ---------- */
@@ -68,23 +73,37 @@
     else if (text.length > 48) { var dot = text.indexOf(". "); if (dot > 0 && dot < 60) { line = text.slice(dot + 2); text = text.slice(0, dot); } }
     return { title: text, line: line, note: note };
   }
+  /* a key's tip: its name at once when it shows no words (Build 24), or its name and what it does after the pause (Build 40) */
+  function tipFor(el) {
+    var n = nameOf(el); if (n) { n.now = true; return n; }
+    var k = null; try { k = E.keyTips ? E.keyTips.tipOf(el) : null; } catch (e) { k = null; }
+    if (k) { k.now = false; return k; }
+    return null;
+  }
   function keyAt(target) {
     try {
       if (!target || !target.closest) return null;
       if (target.closest("[data-no-tip],#name-tip,.fab")) return null;
       var el = target.closest(KEYS);
-      return el && nameOf(el) ? el : null;
+      return el && tipFor(el) ? el : null;
     } catch (e) { return null; }
   }
 
   /* ---------- showing and hiding ---------- */
   function giveBack(el) { try { if (el && el.__tipTitle != null) { if (!el.hasAttribute("title")) el.setAttribute("title", el.__tipTitle); el.__tipTitle = null; } } catch (e) { } }
-  function hide() { if (tip) { tip.classList.remove("show"); tip.style.display = "none"; } giveBack(cur); cur = null; }
+  function hide() { clearTimeout(wait); wait = null; pending = null; if (tip) { tip.classList.remove("show"); tip.style.display = "none"; } giveBack(cur); cur = null; }
+  /* a key with words: its tip after the pause, if the pointer or the focus is still on it */
+  function later(el) {
+    clearTimeout(wait); pending = el;
+    wait = setTimeout(function () { wait = null; pending = null; if (el.isConnected && doc.contains(el)) show(el); }, PAUSE);
+  }
+  function offer(el) { var n = tipFor(el); if (!n) return; if (cur && cur !== el) hide(); if (n.now) { clearTimeout(wait); pending = null; show(el); } else later(el); }
   function show(el) {
-    var n = nameOf(el); if (!n) return;
+    var n = tipFor(el); if (!n) return;
     if (cur && cur !== el) giveBack(cur);
     if (el.hasAttribute("title")) { el.__tipTitle = el.getAttribute("title"); el.removeAttribute("title"); }
-    if (!el.hasAttribute("aria-label")) { try { el.setAttribute("aria-label", n.title + (n.line ? ", " + n.line : "")); } catch (e) { } }
+    /* a key with no words is given its name for those who hear the page; a key with words is already called by them */
+    if (n.now && !el.hasAttribute("aria-label")) { try { el.setAttribute("aria-label", n.title + (n.line ? ", " + n.line : "")); } catch (e) { } }
     if (!tip || !doc.contains(tip)) {
       tip = doc.getElementById("name-tip") || doc.createElement("div");
       tip.id = "name-tip"; tip.setAttribute("role", "tooltip"); tip.setAttribute("aria-hidden", "true");
@@ -112,22 +131,28 @@
     if (e.pointerType === "touch") return;
     if (cur && !doc.contains(cur)) hide();
     var k = keyAt(e.target);
-    if (k) { if (k !== cur) show(k); } else if (cur) hide();
+    if (k) { if (k !== cur && k !== pending) offer(k); } else if (cur || pending) hide();
   }, true);
   doc.addEventListener("focusin", function (e) {
     try { if (!e.target.matches(":focus-visible")) return; } catch (x) { }
-    var k = keyAt(e.target); if (k) show(k); else if (cur) hide();
+    var k = keyAt(e.target); if (k) offer(k); else if (cur || pending) hide();
   }, true);
-  doc.addEventListener("focusout", function () { if (cur) hide(); }, true);
+  doc.addEventListener("focusout", function () { if (cur || pending) hide(); }, true);
   doc.addEventListener("pointerdown", function (e) {
     var k = keyAt(e.target);
     if (k && e.pointerType === "touch" && k.hasAttribute("data-tip-name")) { show(k); clearTimeout(touchWait); touchWait = setTimeout(hide, 1600); }
-    else if (cur) hide();
+    else if (cur || pending) hide();
   }, true);
-  doc.addEventListener("pointerout", function (e) { if (!e.relatedTarget && cur) hide(); }, true);
+  doc.addEventListener("pointerout", function (e) { if (!e.relatedTarget && (cur || pending)) hide(); }, true);
   doc.addEventListener("click", function () { setTimeout(function () { if (cur && !doc.contains(cur)) hide(); }, 0); }, true);
-  doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && cur) hide(); }, true);
-  doc.addEventListener("scroll", function () { if (cur) hide(); }, true);
-  try { window.addEventListener("blur", function () { if (cur) hide(); }); } catch (e) { }
-  E.nameTip = { show: show, hide: hide, nameOf: function (el) { var n = nameOf(el); return n ? n.title : ""; } };
+  /* Escape puts any tip away; typing puts away a key's tip with words (Clavis's rule), and Tab brings the next key's */
+  doc.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { if (cur || pending) hide(); return; }
+    if (/^(Shift|Control|Alt|Meta|Tab|CapsLock)$/.test(e.key)) return;
+    if (pending || (cur && !(tipFor(cur) || {}).now)) hide();
+  }, true);
+  doc.addEventListener("scroll", function () { if (cur || pending) hide(); }, true);
+  doc.addEventListener("wheel", function () { if (cur || pending) hide(); }, { capture: true, passive: true });
+  try { window.addEventListener("blur", function () { if (cur || pending) hide(); }); window.addEventListener("resize", function () { if (cur || pending) hide(); }); } catch (e) { }
+  E.nameTip = { show: show, hide: hide, nameOf: function (el) { var n = nameOf(el); return n ? n.title : ""; }, tipOf: tipFor, pause: PAUSE };
 })();

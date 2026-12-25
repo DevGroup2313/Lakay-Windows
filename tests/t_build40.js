@@ -7,6 +7,11 @@
       Dock, kept in step, taken away when the books lock, and one hop when a reminder comes due), none on the phones' apps. Each
       notice says only how many reminders wait, never what one says. Once each time the books open, a summary if reminders wait;
       and when a reminder comes due while Lakay is not in front, "A reminder is due."
+   2. D7, a tip on every key, as Clavis's tips (Clavis's src/tips.js): every key that shows words of its own, in every room, panel,
+      dialog, side key's panel and on the door, has a tip with its name and what it does, in English, French and Kreyòl; a key
+      with no words keeps its name tip (Build 24). The tip of a key with words waits 450 ms under the pointer, comes by the
+      keyboard too, never by touch, and goes at once when the pointer leaves, a key is pressed or typed, the wheel turns, the page
+      scrolls or the window changes size. It is dressed by Day and by Night in the colours beneath the key, and readable.
    and: the new words in English, French and Kreyòl, with no dashes; no green by Day or by Night; no page error.
    Run: node tests/t_build40.js [url]   (default: the built page, app/Lakay.html, opened from disk) */
 "use strict";
@@ -290,6 +295,179 @@ const rem = (p, id) => p.evaluate(id => E.books.pad().reminders.find(r => r.id =
     await ctx.close();
   }
   ok(read("src/js/36-desk-alerts.js").indexOf("innerHTML") < 0 && /"alert": op_alert/.test(read("desktop/lakay_web.py")), "the page's half builds no markup from text; the program's route takes the call");
+
+  /* ---------- 7. D7: the tips' words ---------- */
+  console.log("7. D7: the tips' words");
+  {
+    const { ctx, p, errors } = await open(browser, "none");
+    const KT = [...read("src/js/01-i18n.js").matchAll(/\["(kt\.[A-Za-z.]+)",/g)].map(m => m[1]);
+    ok(KT.length >= 140 && new Set(KT).size === KT.length, "the tips' words are in the table once each (" + KT.length + ")");
+    const W = await p.evaluate(K => { const o = {}; for (const l of ["en", "fr", "ht"]) { E.setLang(l); o[l] = K.map(k => E.t(k, { room: "R", what: "W" })); } E.setLang("en"); return o; }, KT);
+    for (const l of ["en", "fr", "ht"]) {
+      ok(W[l].every((w, i) => w && w !== KT[i]), l + ": every tip's words are there");
+      ok(W[l].every(w => !/[\u2013\u2014]/.test(w) && !/\s-\s/.test(w)), l + ": no dashes in them");
+    }
+    const same = KT.filter((k, i) => W.fr[i] === W.en[i] || W.ht[i] === W.en[i]);
+    ok(same.length === 0, "French and Kreyòl are their own words" + (same.length ? ": " + same.slice(0, 4).join(", ") : ""));
+    ok(errors.length === 0, "no page error" + (errors.length ? ": " + errors[0] : ""));
+    await ctx.close();
+  }
+
+  /* ---------- 8. D7: every key has its tip, in every language ---------- */
+  console.log("8. D7: every key has its tip, in English, French and Kreyòl");
+  {
+    const { ctx, p, errors } = await open(browser, "none");
+    await p.setViewportSize({ width: 1440, height: 900 });
+    /* every key the eye can see, in the dialog on top when there is one, beside the side keys and their panels */
+    const sweep = () => p.evaluate(() => {
+      const KEYS = 'button,[role="button"],a.key,summary,[role="tab"],[data-tip-name]';
+      const layers = document.querySelectorAll(".layer"), top = layers.length ? layers[layers.length - 1] : null;
+      const out = { all: 0, worded: 0, gaps: [], echo: [] };
+      [...document.querySelectorAll(KEYS)].forEach(e => {
+        const r = e.getBoundingClientRect(); if (!(r.width > 0 && r.height > 0) || e.closest("#name-tip")) return;
+        if (top && !top.contains(e) && !e.closest("#rail, .rail, .calc, #calcWin, .sn-panel")) return;
+        out.all++;
+        const tp = E.nameTip.tipOf(e), wordy = /[A-Za-zÀ-ɏ]{2,}/.test(e.textContent || "");
+        if (wordy) out.worded++;
+        const figures = !wordy && !tp && /^[\d\s.,+\-×÷=%()C←⌫√±]*$/.test((e.textContent || "").trim());
+        if (!tp && !figures) out.gaps.push(((e.textContent || "").replace(/\s+/g, " ").trim() || e.id || e.className).slice(0, 40));
+        else if (tp && !tp.now && (!tp.line || tp.line.toLowerCase() === String(tp.title).toLowerCase())) out.echo.push(String(tp.title).slice(0, 40));
+      });
+      return out;
+    });
+    const shut = async () => { await p.evaluate(() => document.querySelectorAll(".layer").forEach(l => l.remove())); await p.keyboard.press("Escape"); await wait(p, 200); };
+    const SCENES = [
+      ["the pay dialog", async () => { await p.evaluate(() => E.ui.go("register")); await wait(p, 500); await p.evaluate(() => { const ps = document.querySelectorAll(".product:not(.svc-product)"); ps[0].click(); ps[1].click(); }); await wait(p, 300); await p.evaluate(() => document.getElementById("takeCash").click()); await wait(p, 500); }],
+      ["an item", async () => { await p.evaluate(() => { E.ui.go("inventory"); E.inventory.open(Object.keys(E.books.state().items)[0]); }); await wait(p, 600); }],
+      ["a new item", async () => { await p.evaluate(() => E.inventory.add({})); await wait(p, 500); }],
+      ["a delivery", async () => { await p.evaluate(() => E.inventory.receive(Object.keys(E.books.state().items)[0])); await wait(p, 500); }],
+      ["a person", async () => { await p.evaluate(() => { E.ui.go("team"); const U = E.books.state().users; E.team.person(Object.keys(U).find(k => !U[k].owner)); }); await wait(p, 600); }],
+      ["a new person", async () => { await p.evaluate(() => E.team.person(null)); await wait(p, 500); }],
+      ["a shift", async () => { await p.evaluate(() => { E.ui.go("schedule"); E.schedule.slotForm(null, { day: E.util.dayKey() }); }); await wait(p, 600); }],
+      ["a booking", async () => { await p.evaluate(() => { E.ui.go("travel"); E.travel.form(null); }); await wait(p, 600); }],
+      ["a tax", async () => { await p.evaluate(() => E.ui.go("settings")); await wait(p, 500); await p.evaluate(() => document.getElementById("taxAdd").click()); await wait(p, 500); }],
+      ["the notes", async () => { await p.evaluate(() => E.ui.go("home")); await wait(p, 400); await p.evaluate(() => document.getElementById("rail-notes").click()); await wait(p, 600); }],
+      ["the calculator", async () => { await p.evaluate(() => document.getElementById("rail-calc").click()); await wait(p, 500); }],
+      ["a receipt", async () => { await p.evaluate(() => { const b = document.querySelector(".hm-sale"); if (b) b.click(); }); await wait(p, 600); }],
+      ["Alerts", async () => { await p.evaluate(() => E.ui.alertsPanel()); await wait(p, 500); }],
+      ["the status", async () => { await p.evaluate(() => E.ui.statusPanel()); await wait(p, 500); }],
+      ["Display", async () => { await p.evaluate(() => E.ui.displayPanel()); await wait(p, 500); }],
+      ["About", async () => { await p.evaluate(() => E.ui.about()); await wait(p, 500); }],
+      ["What's new", async () => { await p.evaluate(() => E.ui.whatsNew()); await wait(p, 600); }]];
+    const rooms = await p.evaluate(() => Object.keys(E.ui.rooms));
+    for (const l of ["en", "fr", "ht"]) {
+      await p.evaluate(l => E.setLang(l), l); await wait(p, 300);
+      let all = 0, worded = 0; const gaps = new Set(), echo = new Set();
+      const take = r => { all += r.all; worded += r.worded; r.gaps.forEach(g => gaps.add(g)); r.echo.forEach(g => echo.add(g)); };
+      for (const r of ["home"].concat(rooms)) { await p.evaluate(r => E.ui.go(r), r); await wait(p, 600); take(await sweep()); }
+      for (const [, go] of SCENES) { try { await go(); take(await sweep()); } catch (e) { gaps.add("(" + e.message.slice(0, 40) + ")"); } await shut(); }
+      ok(all > 1200 && worded > 800, l + ": " + all + " keys seen in " + (rooms.length + 1) + " rooms and " + SCENES.length + " panels and dialogs, " + worded + " of them with words");
+      ok(gaps.size === 0, l + ": every one has a tip" + (gaps.size ? "; none for: " + [...gaps].slice(0, 6).join(" | ") : ""));
+      ok(echo.size === 0, l + ": each tip of a key with words says what it does, not its name again" + (echo.size ? ": " + [...echo].slice(0, 4).join(" | ") : ""));
+    }
+    /* the door, locked, in the three languages */
+    await p.evaluate(() => E.setLang("en")); await p.evaluate(() => E.books.lock("hand")); await p.waitForSelector("#introDoor", { timeout: 20000 }); await wait(p, 800);
+    for (const l of ["en", "fr", "ht"]) {
+      await p.evaluate(l => E.setLang(l), l); await wait(p, 400);
+      const d = await sweep();
+      ok(d.all >= 5 && d.gaps.length === 0, l + ": on the door too, every key has its tip (" + d.all + ")" + (d.gaps.length ? "; none for: " + d.gaps.join(" | ") : ""));
+    }
+    const enter = await p.evaluate(() => { E.setLang("en"); const tp = E.nameTip.tipOf(document.getElementById("introEnter")); return tp && tp.line; });
+    ok(/practice store/.test(enter || ""), "the door's Enter says what it opens on this device: " + enter);
+    ok(errors.length === 0, "no page error" + (errors.length ? ": " + errors[0] : ""));
+    await ctx.close();
+  }
+
+  /* ---------- 9. D7: when a tip comes and when it goes ---------- */
+  console.log("9. D7: the pause, the keyboard, touch, and going away");
+  {
+    const { ctx, p, errors } = await open(browser, "none");
+    const shown = () => p.evaluate(() => { const t = document.getElementById("name-tip"); return t && getComputedStyle(t).display !== "none" ? { title: (t.querySelector(".nt-title") || {}).textContent || "", line: (t.querySelector(".nt-line") || {}).textContent || "" } : null; });
+    /* a place for the pointer where nothing can be pressed */
+    const spot = await p.evaluate(() => { const K = 'button,[role="button"],a,summary,[role="tab"],[data-tip-name],input,select,textarea,label';
+      for (let y = innerHeight - 8; y > 70; y -= 20) for (let x = innerWidth / 2; x < innerWidth - 90; x += 30) { const e = document.elementFromPoint(x, y); if (e && !e.closest(K)) return { x, y }; } return null; });
+    ok(!!spot, "a place to rest the pointer away from the keys");
+    const away = async () => { await p.mouse.move(spot.x, spot.y); await wait(p, 120); };
+    await away();
+    await p.hover("#homeSale"); await wait(p, 200);
+    ok(!(await shown()), "a key with words shows nothing while the pointer only passes (200 ms)");
+    await wait(p, 450);
+    const s1 = await shown();
+    ok(s1 && s1.title === "New sale" && s1.line === "Opens the register, ready to scan", "after the pause, its name and what it does: " + JSON.stringify(s1));
+    const aria = await p.evaluate(() => document.getElementById("homeSale").getAttribute("aria-label"));
+    ok(aria === null, "a key with words is not given a second name for those who hear the page");
+    await away();
+    ok(!(await shown()), "it goes at once when the pointer leaves");
+    await p.hover("#rail-calc"); await wait(p, 120);
+    const s2 = await shown();
+    ok(s2 && /Calculator/.test(s2.title), "a key with no words still shows its name at once (Build 24): " + (s2 && s2.title));
+    await away();
+    const goes = async (what, act) => {
+      await p.hover("#homeSale"); await wait(p, 650);
+      const was = !!(await shown()); await act(); await wait(p, 120);
+      ok(was && !(await shown()), "it goes when " + what);
+      await away();
+    };
+    /* pressed down: the tip goes before the key is let go (the pointer is then moved off, so that nothing is pressed) */
+    await p.hover("#homeSale"); await wait(p, 650);
+    const before = !!(await shown()); await p.mouse.down(); await wait(p, 120);
+    const gone = !(await shown()); await away(); await p.mouse.up(); await wait(p, 200);
+    ok(before && gone, "it goes when a key is pressed down");
+    await p.evaluate(() => { document.querySelectorAll(".layer").forEach(l => l.remove()); if (!document.getElementById("homeSale")) E.ui.go("home"); }); await wait(p, 300);
+    await goes("a letter is typed", () => p.keyboard.press("a"));
+    await goes("the wheel turns", () => p.mouse.wheel(0, 40));
+    await goes("the window changes size", () => p.setViewportSize({ width: 1270, height: 800 }));
+    await goes("Escape is pressed", () => p.keyboard.press("Escape"));
+    await p.setViewportSize({ width: 1280, height: 800 }); await wait(p, 300);
+    /* a key with a title of its own: the title steps aside while the tip shows, and comes back */
+    const chip = await p.evaluate(() => { const c = [...document.querySelectorAll("button.hm-chip[title]")][0]; if (c) c.id = "__chip"; return c ? c.getAttribute("title") : null; });
+    if (chip) {
+      await p.hover("#__chip"); await wait(p, 650);
+      const during = await p.evaluate(() => document.getElementById("__chip").getAttribute("title"));
+      await away();
+      const after = await p.evaluate(() => document.getElementById("__chip").getAttribute("title"));
+      ok(during === null && after === chip, "a key's own title steps aside while its tip shows, so that only one shows, and comes back");
+    } else ok(false, "a chip with a title is on Home");
+    /* touch: nothing */
+    await p.evaluate(() => { const b = document.getElementById("homeSale"); b.dispatchEvent(new PointerEvent("pointerover", { bubbles: true, pointerType: "touch" })); });
+    await wait(p, 700);
+    ok(!(await shown()), "a touch raises no tip on a key with words");
+    /* the keyboard: Tab to a key with words, and its tip comes after the pause */
+    await p.mouse.click(spot.x, spot.y); await wait(p, 200);
+    let got = null;
+    for (let i = 0; i < 60 && !got; i++) {
+      await p.keyboard.press("Tab");
+      got = await p.evaluate(() => { const a = document.activeElement; const tp = a && E.nameTip.tipOf(a); return tp && !tp.now ? tp.title : null; });
+    }
+    await wait(p, 650);
+    const s3 = await shown();
+    ok(got && s3 && s3.title === got, "reached with Tab, a key with words shows its tip: " + (s3 && s3.title));
+    ok(errors.length === 0, "no page error" + (errors.length ? ": " + errors[0] : ""));
+    await ctx.close();
+  }
+
+  /* ---------- 10. D7: the tip by Day and by Night ---------- */
+  console.log("10. D7: the tip by Day and by Night");
+  {
+    const { ctx, p, errors } = await open(browser, "none");
+    const card = () => p.evaluate(() => { const t = document.getElementById("name-tip"), s = getComputedStyle(t), r = t.getBoundingClientRect();
+      return { bg: s.backgroundColor, ink: s.color, edge: s.borderColor, shadow: s.boxShadow, w: r.width, inside: r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight }; });
+    const lumOf = c => { const [r, g, b] = c.match(/[\d.]+/g).map(Number).map(x => { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * r + .7152 * g + .0722 * b; };
+    const ratio = (a, b) => { const x = lumOf(a), y = lumOf(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+    await p.mouse.move(2, 400); await p.hover("#homeSale"); await wait(p, 700);
+    const day = await card();
+    await p.mouse.move(2, 400); await theme(p, "night"); await wait(p, 500);
+    await p.hover("#homeSale"); await wait(p, 700);
+    const night = await card();
+    ok(day.bg !== night.bg && day.ink !== night.ink, "the tip turns with the night: " + day.bg + " by Day, " + night.bg + " by Night");
+    ok(lumOf(day.bg) > lumOf(night.bg), "light by Day, dark by Night");
+    ok(ratio(day.ink, day.bg) >= 4.5 && ratio(night.ink, night.bg) >= 4.5, "its words are readable on it, by Day and by Night (" + ratio(day.ink, day.bg).toFixed(1) + " and " + ratio(night.ink, night.bg).toFixed(1) + " to 1)");
+    ok(!greenIn(day.bg + day.ink + day.edge + day.shadow) && !greenIn(night.bg + night.ink + night.edge + night.shadow), "no green in it, by Day or by Night");
+    ok(day.inside && night.inside && day.w <= 262, "it lies inside the window, no wider than the name tip's card");
+    ok(read("src/js/09-keytips.js").indexOf("innerHTML") < 0 && read("src/js/09-nametip.js").indexOf("innerHTML") < 0, "the tips build no markup from text");
+    ok(errors.length === 0, "no page error" + (errors.length ? ": " + errors[0] : ""));
+    await ctx.close();
+  }
 
   await browser.close();
   console.log("\n" + passed + " passed, " + failed + " failed");
