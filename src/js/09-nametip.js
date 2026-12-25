@@ -30,10 +30,26 @@
     if (!c || c[3] < .5) c = night() ? [22, 21, 34, 1] : [255, 255, 255, 1];
     return [c[0], c[1], c[2], 1];
   }
+  /* Build 40: a surface painted with a gradient alone (a dialog, a card) has no colour of its own to read; its colour is the mean
+     of its first gradient's stops, so that a key inside a dialog is dressed in the dialog's own light or dark, not the shade behind it */
+  function firstGradient(img) {
+    var s = String(img || ""), i = s.indexOf("linear-gradient(");
+    if (i !== 0) return "";
+    for (var d = 0, j = i + 15; j < s.length; j++) { if (s[j] === "(") d++; else if (s[j] === ")") { d--; if (d === 0) return s.slice(i, j + 1); } }
+    return "";
+  }
+  function gradientColour(img) {
+    var g = firstGradient(img), cs = g.match(/rgba?\([^)]*\)/g); if (!cs || cs.length < 2) return null;
+    /* each stop counts by how opaque it is, so that a clear stop does not darken the mean */
+    var t = [0, 0, 0], a = 0, n = 0;
+    cs.forEach(function (x) { var c = rgba(x); if (c) { t[0] += c[0] * c[3]; t[1] += c[1] * c[3]; t[2] += c[2] * c[3]; a += c[3]; n++; } });
+    return n && a > 0 ? [t[0] / a, t[1] / a, t[2] / a, a / n] : null;
+  }
   function surface(el) {
     var base = pageColour(), layers = [];
     for (var n = el; n && n.nodeType === 1; n = n.parentElement) {
-      var c = null; try { c = rgba(getComputedStyle(n).backgroundColor); } catch (e) { }
+      var c = null, st = null; try { st = getComputedStyle(n); c = rgba(st.backgroundColor); } catch (e) { }
+      if ((!c || c[3] <= .04) && st) { var g = gradientColour(st.backgroundImage); if (g && g[3] > .04) c = g; }
       if (c && c[3] > .04) { layers.push(c); if (c[3] >= .98) break; }
     }
     var out = base;

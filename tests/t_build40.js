@@ -464,6 +464,22 @@ const rem = (p, id) => p.evaluate(id => E.books.pad().reminders.find(r => r.id =
     ok(ratio(day.ink, day.bg) >= 4.5 && ratio(night.ink, night.bg) >= 4.5, "its words are readable on it, by Day and by Night (" + ratio(day.ink, day.bg).toFixed(1) + " and " + ratio(night.ink, night.bg).toFixed(1) + " to 1)");
     ok(!greenIn(day.bg + day.ink + day.edge + day.shadow) && !greenIn(night.bg + night.ink + night.edge + night.shadow), "no green in it, by Day or by Night");
     ok(day.inside && night.inside && day.w <= 262, "it lies inside the window, no wider than the name tip's card");
+    /* a key inside a dialog: the dialog is painted with a gradient alone, so the tip reads the gradient's colour, and is dressed in the
+       dialog's own light or dark, not in the dimmed page behind the dialog (by Day, that was grey) */
+    const inDialog = async mode => {
+      await p.mouse.move(2, 400); await theme(p, mode); await wait(p, 400);
+      await p.evaluate(() => { E.ui.go("home"); E.ui.alertsPanel(); }); await wait(p, 700);
+      const want = await p.evaluate(() => { const ks = [...document.querySelectorAll(".layer .dialog button")].filter(k => k.getClientRects().length && (E.nameTip.tipOf(k) || {}).now === false);
+        if (!ks[0]) return null; ks[0].id = "__dk"; return E.nameTip.tipOf(ks[0]).title; });
+      if (want) { await p.hover("#__dk"); await wait(p, 700); }
+      const c = await card(); c.title = await p.evaluate(() => { const t = document.querySelector("#name-tip .nt-title"); return t ? t.textContent : ""; }); c.want = want;
+      await p.mouse.move(2, 400); await p.keyboard.press("Escape"); await wait(p, 400);
+      return c;
+    };
+    const dd = await inDialog("day"), dn = await inDialog("night");
+    ok(dd.want && dd.title === dd.want && dn.title === dn.want, "inside the Alerts dialog, a key with words shows its tip: " + dd.title);
+    ok(lumOf(dd.bg) > .7 && lumOf(dn.bg) < .05, "there the tip takes the dialog's own light by Day and its dark by Night, not the dimmed page behind it: " + dd.bg + " by Day, " + dn.bg + " by Night");
+    ok(ratio(dd.ink, dd.bg) >= 4.5 && ratio(dn.ink, dn.bg) >= 4.5 && !greenIn(dd.bg + dd.ink + dn.bg + dn.ink), "and its words are readable there, with no green (" + ratio(dd.ink, dd.bg).toFixed(1) + " and " + ratio(dn.ink, dn.bg).toFixed(1) + " to 1)");
     ok(read("src/js/09-keytips.js").indexOf("innerHTML") < 0 && read("src/js/09-nametip.js").indexOf("innerHTML") < 0, "the tips build no markup from text");
     ok(errors.length === 0, "no page error" + (errors.length ? ": " + errors[0] : ""));
     await ctx.close();

@@ -176,7 +176,9 @@ const PROGRAMS = [
     "only that length of time is read: never which key, nor what was typed, nor where the pointer was");
   const ops = (/^OPS = \{([\s\S]*?)\}/m.exec(web) || [])[1] || "";
   const names = (ops.match(/"(\w+)":/g) || []).map(s => s.slice(1, -2));
-  ok(names.join() === "hello,open,close,show,go,load,layout,rest,theme,clear,find,print,zoom,solid,who,folder,outside" && !/use|touch/i.test(ops),
+  /* Build 40: the desktop alerts' call (parity item D6) joins the list after Build 35's, and only it; still none that reaches the look's call */
+  const B35 = "hello,open,close,show,go,load,layout,rest,theme,clear,find,print,zoom,solid,who,folder,outside";
+  ok((names.join() === B35 || names.join() === B35 + ",alert") && !/use|touch/i.test(ops),
     "no page is given a way to the call: Lakay's page can ask the program only what it could before, and a site or Clavis cannot ask at all");
   const tabs = read("desktop/lakay_tabs.py");
   ok(!/touched|USED_JS|use_look/.test(tabs), "the family's tab host is as Build 34 left it (Clavis's bridge has no part in this)");
