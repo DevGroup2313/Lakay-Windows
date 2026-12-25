@@ -1,6 +1,6 @@
 # Lakay for Windows
 
-**Build 42, 25 December 2026.** Lakay is the store's own app: inventory, the register and reports. It works with no connection, and it keeps the store's books sealed on each device. This repository also holds Lakay's source.
+**Build 43, 25 December 2026.** Lakay is the store's own app: inventory, the register and reports. It works with no connection, and it keeps the store's books sealed on each device. This repository also holds Lakay's source.
 
 ## Download
 
