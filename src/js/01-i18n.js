@@ -2573,7 +2573,14 @@
   };
   E.has = function (key) { return DICT.en[key] !== undefined; };
   E.original = function (key, lang) { var d = DICT[lang || E.lang]; return d && d[key] !== undefined ? d[key] : DICT.en[key]; };
-  E.setLang = function (l) { E.lang = DICT[l] ? l : "en"; U.prefSet("lang", E.lang); document.documentElement.lang = E.htmlLang(E.lang); };
+  /* Build 42: what follows a change of language besides the page's own words (the practice store's first words, in
+     04-books.js), told as soon as the language is set, before the page is drawn again */
+  var LANG_HOOKS = [];
+  E.onLang = function (f) { if (typeof f === "function") LANG_HOOKS.push(f); };
+  E.setLang = function (l) {
+    E.lang = DICT[l] ? l : "en"; U.prefSet("lang", E.lang); document.documentElement.lang = E.htmlLang(E.lang);
+    LANG_HOOKS.forEach(function (f) { try { f(E.lang); } catch (e) { console.error(e); } });
+  };
   E.dict = DICT;
 
   var MONTHS = {

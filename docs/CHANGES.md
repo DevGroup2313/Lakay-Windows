@@ -4,6 +4,17 @@ Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED.
 
 The newest build is first. The build number also shows in Lakay's About.
 
+## Build 42 (25 December 2026): the practice store's first words follow the language
+
+The owner's report of the same day, with a picture of Lakay in Spanish: "The practice store line is not translated in the different languages, please fix it." The line under the logo still read Practice store, and the schedule's first row Owner.
+
+- **The cause:** the practice store's first words were written into its books when it was made, in the language Lakay spoke that day (`createPractice` and the samples in `src/js/04-books.js`): its name, its owner's name, its sales tax, the websites two sample bookings were made on and the reason the cancelled one gives, and its two sample onboarding tasks. A change of language changed every word of the page but these.
+- **Now** (`practiceWords` in `src/js/04-books.js`): while one of these still reads as it was first written, in any of Lakay's eight languages or as the Author Studio's own words have it, it is shown in the language chosen: at once when the language changes (a new hook in `E.setLang`, `src/js/01-i18n.js`), as the practice store opens, after each change written to its books, and in a lesson's copy of the books. A word the owner changed is the owner's, and stays as written. Only what is shown follows: nothing is written into the books for it. A real store is never touched, even one named Practice store whose owner is named Owner.
+- **The line under the logo:** in some languages the practice store's name is longer than the line, the more so in the device's own serif (Iowan Old Style on the Mac, Palatino Linotype on Windows). Rather than be cut, it goes on to a second line, the two balanced (`src/css/lakay.css`). A real store's own name keeps its single line, as before.
+- **Not changed:** the sample goods' names (such as Kompa classics, volume 1) are the practice store's data, written in English in every language; the sample people are named Marie and Jean.
+- **What's new:** Build 42's card, in the eight languages (the five newer ones in `src/lang/<code>.json`, its English in `src/lang/source.json`). As with Build 41, no native speaker has read the five yet.
+- **Tests:** `tests/t_build42.js` (34 checks): a practice store made in English, then each of the eight languages chosen from the flag: the line under the logo, the status panel, About, the schedule, Team, Settings, Travel and Training, with the books unchanged; the page opened again in German; a practice store made in French, then Italian; names the owner changed, kept in three languages; a real store named Practice store, kept as written; the card in the eight languages. `tests/t_build41.js` now counts What's new's cards from the newest build back to Build 26, as `tests/t_build37.js` does.
+
 ## Build 41 (25 December 2026): eight languages
 
 The owner's answer (25 December 2026) to the parity list's whole features: "All of D2 to D7". Build 40 brought D7 and D6; this build brings D2, the last of them to be made. D3 (the Quiet Screen), D4 (the focus clock and the rest watch) and D5 (caught thoughts) are not made, at the owner's words of the same day: of the Quiet Screen, "it seems like the wrong app for it"; of the focus clock and the caught thoughts, "they seem like poor fits for them".

@@ -270,7 +270,7 @@
     var sealNode = ui.crest(36);
     var brand = h("button.brand#brandSeal", { type: "button", title: E.appName() + " · " + t("room.home"), "aria-label": t("room.home"), onclick: function () {
       E.crest.play(sealNode, "burst"); ui.go("home");
-    } }, [sealNode, h("span.bname", null, [h("span.wordmark", null, E.appName()), h("span.storename", null, st.settings.storeName)])]);
+    } }, [sealNode, h("span.bname", null, [h("span.wordmark", null, E.appName()), h("span.storename" + (B.mode === "practice" ? ".practice" : ""), null, st.settings.storeName)])]);
     var dock = h("nav.dock", { "aria-label": t("menu") }, [h("div.dock-brand", null, [brand, fold])]);
     GROUPS.forEach(function (g) {
       var mine = g[1].filter(function (r) { return ui.allowed(r[0]); });

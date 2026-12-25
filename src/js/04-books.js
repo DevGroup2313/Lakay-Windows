@@ -188,6 +188,7 @@
       KEY = key; state = st; B.isOpen = true;
       B.user = u;
       E.settings = st.settings;
+      practiceWords(st);
       emit("open", st);
       return st;
     });
@@ -314,6 +315,43 @@
         .then(function () { return seedPractice(start, progress); });
     });
   }
+  /* Build 42: the practice store's first words follow the language. Its name, its sample owner's name, its tax, two
+     sample bookings' sites and one's reason, and its two sample onboarding tasks were written into its books in the
+     language Lakay spoke on the day it was made. While one still reads as it was first written (in any of Lakay's
+     languages, or as the Author Studio's own words have it), it is shown in the language chosen now; a word the owner
+     changed is the owner's, and stays as written. Only what is shown follows: nothing is written into the books for it,
+     and the store's own books are never touched. */
+  function firstWord(keys, v) {
+    if (typeof v !== "string" || !v) return v;
+    for (var i = 0; i < keys.length; i++) {
+      for (var j = 0; j < E.LANGS.length; j++) {
+        var l = E.LANGS[j], c = E.custom && E.custom.words && E.custom.words[l];
+        if (E.original(keys[i], l) === v || (c && c[keys[i]] === v)) return E.t(keys[i]);
+      }
+    }
+    return v;
+  }
+  function reword(o, field, keys) {
+    if (!o || typeof o[field] !== "string") return;
+    var w = firstWord(keys, o[field]);
+    if (w !== o[field]) o[field] = w;
+  }
+  function practiceWords(st) {
+    if (B.mode !== "practice" || !st || !st.settings) return;
+    var s = st.settings;
+    reword(s, "storeName", ["practice.store"]);
+    reword(s, "ownerName", ["practice.owner"]);
+    reword(st.users && st.users.owner, "name", ["practice.owner"]);
+    (s.taxes || []).forEach(function (x) { if (x && x.id === "tx1") reword(x, "name", ["practice.tax"]); });
+    (st.bookings || []).forEach(function (b) { reword(b, "site", ["practice.siteAir", "practice.siteWeb"]); reword(b, "cancelReason", ["practice.cancelWhy"]); });
+    ((st.course && st.course.tasks) || []).forEach(function (x) {
+      var n = x && (x.id === "krulesone" ? "1" : x.id === "kshadowing" ? "2" : null);
+      if (n) { reword(x, "title", ["practice.task" + n + ".t"]); reword(x, "body", ["practice.task" + n + ".b"]); }
+    });
+  }
+  B.practiceWords = function () { practiceWords(state); if (drill) practiceWords(drill.state); };
+  E.onLang(function () { B.practiceWords(); });
+
   /* A practice store made before Build 19 is given Build 19's samples once, as it opens: Jean, the sample manager, the
      manager's new access, and the store its plan of training (sampleCourse). Nothing here touches a real store, and a
      sample that cannot be made is let go: the practice store still opens. */
@@ -1034,6 +1072,7 @@
     if (DRILL_OK.indexOf(c.type) < 0) throw err("drill");
     var line = { seq: 0, at: clock().toISOString(), day: U.dayKey(clock()), by: B.user.id, type: c.type, data: clone(c.data), drill: true };
     (c.recs || []).forEach(function (r) { put(state, r.kind + ":" + r.id, clone(r.value)); });
+    practiceWords(state);
     var d = drill;
     emit("change", line);
     if (d && d.onLine) setTimeout(function () { try { d.onLine(line); } catch (e) { console.error(e); } }, 0);
@@ -1138,6 +1177,7 @@
             recs.forEach(function (r) { var k = r.kind + ":" + r.id; put(state, k, clone(r.value)); state.stamps[k] = stamps[k]; });
             raw.forEach(function (r) { put(state, r.k, clone(r.v)); if (r.s) state.stamps[r.k] = r.s; });
             if (syncRec) state.sync = syncRec;
+            practiceWords(state);
           }
           emit("change", line);
           return line;

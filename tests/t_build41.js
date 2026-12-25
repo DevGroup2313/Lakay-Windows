@@ -127,16 +127,18 @@ const cut = p => p.evaluate(() => {
   const PAGEDICT = await p.evaluate(() => ({ en: E.dict.en, langs: E.LANGS, news: E.news.map(x => [x[0], x[1][0]]) }));
   const EN = PAGEDICT.en, NEWS = PAGEDICT.news, SRC = JSON.parse(read("src/lang/source.json"));
   const info = JSON.parse(read("build.json"));
-  ok(Number(info.build) === 41 && JSON.stringify(info.langs) === JSON.stringify(ALL), "build.json: Build 41, offering the eight languages in order (" + (info.langs || []).join(", ") + ")");
+  ok(Number(info.build) >= 41 && JSON.stringify(info.langs) === JSON.stringify(ALL), "build.json: Build " + info.build + ", offering the eight languages in order (" + (info.langs || []).join(", ") + ")");
   const lines = Object.keys(EN), cards = NEWS.map(x => "news." + x[0]);
-  ok(NEWS.length === 16 && NEWS[0][0] === "41" && NEWS[15][0] === "26", "What's new holds sixteen cards, from Build 41 back to Build 26");
+  /* since Build 42, the count runs from the newest build back to Build 26, as Build 37's test counts them */
+  const NEWEST = Number(info.build), CARDS = NEWEST - 25;
+  ok(NEWS.length === CARDS && NEWS[0][0] === String(NEWEST) && NEWS[CARDS - 1][0] === "26" && NEWS.some(x => x[0] === "41"), "What's new holds " + CARDS + " cards, from Build " + NEWEST + " back to Build 26, Build 41's among them");
   for (const l of NEW) {
     const F = JSON.parse(read("src/lang/" + l + ".json"));
     const missing = lines.filter(k => typeof F[k] !== "string" || !F[k].trim()), extra = Object.keys(F).filter(k => EN[k] === undefined && cards.indexOf(k) < 0);
     const noCard = cards.filter(k => typeof F[k] !== "string" || !F[k].trim());
     const badBlank = lines.filter(k => typeof F[k] === "string" && blanks(F[k]) !== blanks(EN[k]));
     const dashes = Object.keys(F).filter(k => DASH.test(F[k]));
-    ok(!missing.length && !extra.length && !noCard.length, l + ": every one of the " + lines.length + " lines and all sixteen cards, nothing else (" + Object.keys(F).length + " in the file" + (missing.length ? "; missing " + missing.slice(0, 4).join(", ") : "") + (extra.length ? "; unknown " + extra.slice(0, 4).join(", ") : "") + (noCard.length ? "; no card " + noCard.join(", ") : "") + ")");
+    ok(!missing.length && !extra.length && !noCard.length, l + ": every one of the " + lines.length + " lines and all " + CARDS + " cards, nothing else (" + Object.keys(F).length + " in the file" + (missing.length ? "; missing " + missing.slice(0, 4).join(", ") : "") + (extra.length ? "; unknown " + extra.slice(0, 4).join(", ") : "") + (noCard.length ? "; no card " + noCard.join(", ") : "") + ")");
     ok(!badBlank.length, l + ": each line keeps the English's blanks, such as {name} and {n}" + (badBlank.length ? " (not in " + badBlank.slice(0, 4).join(", ") + ")" : ""));
     ok(!dashes.length, l + ": no dashes" + (dashes.length ? " (in " + dashes.slice(0, 4).join(", ") + ")" : ""));
   }
@@ -312,8 +314,8 @@ const cut = p => p.evaluate(() => {
         tag: (document.querySelector(".lk-nw-tag") || {}).textContent, wantTag: E.dict[l]["news.newest"] };
     }, l);
     const enHeads = NEWS.map(x => x[1].split(/(?<=[.!?])\s/)[0]);
-    ok(nw.n === 16 && nw.first === "41" && nw.heads.every((h, i) => !!h && nw.texts[i].indexOf(h) === 0 && /[.!?…]$/.test(h) && h !== enHeads[i]) && nw.tag === nw.wantTag,
-      l + ": sixteen cards, Build 41's first, each headed by the first sentence of its own text (\"" + nw.heads[0] + "\")");
+    ok(nw.n === CARDS && nw.first === String(NEWEST) && nw.heads.every((h, i) => !!h && nw.texts[i].indexOf(h) === 0 && /[.!?…]$/.test(h) && h !== enHeads[i]) && nw.tag === nw.wantTag,
+      l + ": " + CARDS + " cards, Build " + NEWEST + "'s first, each headed by the first sentence of its own text (\"" + nw.heads[0] + "\")");
     await p.keyboard.press("Escape"); await wait(p, 300);
   }
   await p.evaluate(() => { E.setLang("en"); E.ui.shell(); E.ui.go("home"); });

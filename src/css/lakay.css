@@ -292,6 +292,10 @@ button.brand:focus-visible .lk-crest { outline: 2.5px solid var(--pri-ring); out
 .brand .wordmark { font: 600 13.5px/1.1 var(--serif); letter-spacing: .18em; text-transform: uppercase; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 :root[data-theme="night"] .brand .wordmark { color: #f5f2fd; }
 .brand .storename { font: italic 500 11.5px/1.2 var(--serif); color: var(--brass-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: .01em; }
+/* Build 42: the practice store's name follows the language, and in some languages it is longer than the line under the logo, the
+   more so in the device's own serif (Iowan Old Style on the Mac, Palatino Linotype on Windows): rather than be cut, it goes on to a
+   second line, the two balanced. A store's own name keeps its single line. */
+.brand .storename.practice { white-space: normal; text-wrap: balance; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .cl-chev { width: 22px; height: 22px; flex: 0 0 22px; border-radius: 6px; cursor: pointer; padding: 0; border: 1px solid var(--line); background: var(--surface); color: var(--muted);
   box-shadow: var(--pill); font: 600 13px/1 var(--sans); display: inline-flex; align-items: center; justify-content: center; transition: transform .1s ease, border-color .12s ease, color .12s ease; }
 .cl-chev:hover { transform: translateY(-1px); border-color: var(--pri-text); color: var(--pri-text); }
