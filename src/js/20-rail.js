@@ -15,7 +15,7 @@
   function pad() { return B.isOpen ? B.pad() : { thoughts: [], reminders: [] }; }
   function save(p, what) { return B.isOpen ? B.savePad(p, what).then(function () { R.refresh(); }) : Promise.resolve(); }
   function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
-  function when(iso) { try { var d = new Date(iso); return d.toLocaleString(E.lang === "ht" ? "fr" : E.lang, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }); } catch (e) { return iso; } }
+  function when(iso) { try { var d = new Date(iso); return d.toLocaleString(E.locale(), { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }); } catch (e) { return iso; } }
 
   /* ---------- the rail ---------- */
   var KEYS = [["notes", "🗒️", "rail.notes"], ["calc", "", "rail.calc"], ["sale", "🛒", "rail.sale"], ["find", "🔎", "rail.find"], ["theme", "", "top.dayNight"]];

@@ -28,7 +28,8 @@
   var DATA = "@@TERMS@@", LICENCE = "@@LICENCE@@", NOTICES = "@@NOTICES@@";
   var T = E.terms = {};
   var VIEW = "short", V = null, ST = "ask", GV = "short", TICK = false, seenDoor = false, MEMO = null;
-  function lang() { return E.lang === "fr" || E.lang === "ht" ? E.lang : "en"; }
+  /* the language of the moment, when the terms have it (since Build 41, eight); else English */
+  function lang() { return E.LANGS.indexOf(E.lang) >= 0 && DATA.version && DATA.version[E.lang] ? E.lang : "en"; }
   function L(o) { return (o && (o[lang()] || o.en)) || ""; }
   /* a day in words, without its weekday: "20 November 2026" */
   function dayWords(d) { return E.fmtDate(d, "long").replace(/^\S+ /, ""); }

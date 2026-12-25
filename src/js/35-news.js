@@ -59,7 +59,13 @@
       "Kondisyon, avi sou vi prive ak lisans Lakay. Chak aparèy dakò ak yo yon sèl fwa, nan Anvan ou kòmanse, epi ou ka li yo ankò nan Konsènan. Lakay Relay: aparèy magazen an ka rete ansanm atravè pwòp òdinatè pwopriyetè a lakay li, ki pote chanjman sele yo epi ki pa ka li yo.")]
   ];
   E.news = NEWS;
-  function pick(x) { var i = E.lang === "fr" ? 1 : E.lang === "ht" ? 2 : 0; return x[i] || x[0]; }
+  /* English, French and Kreyòl are written here; since Build 41 each of the five other languages keeps its words for a card in its own
+     file (src/lang/<code>.json), under "news.<build>"; a card with none there shows its English */
+  function pick(x, n) {
+    var i = ["en", "fr", "ht"].indexOf(E.lang); if (i >= 0) return x[i] || x[0];
+    var d = E.dict && E.dict[E.lang], s = d && d["news." + n];
+    return typeof s === "string" && s ? s : x[0];
+  }
   /* a sentence ends at its stop when the next begins with a capital, a figure, a quotation mark or a bracket (Clavis build 188) */
   function sentences(s) {
     var out = [], re = /[.!?\u2026](?=\s+[A-Z\u00c0-\u00d6\u00d8-\u00de\u00ab\u201c\u2018"(0-9])/g, m, last = 0;
@@ -75,7 +81,7 @@
   ui.whatsNew = function () {
     var list = h("div.lk-nw", { tabindex: "-1", "aria-label": t("news.aria") });
     NEWS.forEach(function (x, i) {
-      var first = i === 0, ss = sentences(pick(x[1])), id = "lkNw" + x[0];
+      var first = i === 0, ss = sentences(pick(x[1], x[0])), id = "lkNw" + x[0];
       var pts = ss.slice(1);
       var box = pts.length ? h("div.lk-nw-fold", { id: id }, h("div.lk-nw-in", null, h("ul.lk-nw-pts", null, pts.map(function (p) { return h("li", null, p); })))) : null;
       var more = box ? h("button.lk-nw-more", { type: "button", "aria-controls": id, "aria-expanded": String(first) }, [h("span", null, t(first ? "news.fold" : "news.more")), h("span.lk-nw-ar", { "aria-hidden": "true" }, "›")]) : null;

@@ -1,11 +1,28 @@
 /* LAKAY | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED. See LICENCE.txt.
-   Three languages: English, French and Haitian Creole (Kreyòl). The Kreyòl is marked for review by a native speaker. */
+   Eight languages. English, French and Haitian Creole (Kreyòl) are written here, line beside line; the Kreyòl is marked for review
+   by a native speaker. Since Build 41 (the parity list's item D2, at the owner's answer of 25 December 2026, "All of D2 to D7"),
+   Spanish, Portuguese (Brazil), Italian, Dutch and German as well, as Ingenium speaks them: its codes, its names for them, its
+   flags, its months and days, and its way of speaking to the reader (tú, você, tu, je, du). Each of the five is one file,
+   src/lang/<code>.json, keyed as the lines here, which build.py lays into the page (MORE, below) once build.json offers the
+   language; src/lang/source.json keeps the English each of their lines was made from, so a line whose English has changed since is
+   found (tests/t_build41.js). None of the five was read by a native speaker. A line with no words in the language in use shows its
+   English. */
 "use strict";
 (function () {
   var U = E.util;
   var DICT = { en: {}, fr: {}, ht: {} };
   /* add([key, en, fr, ht], ...) */
   function add() { Array.prototype.forEach.call(arguments, function (r) { DICT.en[r[0]] = r[1]; DICT.fr[r[0]] = r[2]; DICT.ht[r[0]] = r[3]; }); }
+  /* Build 41: the five languages kept in src/lang/<code>.json, laid in by build.py */
+  var MORE = "@@LANGS@@";
+  if (MORE && typeof MORE === "object") Object.keys(MORE).forEach(function (l) { if (/^[a-z]{2}$/.test(l) && !DICT[l] && MORE[l] && typeof MORE[l] === "object") DICT[l] = MORE[l]; });
+  /* the eight in the family's order (Ingenium's lang/languages.json), with the code a page, a date and a voice give each */
+  E.LANGS = ["en", "fr", "ht", "es", "pt", "it", "nl", "de"].filter(function (l) { return !!DICT[l]; });
+  var PAGE = { pt: "pt-BR" }, VOICE = { en: "en-US", fr: "fr-FR", ht: "fr-HT", es: "es-ES", pt: "pt-BR", it: "it-IT", nl: "nl-NL", de: "de-DE" };
+  E.htmlLang = function (l) { l = l || E.lang; return PAGE[l] || l; };
+  E.voiceLang = function (l) { return VOICE[l || E.lang] || "en-US"; };
+  /* the locale a date, a time or a number is written in by the device's own means: Kreyòl writes them as French does */
+  E.locale = function (l) { l = l || E.lang; return l === "ht" ? "fr" : (PAGE[l] || l); };
 
   add(
     /* common words */
@@ -662,6 +679,8 @@
     ["studio.tagline", "The line under the name", "La ligne sous le nom", "Liy anba non an"], ["studio.preview", "Preview", "Aperçu", "Apèsi"],
     ["studio.original", "Put back the originals", "Rétablir les originaux", "Remete sa ki te la yo"],
     ["studio.lang.en", "English", "Anglais", "Angle"], ["studio.lang.fr", "French", "Français", "Franse"], ["studio.lang.ht", "Kreyòl", "Kreyòl", "Kreyòl"],
+    ["studio.lang.es", "Spanish", "Espagnol", "Panyòl"], ["studio.lang.pt", "Portuguese", "Portugais", "Pòtigè"], ["studio.lang.it", "Italian", "Italien", "Italyen"],
+    ["studio.lang.nl", "Dutch", "Néerlandais", "Olandè"], ["studio.lang.de", "German", "Allemand", "Alman"],
     ["studio.words.intro", "Every phrase Lakay says, by the place where it shows. Find one, press Edit, and write it your way. Your phrases wait, marked, until you save them.", "Chaque phrase que dit Lakay, selon l'endroit où elle s'affiche. Trouvez-en une, appuyez sur Modifier, et écrivez-la à votre façon. Vos phrases attendent, marquées, jusqu'à ce que vous les enregistriez.", "Chak fraz Lakay di, dapre kote li parèt. Jwenn youn, peze Modifye, epi ekri l jan ou vle. Fraz ou yo ap tann, make, jiskaske ou anrejistre yo."],
     ["studio.words.lang", "Language to edit", "Langue à modifier", "Lang pou modifye"], ["studio.words.search", "Find a phrase as it reads on screen", "Trouver une phrase telle qu'elle s'affiche", "Jwenn yon fraz jan li parèt sou ekran an"],
     ["studio.words.yours", "Your wording", "Votre formulation", "Jan ou ekri l"], ["studio.words.reset", "Put back the original", "Rétablir l'original", "Remete sa ki te la"],
@@ -813,12 +832,16 @@
     ["top.guide", "Guide", "Guide", "Gid"], ["top.about", "About", "À propos", "Konsènan"], ["top.day", "Day", "Jour", "Jou"], ["top.night", "Night", "Nuit", "Lannwit"],
     ["top.dayNight", "Day or night", "Jour ou nuit", "Jou oswa lannwit"], ["top.lock", "Lock the store", "Verrouiller le magasin", "Fèmen magazen an"],
     ["lang.en", "English", "English", "English"], ["lang.fr", "Français", "Français", "Français"], ["lang.ht", "Kreyòl", "Kreyòl", "Kreyòl"],
+    ["lang.es", "Español", "Español", "Español"], ["lang.pt", "Português", "Português", "Português"], ["lang.it", "Italiano", "Italiano", "Italiano"],
+    ["lang.nl", "Nederlands", "Nederlands", "Nederlands"], ["lang.de", "Deutsch", "Deutsch", "Deutsch"],
     /* Build 37: the language list opened from the flag (Ingenium 8.72): each language's name in the language in use, beneath its own */
     ["lang.key", "Language: {name}", "Langue : {name}", "Lang: {name}"],
     /* Build 37: What's new, in About and in the Guidebook (35-news.js; Clavis builds 167 and 188) */
     ["news.title", "What's new", "Quoi de neuf", "Sa ki nouvo"], ["news.aria", "Lakay's builds, the newest first", "Les versions de Lakay, les plus récentes d'abord", "Vèsyon Lakay yo, sa ki pi nouvo yo an premye"],
     ["news.newest", "The newest", "La plus récente", "Pi nouvo a"], ["news.more", "Read more", "Lire la suite", "Li plis"], ["news.fold", "Fold", "Replier", "Pliye"],
     ["lang.in.en", "English", "Anglais", "Anglè"], ["lang.in.fr", "French", "Français", "Fransè"], ["lang.in.ht", "Haitian Creole", "Créole haïtien", "Kreyòl ayisyen"],
+    ["lang.in.es", "Spanish", "Espagnol", "Panyòl"], ["lang.in.pt", "Portuguese", "Portugais", "Pòtigè"], ["lang.in.it", "Italian", "Italien", "Italyen"],
+    ["lang.in.nl", "Dutch", "Néerlandais", "Olandè"], ["lang.in.de", "German", "Allemand", "Alman"],
     ["lang.say", "{app}'s words in the language you choose", "Les mots de {app} dans la langue que vous choisissez", "Mo {app} yo nan lang ou chwazi a"],
     ["lang.foot", "Until you choose one, {app} uses this device's own language if {app} has it, and English if not.", "Tant que vous n'en choisissez aucune, {app} utilise la langue de cet appareil si {app} l'a, et l'anglais sinon.", "Toutotan ou pa chwazi youn, {app} sèvi ak lang aparèy sa a si {app} genyen l, sinon angle."],
     ["alerts.none", "Nothing needs you right now.", "Rien ne vous attend pour l'instant.", "Pa gen anyen k ap tann ou kounye a."],
@@ -886,7 +909,7 @@
   );
 
   /* ---------- using the words ---------- */
-  E.lang = (function () { var l = U.prefGet("lang", ""); if (DICT[l]) return l; var n = (navigator.language || "en").slice(0, 2); return n === "fr" ? "fr" : n === "ht" ? "ht" : "en"; })();
+  E.lang = (function () { var l = U.prefGet("lang", ""); if (DICT[l]) return l; var n = String(navigator.language || "en").slice(0, 2).toLowerCase(); return DICT[n] ? n : "en"; })();
   E.missing = {};
   /* Build 6: the people, the time clock, signing in and out */
   add(
@@ -2550,19 +2573,44 @@
   };
   E.has = function (key) { return DICT.en[key] !== undefined; };
   E.original = function (key, lang) { var d = DICT[lang || E.lang]; return d && d[key] !== undefined ? d[key] : DICT.en[key]; };
-  E.setLang = function (l) { E.lang = DICT[l] ? l : "en"; U.prefSet("lang", E.lang); document.documentElement.lang = E.lang; };
+  E.setLang = function (l) { E.lang = DICT[l] ? l : "en"; U.prefSet("lang", E.lang); document.documentElement.lang = E.htmlLang(E.lang); };
   E.dict = DICT;
 
   var MONTHS = {
     en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
     fr: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
-    ht: ["janvye", "fevriye", "mas", "avril", "me", "jen", "jiyè", "out", "septanm", "oktòb", "novanm", "desanm"] };
+    ht: ["janvye", "fevriye", "mas", "avril", "me", "jen", "jiyè", "out", "septanm", "oktòb", "novanm", "desanm"],
+    /* Build 41: the five, with their short months and their ways of writing a date, as Ingenium's lang files have them */
+    es: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+    pt: ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],
+    it: ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"],
+    nl: ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"],
+    de: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"] };
+  var SHORT = {
+    es: ["ene.", "feb.", "mar.", "abr.", "may.", "jun.", "jul.", "ago.", "sept.", "oct.", "nov.", "dic."],
+    pt: ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."],
+    it: ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"],
+    nl: ["jan.", "feb.", "mrt.", "apr.", "mei", "jun.", "jul.", "aug.", "sep.", "okt.", "nov.", "dec."],
+    de: ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."] };
+  var FORM = {
+    es: ["{W}, {D} de {M} de {Y}", "{D} {M} {Y}"], pt: ["{W}, {D} de {M} de {Y}", "{D} de {M} de {Y}"],
+    it: ["{W} {D} {M} {Y}", "{D} {M} {Y}"], nl: ["{W} {D} {M} {Y}", "{D} {M} {Y}"], de: ["{W}, {D}. {M} {Y}", "{D}. {M} {Y}"] };
   var DAYS = {
     en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
     fr: ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"],
-    ht: ["dimanch", "lendi", "madi", "mèkredi", "jedi", "vandredi", "samdi"] };
+    ht: ["dimanch", "lendi", "madi", "mèkredi", "jedi", "vandredi", "samdi"],
+    es: ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"],
+    pt: ["domingo", "segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado"],
+    it: ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"],
+    nl: ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag"],
+    de: ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"] };
   E.fmtDate = function (d, style) {
-    var l = E.lang, m = MONTHS[l][d.getMonth()];
+    var l = MONTHS[E.lang] ? E.lang : "en", m = MONTHS[l][d.getMonth()];
+    if (FORM[l]) {
+      var long = style === "long";
+      return FORM[l][long ? 0 : 1].replace("{W}", DAYS[l][d.getDay()]).replace("{D}", String(d.getDate()))
+        .replace("{M}", long ? m : SHORT[l][d.getMonth()]).replace("{Y}", String(d.getFullYear()));
+    }
     if (style === "long") return (l === "en" ? DAYS.en[d.getDay()] + " " : DAYS[l][d.getDay()] + " ") + d.getDate() + " " + m + " " + d.getFullYear();
     return d.getDate() + " " + (m.length > 4 ? m.slice(0, 3) + (l === "en" ? "" : ".") : m) + " " + d.getFullYear();
   };

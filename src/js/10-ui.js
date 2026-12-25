@@ -114,7 +114,7 @@
   ui.readAloud = function (text) {
     if (!("speechSynthesis" in window)) return null;
     return h("button.key.small", { type: "button", onclick: function () {
-      try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = { en: "en-US", fr: "fr-FR", ht: "fr-HT" }[E.lang] || "en-US"; speechSynthesis.speak(u); } catch (e) { }
+      try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(text); u.lang = E.voiceLang ? E.voiceLang() : "en-US"; speechSynthesis.speak(u); } catch (e) { }
     } }, [ui.emo("🔊"), t("readAloud")]);
   };
 
@@ -355,11 +355,18 @@
       h("span.sep", { "aria-hidden": "true" }, "·"), h("span", null, t("foot.made")), h("span.sep", { "aria-hidden": "true" }, "·"), h("span", null, "© 2026 Yannie D. Forest. " + t("foot.rights"))]);
   };
 
-  /* ---------- the flags of the three languages, drawn so that they look the same on every device ---------- */
+  /* ---------- the flags of the languages, drawn so that they look the same on every device (since Build 41, the five newer ones as
+     Ingenium draws them, modules/r441.js) ---------- */
   var FLAGS = {
     en: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><rect width="30" height="20" fill="#b22234"/><path d="M0 2.31h30M0 5.38h30M0 8.46h30M0 11.54h30M0 14.62h30M0 17.69h30" stroke="#fff" stroke-width="1.54"/><rect width="13" height="10.77" fill="#3c3b6e"/><g fill="#fff"><circle cx="2.2" cy="1.8" r=".55"/><circle cx="4.9" cy="1.8" r=".55"/><circle cx="7.6" cy="1.8" r=".55"/><circle cx="10.3" cy="1.8" r=".55"/><circle cx="3.5" cy="3.9" r=".55"/><circle cx="6.2" cy="3.9" r=".55"/><circle cx="8.9" cy="3.9" r=".55"/><circle cx="2.2" cy="6" r=".55"/><circle cx="4.9" cy="6" r=".55"/><circle cx="7.6" cy="6" r=".55"/><circle cx="10.3" cy="6" r=".55"/><circle cx="3.5" cy="8.1" r=".55"/><circle cx="6.2" cy="8.1" r=".55"/><circle cx="8.9" cy="8.1" r=".55"/></g></svg>',
     fr: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><rect width="10" height="20" fill="#0055a4"/><rect x="10" width="10" height="20" fill="#ffffff"/><rect x="20" width="10" height="20" fill="#ef4135"/></svg>',
-    ht: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><rect width="30" height="10" fill="#00209f"/><rect y="10" width="30" height="10" fill="#d21034"/><rect x="10.5" y="6.2" width="9" height="7.6" rx=".8" fill="#ffffff"/><path d="M15 12.6V8.9M13.4 9.7l1.6-1.1 1.6 1.1M12.4 12.8h5.2" fill="none" stroke="#1d7a3c" stroke-width=".8" stroke-linecap="round"/></svg>' };
+    ht: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><rect width="30" height="10" fill="#00209f"/><rect y="10" width="30" height="10" fill="#d21034"/><rect x="10.5" y="6.2" width="9" height="7.6" rx=".8" fill="#ffffff"/><path d="M15 12.6V8.9M13.4 9.7l1.6-1.1 1.6 1.1M12.4 12.8h5.2" fill="none" stroke="#1d7a3c" stroke-width=".8" stroke-linecap="round"/></svg>',
+    es: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/><rect x="7.3" y="6.6" width="5" height="1" rx=".4" fill="#AD1519"/><path d="M7.6 7.9h4.4v2.6c0 1.3-1 2.1-2.2 2.1s-2.2-.8-2.2-2.1z" fill="#AD1519"/><path d="M9.8 7.9h2.2v2.6c0 1.3-1 2.1-2.2 2.1z" fill="#C8B100"/></svg>',
+    pt: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><rect width="30" height="20" fill="#009C3B"/><path d="M15 2.4 27.4 10 15 17.6 2.6 10z" fill="#FFDF00"/><circle cx="15" cy="10" r="4.5" fill="#002776"/><path d="M10.7 9.1c3-.6 6.2-.1 8.8 1.6l-.3.8c-2.5-1.6-5.6-2.1-8.4-1.5z" fill="#fff"/></svg>',
+    it: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#CE2B37"/></svg>',
+    nl: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><rect width="30" height="6.67" fill="#AE1C28"/><rect y="6.67" width="30" height="6.66" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#21468B"/></svg>',
+    de: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20"><rect width="30" height="6.67" fill="#000"/><rect y="6.67" width="30" height="6.66" fill="#DD0000"/><rect y="13.33" width="30" height="6.67" fill="#FFCE00"/></svg>'
+  };
   ui.flag = function (code) {
     var doc = new DOMParser().parseFromString(FLAGS[code] || FLAGS.en, "image/svg+xml"), svg = document.importNode(doc.documentElement, true);
     svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false");

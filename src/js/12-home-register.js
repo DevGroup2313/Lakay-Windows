@@ -18,7 +18,7 @@
      day's ledger on ruled paper; what needs seeing to; the latest sales on a receipt roll; and the rooms as drawers with
      enamel jewels. Calm and "reduce motion" hold all of it still (room-home.css). */
   function hourLabel(hr) {
-    try { return new Date(2000, 0, 1, hr).toLocaleTimeString(E.lang === "ht" ? "fr" : E.lang, { hour: "numeric" }); } catch (e) { return String(hr); }
+    try { return new Date(2000, 0, 1, hr).toLocaleTimeString(E.locale(), { hour: "numeric" }); } catch (e) { return String(hr); }
   }
   ui.rooms.home = function (main) {
     var st = B.state(), today = U.dayKey(), r = B.report(today, today), stock = B.stockSummary(), practice = B.mode === "practice";

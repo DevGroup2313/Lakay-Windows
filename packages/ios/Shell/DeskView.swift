@@ -274,7 +274,7 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
             }
             guard let o = body else { return }
             if let night = o["night"] as? Bool { pageNight = night }
-            if let lang = o["lang"] as? String, ["en", "fr", "ht"].contains(lang) { pageLang = lang }
+            if let lang = o["lang"] as? String, ["en", "fr", "ht", "es", "pt", "it", "nl", "de"].contains(lang) { pageLang = lang }
             if let text = o["url"] as? String, let url = URL(string: text),
                let scheme = url.scheme?.lowercased(), ["http", "https"].contains(scheme) {
                 openPage(url, priv: (o["private"] as? Bool) ?? false)
@@ -300,7 +300,7 @@ final class DeskViewController: UIViewController, WKNavigationDelegate, WKUIDele
             }
             guard message.name == "lakayClavis", ClavisSchemeHandler.carried else { return }
             if let night = o["night"] as? Bool { pageNight = night }
-            if let lang = o["lang"] as? String, ["en", "fr", "ht"].contains(lang) { pageLang = lang }
+            if let lang = o["lang"] as? String, ["en", "fr", "ht", "es", "pt", "it", "nl", "de"].contains(lang) { pageLang = lang }
             if let who = o["who"] as? String {
                 openClavis((o["q"] as? String) ?? "", who: who)
             }
@@ -719,8 +719,18 @@ final class LakayBrowserViewController: UIViewController, WKNavigationDelegate, 
         return night ? .lightContent : .darkContent
     }
 
-    private func words(_ en: String, _ fr: String, _ ht: String) -> String {
-        return lang == "fr" ? fr : (lang == "ht" ? ht : en)
+    /// Build 41: the words of this view's own keys in Lakay's eight languages (the five newer ones as Ingenium has them, where it has them)
+    private func words(_ en: String, _ fr: String, _ ht: String, _ es: String, _ pt: String, _ it: String, _ nl: String, _ de: String) -> String {
+        switch lang {
+        case "fr": return fr
+        case "ht": return ht
+        case "es": return es
+        case "pt": return pt
+        case "it": return it
+        case "nl": return nl
+        case "de": return de
+        default: return en
+        }
     }
 
     /// the next page, in the look Lakay's page is in now
@@ -801,12 +811,12 @@ final class LakayBrowserViewController: UIViewController, WKNavigationDelegate, 
         webView.scrollView.showsHorizontalScrollIndicator = false
         webView.translatesAutoresizingMaskIntoConstraints = false
 
-        let done = key("xmark", words("Done", "Terminé", "Fini"), #selector(closeTapped))
-        backButton = key("chevron.left", words("Back", "Retour", "Retou"), #selector(backTapped))
-        forwardButton = key("chevron.right", words("Forward", "Avancer", "Avanse"), #selector(forwardTapped))
-        let reload = key("arrow.clockwise", words("Reload", "Actualiser", "Rechaje"), #selector(reloadTapped))
-        shareButton = key("square.and.arrow.up", words("Share", "Partager", "Pataje"), #selector(shareTapped))
-        let safari = key("safari", words("Open in Safari", "Ouvrir dans Safari", "Louvri l nan Safari"), #selector(safariTapped))
+        let done = key("xmark", words("Done", "Terminé", "Fini", "Hecho", "Concluído", "Fatto", "Klaar", "Fertig"), #selector(closeTapped))
+        backButton = key("chevron.left", words("Back", "Retour", "Retou", "Atrás", "Voltar", "Indietro", "Terug", "Zurück"), #selector(backTapped))
+        forwardButton = key("chevron.right", words("Forward", "Avancer", "Avanse", "Adelante", "Avançar", "Avanti", "Vooruit", "Vorwärts"), #selector(forwardTapped))
+        let reload = key("arrow.clockwise", words("Reload", "Actualiser", "Rechaje", "Volver a cargar", "Recarregar", "Ricarica", "Opnieuw laden", "Neu laden"), #selector(reloadTapped))
+        shareButton = key("square.and.arrow.up", words("Share", "Partager", "Pataje", "Compartir", "Compartilhar", "Condividi", "Delen", "Teilen"), #selector(shareTapped))
+        let safari = key("safari", words("Open in Safari", "Ouvrir dans Safari", "Louvri l nan Safari", "Abrir en Safari", "Abrir no Safari", "Apri in Safari", "Openen in Safari", "In Safari öffnen"), #selector(safariTapped))
 
         titleLabel.font = UIFont(name: "IowanOldStyle-Roman", size: 16) ?? UIFont(name: "Georgia", size: 16) ?? UIFont.systemFont(ofSize: 16)
         titleLabel.textColor = LakayBrowserViewController.ink
@@ -819,7 +829,7 @@ final class LakayBrowserViewController: UIViewController, WKNavigationDelegate, 
         lock.contentMode = .scaleAspectFit
         lock.isHidden = !isPrivate
         lock.isAccessibilityElement = isPrivate
-        lock.accessibilityLabel = words("Private page", "Page privée", "Paj prive")
+        lock.accessibilityLabel = words("Private page", "Page privée", "Paj prive", "Página privada", "Página privada", "Pagina privata", "Privépagina", "Private Seite")
         lock.setContentHuggingPriority(.required, for: .horizontal)
         let heading = UIStackView(arrangedSubviews: [lock, titleLabel])
         heading.axis = .horizontal
@@ -992,7 +1002,7 @@ final class LakayBrowserViewController: UIViewController, WKNavigationDelegate, 
     func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String,
                  initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (Bool) -> Void) {
         let alert = UIAlertController(title: askedBy, message: message, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: words("Cancel", "Annuler", "Anile"), style: .cancel) { _ in completionHandler(false) })
+        alert.addAction(UIAlertAction(title: words("Cancel", "Annuler", "Anile", "Cancelar", "Cancelar", "Annulla", "Annuleren", "Abbrechen"), style: .cancel) { _ in completionHandler(false) })
         alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler(true) })
         present(alert, animated: true)
     }
@@ -1002,7 +1012,7 @@ final class LakayBrowserViewController: UIViewController, WKNavigationDelegate, 
                  completionHandler: @escaping (String?) -> Void) {
         let alert = UIAlertController(title: askedBy, message: prompt, preferredStyle: .alert)
         alert.addTextField { field in field.text = defaultText }
-        alert.addAction(UIAlertAction(title: words("Cancel", "Annuler", "Anile"), style: .cancel) { _ in completionHandler(nil) })
+        alert.addAction(UIAlertAction(title: words("Cancel", "Annuler", "Anile", "Cancelar", "Cancelar", "Annulla", "Annuleren", "Abbrechen"), style: .cancel) { _ in completionHandler(nil) })
         alert.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler(alert.textFields?.first?.text) })
         present(alert, animated: true)
     }

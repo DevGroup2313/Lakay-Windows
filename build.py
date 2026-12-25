@@ -20,6 +20,13 @@ def main():
     js = "\n".join(open(p, encoding="utf-8").read() for p in parts)
     css = "\n".join(open(p, encoding="utf-8").read() for p in sorted(glob.glob(os.path.join(SRC, "css", "*.css"))))
     page = open(os.path.join(SRC, "lakay.html"), encoding="utf-8").read()
+    # The languages beyond English, French and Kreyòl (Build 41, src/js/01-i18n.js): the words of each one build.json offers, from
+    # src/lang/<code>.json, checked against the English they were made from (src/lang/source.json). They go in before the checks
+    # below, so nothing in them can bring code or an outside address either.
+    ph = '"@@LANGS@@"'
+    if js.count(ph) != 1:
+        sys.exit("build stopped: the place for the languages was not found in the code")
+    js = js.replace(ph, js_text(lang_files(info)))
 
     # what the code must never do
     banned = [(r"\beval\s*\(", "eval"), (r"new\s+Function\s*\(", "new Function"), (r"\.innerHTML\b", "innerHTML"),
@@ -226,6 +233,56 @@ def js_text(value):
     return s.replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
 
 
+LANG_MORE = ("es", "pt", "it", "nl", "de")
+
+
+def langs_of(info):
+    """The languages this build offers (build.json "langs"): English, French and Kreyòl always, then those of the five newer ones
+    (Build 41) that are listed, in the family's order. A file in src/lang that is not listed is a draft, and stays out of the page."""
+    ls = info.get("langs") or ["en", "fr", "ht"]
+    if (not isinstance(ls, list) or ls[:3] != ["en", "fr", "ht"] or len(set(ls)) != len(ls)
+            or any(l not in LANG_MORE for l in ls[3:]) or ls[3:] != [l for l in LANG_MORE if l in ls[3:]]):
+        sys.exit("build stopped: langs in build.json must be en, fr and ht, then some of es, pt, it, nl and de, in that order")
+    return ls
+
+
+def lang_files(info):
+    """The words of each newer language build.json offers (Build 41), from src/lang/<code>.json: every line has the English it was
+    made from in src/lang/source.json, the same blanks ({n}, {name}) as that English, and nothing that could become code or reach
+    out of the page."""
+    more, ls = {}, langs_of(info)[3:]
+    if not ls:
+        return more
+    with open(os.path.join(SRC, "lang", "source.json"), encoding="utf-8") as f:
+        src = json.load(f)
+    if not isinstance(src, dict):
+        sys.exit("build stopped: src/lang/source.json is not a table of lines")
+    def blanks(s):
+        return sorted(re.findall(r"\{(\w+)\}", s))
+    for l in ls:
+        p = os.path.join(SRC, "lang", l + ".json")
+        if not os.path.isfile(p):
+            sys.exit("build stopped: build.json offers %s, but src/lang/%s.json is not there" % (l, l))
+        with open(p, encoding="utf-8") as f:
+            d = json.load(f)
+        if not isinstance(d, dict) or not d:
+            sys.exit("build stopped: src/lang/%s.json is not a table of lines" % l)
+        for k, v in d.items():
+            if not re.match(r"^[A-Za-z0-9_.:-]{1,80}$", k):
+                sys.exit("build stopped: a line in src/lang/%s.json has a name that does not belong: %r" % (l, k[:80]))
+            if not isinstance(v, str) or not v.strip():
+                sys.exit("build stopped: the line %s in src/lang/%s.json is empty" % (k, l))
+            if not isinstance(src.get(k), str):
+                sys.exit("build stopped: the line %s in src/lang/%s.json has no English in src/lang/source.json" % (k, l))
+            if blanks(v) != blanks(src[k]):
+                sys.exit("build stopped: the blanks of the line %s in src/lang/%s.json differ from its English" % (k, l))
+            if (re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", v) or re.search(r"<\s*/?\s*script", v, re.I) or "@@" in v
+                    or re.search(r"https?://", v) or "claude.ai" in v or "claudeusercontent" in v):
+                sys.exit("build stopped: the line %s in src/lang/%s.json holds something that does not belong" % (k, l))
+        more[l] = d
+    return more
+
+
 def terms_parts(info):
     """The licence, the notices and the terms, checked: the licence and the notices are what their scripts write; the terms have every text in
     the three languages, with the same blanks ({contact}, {age}) in each; their plain words of the licence are the licence's own
@@ -251,10 +308,11 @@ def terms_parts(info):
 
     def blanks(s):
         return sorted(re.findall(r"\{[a-z]+\}", s))
+    langs = langs_of(info)
     def texts(o, where):
-        if not (isinstance(o, dict) and all(isinstance(o.get(l), str) and o[l].strip() for l in ("en", "fr", "ht"))):
+        if not (isinstance(o, dict) and all(isinstance(o.get(l), str) and o[l].strip() for l in langs)):
             sys.exit("build stopped: the terms miss a language at %s" % where)
-        for l in ("fr", "ht"):
+        for l in langs[1:]:
             if blanks(o[l]) != blanks(o["en"]):
                 sys.exit("build stopped: the terms' blanks differ in %s at %s" % (l, where))
         if set(blanks(o["en"])) - {"{contact}", "{age}"}:

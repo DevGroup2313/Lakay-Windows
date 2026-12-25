@@ -10,14 +10,16 @@
 (function () {
   var U = E.util, h = U.h, t = E.t, B = E.books, ui = E.ui, money = U.money;
   var S = E.studio = { room: "overview", dirty: false };
-  var LANGS = ["en", "fr", "ht"];
+  /* Build 41: every language Lakay speaks (01-i18n.js), each with its own line under the name, its own words and its own thanks */
+  var LANGS = E.LANGS.slice();
   var PALETTES = ["dawn", "amethyst", "indigo", "royal", "burgundy", "graphite"];
   /* each set's colours for its small pictures: the colour, its pale, the night's ground, the colour by night */
   var SWATCH = { dawn: ["#5f67cc", "#e7e6f5", "#12121c", "#b0b5f5"], amethyst: ["#5b3fa8", "#e8e0f6", "#110f17", "#c4b0f0"], indigo: ["#3f4797", "#e6e3f5", "#0f1018", "#aab2ee"],
     royal: ["#1b5e8c", "#dde9f2", "#0d1217", "#8fc3ea"], burgundy: ["#7a2e3b", "#eedfdd", "#130f10", "#eaa3b0"], graphite: ["#3a4150", "#e3e4e8", "#101113", "#c3cad8"] };
   var LIMIT = { app: 40, tagline: 70, word: 2000, lines: 300, thanks: 80 };
 
-  function blank() { return { v: 2, names: { app: "", tagline: { en: "", fr: "", ht: "" } }, words: { en: {}, fr: {}, ht: {} }, look: { palette: "dawn", density: "compact" }, receipt: { lines: "", thanks: { en: "", fr: "", ht: "" } } }; }
+  function each(v) { var o = {}; LANGS.forEach(function (l) { o[l] = typeof v === "function" ? v() : v; }); return o; }
+  function blank() { return { v: 2, names: { app: "", tagline: each("") }, words: each(function () { return {}; }), look: { palette: "dawn", density: "compact" }, receipt: { lines: "", thanks: each("") } }; }
   function clip(s, n) { return (typeof s === "string" ? s : "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").slice(0, n); }
   /* Only what the Studio knows, only text, within limits: anything else in a file is left out. */
   E.cleanCustom = function (c) {
@@ -148,7 +150,7 @@
 
   /* ---------- Your Lakay: how it stands now, with the way into each part ---------- */
   PANES.overview = function (pane) {
-    var st = B.state(), c = cur(), n = LANGS.map(function (l) { return Object.keys(c.words[l]).length; }), words = n[0] + n[1] + n[2], lines = E.receiptLines().length;
+    var st = B.state(), c = cur(), n = LANGS.map(function (l) { return Object.keys(c.words[l]).length; }), words = n.reduce(function (a, b) { return a + b; }, 0), lines = E.receiptLines().length;
     function fact(room, icon, main, sub) {
       return h("li", null, h("button.std-fact", { type: "button", "data-go": room, onclick: function () { S.go(room); } }, [h("span.dept-jewel.sm", { "aria-hidden": "true" }, U.icon(icon)),
         h("span.std-fact-t", null, [h("small", null, t("studio.r." + room)), h("b", null, main), h("span", null, sub)]), h("span.std-fact-go", { "aria-hidden": "true" }, U.icon("next"))]));
@@ -160,7 +162,7 @@
         h("ul.std-facts#stdFacts", null, [
           fact("names", "tag", c.names.app || t("studio.ov.lakay"), st.settings.storeName + " · " + st.settings.ownerName),
           fact("words", "edit", words ? t(words === 1 ? "studio.ov.words1" : "studio.ov.wordsN", { n: words }) : t("studio.ov.wordsNone"),
-            words ? LANGS.map(function (l, i) { return t("studio.lang." + l) + " " + n[i]; }).join(" · ") : t("studio.ov.wordsAll")),
+            words ? LANGS.map(function (l, i) { return n[i] ? t("studio.lang." + l) + " " + n[i] : ""; }).filter(Boolean).join(" · ") : t("studio.ov.wordsAll")),
           fact("look", "palette", t("studio.pal." + c.look.palette), t("studio.density." + c.look.density)),
           fact("receipt", "receipt", lines ? t(lines === 1 ? "studio.ov.lines1" : "studio.ov.lines", { n: lines }) : t("studio.ov.linesNone"), "“" + E.thanks() + "”")])])]));
     pane.appendChild(h("p.std-foot", null, [U.icon("lock"), h("span", null, t("studio.foot"))]));
@@ -184,7 +186,7 @@
       var nm = app.value.trim() || "Lakay", tg = tags[E.lang].value.trim() || E.original("door.tag", E.lang), so = store.value.trim() || "…";
       spots.forEach(function (n) { var k = n.getAttribute("data-kind"); n.textContent = k === "name" ? nm : k === "word" ? nm : k === "tag" ? tg : so; });
     }
-    onEdit([app, store, owner, tags.en, tags.fr, tags.ht], paint);
+    onEdit([app, store, owner].concat(LANGS.map(function (l) { return tags[l]; })), paint);
     paint();
     var saveKey = h("button.key.primary#stNamesSave", { type: "button", onclick: function () {
       if (!store.value.trim()) return ui.fieldError(store, t("setup.needStore"));
@@ -382,13 +384,14 @@
     /* the receipt as it would print with what is typed now (nothing is kept until Save) */
     function node() {
       var keep = E.custom, keepNote = st.settings.receiptNote, out;
-      E.custom = E.cleanCustom({ v: 2, names: cur().names, words: cur().words, look: cur().look, receipt: { lines: lines.value, thanks: { en: thanks.en.value, fr: thanks.fr.value, ht: thanks.ht.value } } });
+      var th = {}; LANGS.forEach(function (l) { th[l] = thanks[l].value; });
+      E.custom = E.cleanCustom({ v: 2, names: cur().names, words: cur().words, look: cur().look, receipt: { lines: lines.value, thanks: th } });
       st.settings.receiptNote = note.value.trim();
       try { out = E.register.receiptNode(sample()); } finally { E.custom = keep; st.settings.receiptNote = keepNote; }
       return out;
     }
     function paint() { U.clear(paper); paper.appendChild(node()); }
-    onEdit([lines, note, thanks.en, thanks.fr, thanks.ht], paint);
+    onEdit([lines, note].concat(LANGS.map(function (l) { return thanks[l]; })), paint);
     var saveKey = h("button.key.primary#stReceiptSave", { type: "button", onclick: function () {
       var next = cur(); next.receipt.lines = lines.value; LANGS.forEach(function (l) { next.receipt.thanks[l] = thanks[l].value.trim(); });
       saveKey.disabled = true;

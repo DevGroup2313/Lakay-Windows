@@ -10,7 +10,7 @@
   var U = E.util, h = U.h, t = E.t, B = E.books, ui = E.ui, money = U.money;
   var I = E.inventory = { dept: null, filter: "active", q: "", page: 0, svc: { period: "today", provider: "all", q: "", page: 0 } };
   var PAGE = 50;
-  function fmtN(n) { try { return Number(n).toLocaleString(E.lang === "ht" ? "fr" : E.lang); } catch (e) { return String(n); } }
+  function fmtN(n) { try { return Number(n).toLocaleString(E.locale()); } catch (e) { return String(n); } }
   I.show = function (dept) { I.dept = dept || "all"; I.q = ""; I.page = 0; U.prefSet("invDept", I.dept); if (ui.current === "inventory") draw(true); else ui.go("inventory"); };
   function deptName(id) { if (id === "all") return t("inv.allDepts"); return ui.catName(B.state().cats[id]); }
   function lede(id) { return E.has("dept." + id) ? t("dept." + id) : ""; }

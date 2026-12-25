@@ -8,11 +8,13 @@
    soft periwinkle seat, which glides to a new choice while its tick draws itself; the list says its words in the new language for a
    moment, and closes. A letter finds a language (E, F, K, or its name in the language in use); the arrows, Home and End move through
    it; Escape or Tab closes it, a press outside it too. Once a language is chosen, the flag turns like a coin. By Day and by Night in
-   Lakay's own slab and periwinkle; under Calm, nothing moves (lakay.css). */
+   Lakay's own slab and periwinkle; under Calm, nothing moves (lakay.css).
+   Build 41: eight languages (01-i18n.js, E.LANGS). As Ingenium's list, one column holds up to eight, two columns more than eight;
+   the same letter again goes on to the next language it begins (E: English, then Español). */
 "use strict";
 (function () {
   var U = E.util, h = U.h, t = E.t, ui = E.ui;
-  var LANGS = ["en", "fr", "ht"];
+  var LANGS = E.LANGS.slice();
   var NS = "http://www.w3.org/2000/svg";
   var pop = null, grid = null, seat = null, title = null, say = null, foot = null, from = null, fromId = "", shutT = 0, chooseT = [];
   var LAST = {};  /* the language each flag key last showed, by its id: a key drawn again just after a choice turns like a coin */
@@ -31,11 +33,13 @@
   }
 
   /* ---------- a flag key: the flag of the language in use; pressed, the list opens beside it ---------- */
-  ui.langKey = function (id, onLang, cls) {
+  ui.langKey = function (id, onLang, cls, named) {
     var was = LAST[id], turn = !!was && was !== E.lang && Date.now() - chosenAt < 2000;
+    /* the flag; and, where the caller asks (Settings, since Build 41), the language's own name beside it */
+    function face(l) { return named ? [ui.flag(l), h("span.lk-lang-n", { lang: E.htmlLang(l) }, t("lang." + l))] : [ui.flag(l)]; }
     /* dressed as a top bar key, or as the caller asks (the terms' flag is dressed as their tabs) */
     var k = h("button.lk-lang.lang." + (cls || "cl-key") + "#" + id, { type: "button", title: said(), "aria-label": said(),
-      "aria-haspopup": "dialog", "aria-expanded": String(isOpen() && fromId === id), "aria-controls": "lkLangPop", translate: "no" }, ui.flag(turn && !calm() ? was : E.lang));
+      "aria-haspopup": "dialog", "aria-expanded": String(isOpen() && fromId === id), "aria-controls": "lkLangPop", translate: "no" }, face(turn && !calm() ? was : E.lang));
     k.__onLang = onLang || null;
     if (isOpen() && fromId === id) k.setAttribute("data-no-tip", "");
     k.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); if (isOpen() && fromId === id) close(true); else open(k); });
@@ -44,7 +48,7 @@
     /* drawn again just after a language was chosen in the list: the old flag turns edge on and comes round as the new one */
     if (turn && !calm()) {
       k.classList.add("lk-turn");
-      setTimeout(function () { U.clear(k); k.appendChild(ui.flag(E.lang)); }, 190);
+      setTimeout(function () { U.clear(k); face(E.lang).forEach(function (n) { k.appendChild(n); }); }, 190);
       setTimeout(function () { k.classList.remove("lk-turn"); }, 460);
     }
     return k;
@@ -78,6 +82,8 @@
   function second(c) { return c === E.lang ? "" : t("lang.in." + c); }
   function rows() {
     U.clear(grid);
+    var cols = LANGS.length > 8 ? 2 : 1;
+    grid.style.setProperty("--cols", String(cols)); pop.style.setProperty("--lp-w", (cols > 1 ? cols * 236 + 18 : 264) + "px");
     seat = h("span.lk-lp-seat", { "aria-hidden": "true" });
     grid.appendChild(seat);
     LANGS.forEach(function (c, i) {
@@ -169,9 +175,11 @@
   var typed = "", typedAt = 0;
   function nav(e) {
     var rs = Array.prototype.slice.call(grid.querySelectorAll(".lk-lp-row")); if (!rs.length) return;
-    var i = rs.indexOf(document.activeElement), j = -1;
-    if (e.key === "ArrowDown" || e.key === "ArrowRight") j = i < 0 ? 0 : Math.min(rs.length - 1, i + 1);
-    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") j = i < 0 ? 0 : Math.max(0, i - 1);
+    var i = rs.indexOf(document.activeElement), j = -1, cols = parseInt(grid.style.getPropertyValue("--cols"), 10) || 1;
+    if (e.key === "ArrowDown") j = i < 0 ? 0 : Math.min(rs.length - 1, i + cols);
+    else if (e.key === "ArrowUp") j = i < 0 ? 0 : Math.max(0, i - cols);
+    else if (e.key === "ArrowRight") j = i < 0 ? 0 : Math.min(rs.length - 1, i + 1);
+    else if (e.key === "ArrowLeft") j = i < 0 ? 0 : Math.max(0, i - 1);
     else if (e.key === "Home") j = 0; else if (e.key === "End") j = rs.length - 1;
     else if (e.key === "Tab") { e.preventDefault(); close(true); return; }
     else if (e.key && e.key.length === 1 && /\S/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {

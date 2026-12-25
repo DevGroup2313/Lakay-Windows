@@ -109,7 +109,8 @@
 
     /* display */
     main.appendChild(sec("set-display", "set.display", "tip.calm", h("div.form-grid", null, [
-      h("div.field", null, [h("p.label", null, t("language")), ui.seg([["en", "English"], ["fr", "Français"], ["ht", "Kreyòl"]], E.lang, function (l) { E.setLang(l); ui.shell(); ui.go("settings", true); }, t("language"))]),
+      /* Build 41: eight languages, chosen from the flag's list (33-lang.js), as in the top bar */
+      h("div.field", null, [h("p.label", null, t("language")), h("div.set-lang", null, ui.langKey("setLang", function () { ui.shell(); ui.go("settings", true); }, "key", true))]),
       h("div.field", null, [h("p.label", null, t("theme")), ui.seg([["day", t("theme.day"), "sun"], ["night", t("theme.night"), "moon"], ["auto", t("theme.auto"), "auto"]], U.prefGet("theme", "auto"), function (v) { U.prefSet("theme", v); ui.applyLook(); }, t("theme"))]),
       h("div.field", null, [h("p.label", null, t("set.size")), ui.seg([["m", t("set.sizeM")], ["l", t("set.sizeL")], ["xl", t("set.sizeXL")]], U.prefGet("size", "m"), function (v) { U.prefSet("size", v); ui.applyLook(); }, t("set.size"))]),
       h("div.field", null, [h("p.label", null, t("set.calm")), ui.seg([["0", t("off")], ["1", t("on")]], U.prefGet("calm", "0"), function (v) { U.prefSet("calm", v); ui.applyLook(); }, t("set.calm")), h("p.hint", null, t("set.calmHint"))])])));

@@ -98,6 +98,9 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 public class ShellActivity extends Activity {
+    /* Build 41: the languages Lakay's page speaks */
+    static final java.util.List<String> PAGE_LANGS = java.util.Arrays.asList("en", "fr", "ht", "es", "pt", "it", "nl", "de");
+
     static final String HOST = "appassets.androidplatform.net";
     static final String PREFIX = "/assets/";
     static final String TAG = "EmporiumShell";
@@ -315,7 +318,7 @@ public class ShellActivity extends Activity {
             runOnUiThread(new Runnable() {
                 @Override public void run() {
                     pageNight = "night".equals(look);
-                    if ("fr".equals(lang) || "ht".equals(lang) || "en".equals(lang)) pageLang = lang;
+                    if (PAGE_LANGS.contains(lang)) pageLang = lang;
                     openBrowser(url, pageNight, pageLang, priv);
                 }
             });
@@ -336,7 +339,7 @@ public class ShellActivity extends Activity {
             runOnUiThread(new Runnable() {
                 @Override public void run() {
                     pageNight = "night".equals(look);
-                    if ("fr".equals(lang) || "ht".equals(lang) || "en".equals(lang)) pageLang = lang;
+                    if (PAGE_LANGS.contains(lang)) pageLang = lang;
                     openClavis(q == null ? "" : q, who);
                 }
             });
@@ -738,10 +741,10 @@ public class ShellActivity extends Activity {
             bar.setOrientation(HORIZONTAL);
             bar.setGravity(Gravity.CENTER_VERTICAL);
             bar.setPadding(dp(8), dp(6), dp(8), dp(6));
-            Key done = key(Key.DONE, words("Done", "Terminé", "Fini"));
-            back = key(Key.BACK, words("Back", "Retour", "Retou"));
-            forward = key(Key.FORWARD, words("Forward", "Avancer", "Avanse"));
-            Key reload = key(Key.RELOAD, words("Reload", "Actualiser", "Rechaje"));
+            Key done = key(Key.DONE, words("Done", "Terminé", "Fini", "Hecho", "Concluído", "Fatto", "Klaar", "Fertig"));
+            back = key(Key.BACK, words("Back", "Retour", "Retou", "Atrás", "Voltar", "Indietro", "Terug", "Zurück"));
+            forward = key(Key.FORWARD, words("Forward", "Avancer", "Avanse", "Adelante", "Avançar", "Avanti", "Vooruit", "Vorwärts"));
+            Key reload = key(Key.RELOAD, words("Reload", "Actualiser", "Rechaje", "Volver a cargar", "Recarregar", "Ricarica", "Opnieuw laden", "Neu laden"));
             title = new TextView(c);
             title.setTypeface(Typeface.SERIF);
             title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
@@ -750,22 +753,22 @@ public class ShellActivity extends Activity {
             title.setGravity(Gravity.CENTER);
             if (this.priv) {
                 title.setCompoundDrawablePadding(dp(5));
-                title.setContentDescription(words("Private page", "Page privée", "Paj prive"));
+                title.setContentDescription(words("Private page", "Page privée", "Paj prive", "Página privada", "Página privada", "Pagina privata", "Privépagina", "Private Seite"));
             }
             bar.addView(done); bar.addView(back); bar.addView(forward); bar.addView(reload);
             LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
             tl.leftMargin = dp(8); tl.rightMargin = dp(8);
             bar.addView(title, tl);
             if (!clavis) {
-                Key share = key(Key.SHARE, words("Share", "Partager", "Pataje"));
-                Key outside = key(Key.OUTSIDE, words("Open in the tablet's browser", "Ouvrir dans le navigateur de la tablette", "Louvri l nan navigatè tablèt la"));
+                Key share = key(Key.SHARE, words("Share", "Partager", "Pataje", "Compartir", "Compartilhar", "Condividi", "Delen", "Teilen"));
+                Key outside = key(Key.OUTSIDE, words("Open in the tablet's browser", "Ouvrir dans le navigateur de la tablette", "Louvri l nan navigatè tablèt la", "Abrir en el navegador de la tableta", "Abrir no navegador do tablet", "Apri nel browser del tablet", "Openen in de browser van de tablet", "Im Browser des Tablets öffnen"));
                 bar.addView(share); bar.addView(outside);
                 share.setOnClickListener(new OnClickListener() { @Override public void onClick(View v) {
                     String u = site.getUrl(); if (u == null) return;
                     Intent send = new Intent(Intent.ACTION_SEND);
                     send.setType("text/plain");
                     send.putExtra(Intent.EXTRA_TEXT, u);
-                    try { startActivity(Intent.createChooser(send, words("Share", "Partager", "Pataje"))); } catch (Exception ignored) { }
+                    try { startActivity(Intent.createChooser(send, words("Share", "Partager", "Pataje", "Compartir", "Compartilhar", "Condividi", "Delen", "Teilen"))); } catch (Exception ignored) { }
                 } });
                 outside.setOnClickListener(new OnClickListener() { @Override public void onClick(View v) {
                     String u = site.getUrl(); if (u == null) return;
@@ -922,7 +925,19 @@ public class ShellActivity extends Activity {
             if (calm()) fill.setScaleX(p / 100f); else fill.animate().scaleX(p / 100f).setDuration(160).start();
         }
 
-        String words(String en, String fr, String ht) { return "fr".equals(lang) ? fr : ("ht".equals(lang) ? ht : en); }
+        /* Build 41: the words of this view's own keys in Lakay's eight languages (the five newer ones as Ingenium has them, where it has them) */
+        String words(String en, String fr, String ht, String es, String pt, String it, String nl, String de) {
+            switch (lang) {
+                case "fr": return fr;
+                case "ht": return ht;
+                case "es": return es;
+                case "pt": return pt;
+                case "it": return it;
+                case "nl": return nl;
+                case "de": return de;
+                default: return en;
+            }
+        }
 
         int dp(int v) { return Math.round(v * getResources().getDisplayMetrics().density); }
 
