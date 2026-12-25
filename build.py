@@ -69,7 +69,7 @@ def main():
         sys.exit("build stopped: the place for the emoji pictures was not found in the code")
     js = js.replace('"/*@@EMOJI@@*/"', json.dumps(pics))
     # Ownership, terms and privacy (Build 26, src/js/31-terms.js): the licence (LICENCE.txt, made by
-    # release/licence/make_licence.py), the terms and the privacy notice (src/terms/terms.json, in English, French and Kreyòl)
+    # release/licence/make_licence.py), the terms and the privacy notice (src/terms/terms.json, in every language offered)
     # and the notices of others' software (THIRD_PARTY_NOTICES.txt) go into the page as text. They go in after the checks
     # above, because the notices name the web pages of the licences they quote: the page shows those addresses and never
     # reaches them (its policy is unchanged). The same terms are written beside the licence as TERMS.txt and PRIVACY.txt.
@@ -79,7 +79,7 @@ def main():
         if js.count(ph) != 1:
             sys.exit("build stopped: the place for %s was not found in the code" % name)
         js = js.replace(ph, js_text(val))
-    write_terms_texts(terms)
+    write_terms_texts(terms, langs_of(info))
     # The browser (Build 28, src/js/32-browser.js): where words typed in its address go when Clavis is not there to take them
     # (a private tab, a phone, the web app). One address, from build.json, put in after the checks above, as the terms are:
     # the page never reaches it itself; it hands it to a tab of Lakay's browser, or to the device's own browser.
@@ -344,11 +344,15 @@ def terms_parts(info):
     return licence, notices, terms
 
 
-def write_terms_texts(terms):
+def write_terms_texts(terms, langs=("en", "fr", "ht")):
     """TERMS.txt and PRIVACY.txt beside LICENCE.txt, laid out as Ingenium's: the name, the title, the version and the maker, a
-    rule, then each section, its heading in capitals and its words wrapped at 76 characters. In English, which applies."""
+    rule, then each section, its heading in capitals and its words wrapped at 76 characters. In English, which applies; the last
+    lines name the other languages the build offers (Build 41)."""
     import textwrap
     contact = terms.get("contact") or "the contact shown in Lakay, in About, Terms and privacy"
+    names = {"fr": "French", "ht": "Kreyòl", "es": "Spanish", "pt": "Portuguese (Brazil)", "it": "Italian", "nl": "Dutch", "de": "German"}
+    others = [names[l] for l in langs if l != "en"]
+    also = ", ".join(others[:-1]) + " and " + others[-1]
     def fill(s):
         s = s.replace("{contact}", contact).replace("{age}", "the age the lawyer sets")
         return textwrap.fill(s, width=76, break_long_words=False, break_on_hyphens=False)
@@ -356,7 +360,7 @@ def write_terms_texts(terms):
         out = ["LAKAY", title, "%s. Made by Yannie D. Forest." % terms["version"]["en"], "", "=" * 76, ""]
         for x in terms[part]:
             out += [x["h"]["en"].upper(), "", fill(x["b"]["en"]), ""]
-        out += ["=" * 76, fill("In Lakay, these texts are also given in French and Kreyòl. If a translation ever differs from this English text, the English applies. Copyright (c) 2026 Yannie D. Forest. All rights reserved. See LICENCE.txt.")]
+        out += ["=" * 76, fill("In Lakay, these texts are also given in %s. If a translation ever differs from this English text, the English applies. Copyright (c) 2026 Yannie D. Forest. All rights reserved. See LICENCE.txt." % also)]
         text = "\n".join(out).rstrip("\n") + "\n"
         if max(len(l) for l in text.split("\n")) > 76:
             sys.exit("build stopped: a line of %s is longer than 76 characters" % name)

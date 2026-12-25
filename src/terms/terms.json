@@ -2,79 +2,144 @@
  "version": {
   "en": "Version 4, 24 December 2026",
   "fr": "Version 4, 24 décembre 2026",
-  "ht": "Vèsyon 4, 24 desanm 2026"
+  "ht": "Vèsyon 4, 24 desanm 2026",
+  "es": "Versión 4, 24 de diciembre de 2026",
+  "pt": "Versão 4, 24 de dezembro de 2026",
+  "it": "Versione 4, 24 dicembre 2026",
+  "nl": "Versie 4, 24 december 2026",
+  "de": "Version 4, 24. Dezember 2026"
  },
  "short": [
   {
    "t": {
     "en": "The books stay in the store",
     "fr": "Les livres restent au magasin",
-    "ht": "Liv yo rete nan magazen an"
+    "ht": "Liv yo rete nan magazen an",
+    "es": "Los libros se quedan en la tienda",
+    "pt": "Os livros ficam na loja",
+    "it": "I libri restano nel negozio",
+    "nl": "De boeken blijven in de winkel",
+    "de": "Die Bücher bleiben im Geschäft"
    },
    "b": {
     "en": "Sales, stock, people and every record are kept on the store's own devices, sealed.",
     "fr": "Ventes, stock, personnel et chaque écriture sont gardés sur les propres appareils du magasin, scellés.",
-    "ht": "Vant, stòk, moun ak chak anrejistreman rete sou pwòp aparèy magazen an, sele."
+    "ht": "Vant, stòk, moun ak chak anrejistreman rete sou pwòp aparèy magazen an, sele.",
+    "es": "Las ventas, las existencias, las personas y cada registro se guardan sellados en los propios dispositivos de la tienda.",
+    "pt": "As vendas, o estoque, as pessoas e cada registro ficam guardados, selados, nos próprios dispositivos da loja.",
+    "it": "Vendite, scorte, persone e ogni registrazione sono conservate, sigillate, sui dispositivi del negozio stesso.",
+    "nl": "Verkopen, voorraad, mensen en elke registratie worden verzegeld bewaard op de eigen apparaten van de winkel.",
+    "de": "Verkäufe, Bestand, Personen und jeder Eintrag werden versiegelt auf den eigenen Geräten des Geschäfts aufbewahrt."
    }
   },
   {
    "t": {
     "en": "Nothing goes to its maker",
     "fr": "Rien ne part chez son auteur",
-    "ht": "Anyen pa ale kay moun ki fè l la"
+    "ht": "Anyen pa ale kay moun ki fè l la",
+    "es": "Nada va a su autor",
+    "pt": "Nada vai para o autor",
+    "it": "Niente va al suo autore",
+    "nl": "Niets gaat naar de maker",
+    "de": "Nichts geht an den Urheber"
    },
    "b": {
     "en": "No account with its maker, no analytics, no usage reports, no automatic update check. The Browser goes online only when someone opens a site or searches in it.",
     "fr": "Aucun compte chez son auteur, aucune statistique, aucun rapport d'usage, aucune vérification automatique de mise à jour. L'Internet ne va en ligne que quand quelqu'un y ouvre un site ou y fait une recherche.",
-    "ht": "Pa gen kont kay moun ki fè l la, pa gen estatistik, pa gen rapò sou itilizasyon, pa gen verifikasyon mizajou otomatik. Entenet ale sou entènèt sèlman lè yon moun louvri yon sit oswa fè yon rechèch ladan l."
+    "ht": "Pa gen kont kay moun ki fè l la, pa gen estatistik, pa gen rapò sou itilizasyon, pa gen verifikasyon mizajou otomatik. Entenet ale sou entènèt sèlman lè yon moun louvri yon sit oswa fè yon rechèch ladan l.",
+    "es": "Ninguna cuenta con su autor, ninguna analítica, ningún informe de uso, ninguna comprobación automática de actualizaciones. El Navegador solo se conecta cuando alguien abre un sitio o busca en él.",
+    "pt": "Nenhuma conta com o autor, nenhuma análise, nenhum relatório de uso, nenhuma verificação automática de atualizações. O Navegador só fica on-line quando alguém abre um site ou faz uma busca nele.",
+    "it": "Nessun account presso il suo autore, nessuna analisi, nessun rapporto d'uso, nessun controllo automatico degli aggiornamenti. Il Browser va online solo quando qualcuno vi apre un sito o vi fa una ricerca.",
+    "nl": "Geen account bij de maker, geen analyses, geen gebruiksrapporten, geen automatische controle op updates. De Browser gaat alleen online als iemand er een site opent of erin zoekt.",
+    "de": "Kein Konto beim Urheber, keine Analysen, keine Nutzungsberichte, keine automatische Suche nach Updates. Der Browser geht nur online, wenn jemand darin eine Website öffnet oder sucht."
    }
   },
   {
    "t": {
     "en": "Sealed with your passwords",
     "fr": "Scellé par vos mots de passe",
-    "ht": "Sele ak modpas ou yo"
+    "ht": "Sele ak modpas ou yo",
+    "es": "Sellado con tus contraseñas",
+    "pt": "Selado com as suas senhas",
+    "it": "Sigillato con le tue password",
+    "nl": "Verzegeld met je wachtwoorden",
+    "de": "Versiegelt mit deinen Passwörtern"
    },
    "b": {
     "en": "Without a password or the Master Key, no one can open the books, not even its maker.",
     "fr": "Sans un mot de passe ou la Clé maîtresse, personne ne peut ouvrir les livres, pas même son auteur.",
-    "ht": "San yon modpas oswa Kle Mèt la, pèsonn pa ka louvri liv yo, menm moun ki fè l la."
+    "ht": "San yon modpas oswa Kle Mèt la, pèsonn pa ka louvri liv yo, menm moun ki fè l la.",
+    "es": "Sin una contraseña o la Llave maestra, nadie puede abrir los libros, ni siquiera su autor.",
+    "pt": "Sem uma senha ou a Chave mestra, ninguém consegue abrir os livros, nem mesmo o autor.",
+    "it": "Senza una password o la Chiave maestra, nessuno può aprire i libri, nemmeno il suo autore.",
+    "nl": "Zonder een wachtwoord of de Hoofdsleutel kan niemand de boeken openen, zelfs de maker niet.",
+    "de": "Ohne ein Passwort oder den Generalschlüssel kann niemand die Bücher öffnen, nicht einmal der Urheber."
    }
   },
   {
    "t": {
     "en": "Never a card or passport number",
     "fr": "Jamais un numéro de carte ou de passeport",
-    "ht": "Janm yon nimewo kat oswa paspò"
+    "ht": "Janm yon nimewo kat oswa paspò",
+    "es": "Nunca un número de tarjeta o de pasaporte",
+    "pt": "Nunca um número de cartão ou de passaporte",
+    "it": "Mai un numero di carta o di passaporto",
+    "nl": "Nooit een kaartnummer of paspoortnummer",
+    "de": "Nie eine Kartennummer, nie eine Passnummer"
    },
    "b": {
     "en": "Lakay never takes a card's number or anyone's papers; a client's name only if the store's owner turns it on.",
     "fr": "Lakay ne prend jamais le numéro d'une carte ni les papiers de personne ; le nom d'un client seulement si le propriétaire du magasin l'active.",
-    "ht": "Lakay pa janm pran nimewo yon kat ni papye pèsonn; non yon kliyan sèlman si mèt magazen an aktive sa."
+    "ht": "Lakay pa janm pran nimewo yon kat ni papye pèsonn; non yon kliyan sèlman si mèt magazen an aktive sa.",
+    "es": "Lakay nunca toma el número de una tarjeta ni los documentos de nadie; el nombre de un cliente, solo si el propietario de la tienda lo activa.",
+    "pt": "O Lakay nunca pega o número de um cartão nem os documentos de ninguém; o nome de um cliente, só se o proprietário da loja ativar isso.",
+    "it": "Lakay non prende mai il numero di una carta né i documenti di nessuno; il nome di un cliente solo se il titolare del negozio lo attiva.",
+    "nl": "Lakay neemt nooit het nummer van een kaart of iemands papieren; de naam van een klant alleen als de eigenaar van de winkel dat aanzet.",
+    "de": "Lakay nimmt nie die Nummer einer Karte oder die Papiere einer Person; den Namen eines Kunden nur, wenn der Inhaber des Geschäfts es einschaltet."
    }
   },
   {
    "t": {
     "en": "Only between your own devices",
     "fr": "Seulement entre vos propres appareils",
-    "ht": "Sèlman ant pwòp aparèy ou yo"
+    "ht": "Sèlman ant pwòp aparèy ou yo",
+    "es": "Solo entre tus propios dispositivos",
+    "pt": "Só entre os seus próprios dispositivos",
+    "it": "Solo tra i tuoi dispositivi",
+    "nl": "Alleen tussen je eigen apparaten",
+    "de": "Nur zwischen deinen eigenen Geräten"
    },
    "b": {
     "en": "Changes travel sealed, by file or through the store's own relays at home, which cannot read them.",
     "fr": "Les changements voyagent scellés, par fichier ou par les propres relais du magasin à la maison, qui ne peuvent pas les lire.",
-    "ht": "Chanjman yo vwayaje sele, pa fichye oswa nan pwòp relè magazen an lakay, ki pa ka li yo."
+    "ht": "Chanjman yo vwayaje sele, pa fichye oswa nan pwòp relè magazen an lakay, ki pa ka li yo.",
+    "es": "Los cambios viajan sellados, por archivo o a través de los propios relés de la tienda en casa, que no pueden leerlos.",
+    "pt": "As alterações viajam seladas, por arquivo ou pelos próprios relés da loja em casa, que não conseguem lê-las.",
+    "it": "Le modifiche viaggiano sigillate, tramite file o attraverso i relay del negozio stesso a casa, che non possono leggerle.",
+    "nl": "Wijzigingen reizen verzegeld, per bestand of via de eigen relays van de winkel thuis, die ze niet kunnen lezen.",
+    "de": "Änderungen reisen versiegelt, per Datei oder über die eigenen Relais des Geschäfts zu Hause, die sie nicht lesen können."
    }
   },
   {
    "t": {
     "en": "The store's books are the store's",
     "fr": "Les livres du magasin sont au magasin",
-    "ht": "Liv magazen an se pou magazen an"
+    "ht": "Liv magazen an se pou magazen an",
+    "es": "Los libros de la tienda son de la tienda",
+    "pt": "Os livros da loja são da loja",
+    "it": "I libri del negozio sono del negozio",
+    "nl": "De boeken van de winkel zijn van de winkel",
+    "de": "Die Bücher des Geschäfts gehören dem Geschäft"
    },
    "b": {
     "en": "What the store records belongs to the store (licence, clause 3.6). Reports and pay are aids: check them with an accountant.",
     "fr": "Ce que le magasin enregistre appartient au magasin (licence, clause 3.6). Rapports et paie sont des aides : vérifiez-les avec un comptable.",
-    "ht": "Sa magazen an anrejistre se pou magazen an (lisans, kloz 3.6). Rapò ak peman se èd: verifye yo ak yon kontab."
+    "ht": "Sa magazen an anrejistre se pou magazen an (lisans, kloz 3.6). Rapò ak peman se èd: verifye yo ak yon kontab.",
+    "es": "Lo que la tienda registra pertenece a la tienda (licencia, cláusula 3.6). Los informes y la paga son ayudas: compruébalos con un contable.",
+    "pt": "O que a loja registra pertence à loja (licença, cláusula 3.6). Os relatórios e os salários são ajudas: confira-os com um contador.",
+    "it": "Ciò che il negozio registra appartiene al negozio (licenza, clausola 3.6). Report e paga sono aiuti: verificali con un commercialista.",
+    "nl": "Wat de winkel registreert, is van de winkel (licentie, artikel 3.6). Rapporten en loon zijn hulpmiddelen: laat ze nakijken door een boekhouder.",
+    "de": "Was das Geschäft erfasst, gehört dem Geschäft (Lizenz, Klausel 3.6). Berichte und Lohn sind Hilfen: Prüfe sie mit der Steuerberatung."
    }
   }
  ],
@@ -83,156 +148,286 @@
    "h": {
     "en": "1. These terms and the licence",
     "fr": "1. Ces conditions et la licence",
-    "ht": "1. Kondisyon sa yo ak lisans lan"
+    "ht": "1. Kondisyon sa yo ak lisans lan",
+    "es": "1. Estas condiciones y la licencia",
+    "pt": "1. Estes termos e a licença",
+    "it": "1. Queste condizioni e la licenza",
+    "nl": "1. Deze voorwaarden en de licentie",
+    "de": "1. Diese Bedingungen und die Lizenz"
    },
    "b": {
     "en": "These terms say how Lakay may be used. Who owns it, and who may use, copy or share it, is set out in its licence (in About, and in Settings, Ownership). If they ever differ, the licence applies.",
     "fr": "Ces conditions disent comment Lakay peut être utilisé. À qui il appartient, et qui peut l'utiliser, le copier ou le partager, est fixé par sa licence (dans À propos, et dans Réglages, Propriété). Si elles diffèrent un jour, la licence s'applique.",
-    "ht": "Kondisyon sa yo di kijan yo ka itilize Lakay. Ki moun li ye pou li, ak ki moun ki ka itilize l, kopye l oswa pataje l, se lisans li ki di sa (nan Apwopo, ak nan Reglaj, Pwopriyete). Si yo ta janm diferan, se lisans lan ki aplike."
+    "ht": "Kondisyon sa yo di kijan yo ka itilize Lakay. Ki moun li ye pou li, ak ki moun ki ka itilize l, kopye l oswa pataje l, se lisans li ki di sa (nan Apwopo, ak nan Reglaj, Pwopriyete). Si yo ta janm diferan, se lisans lan ki aplike.",
+    "es": "Estas condiciones dicen cómo se puede usar Lakay. Quién es su propietario, y quién puede usarlo, copiarlo o compartirlo, lo establece su licencia (en Acerca de, y en Ajustes, Propiedad). Si alguna vez difieren, se aplica la licencia.",
+    "pt": "Estes termos dizem como o Lakay pode ser usado. Quem é o proprietário dele, e quem pode usá-lo, copiá-lo ou compartilhá-lo, está definido na licença (em Sobre, e em Configurações, Propriedade). Se algum dia divergirem, vale a licença.",
+    "it": "Queste condizioni dicono come si può usare Lakay. Chi ne è il titolare, e chi può usarlo, copiarlo o condividerlo, è stabilito nella sua licenza (in Informazioni, e in Impostazioni, Proprietà). Se mai divergessero, si applica la licenza.",
+    "nl": "Deze voorwaarden zeggen hoe Lakay gebruikt mag worden. Wie de eigenaar is, en wie het mag gebruiken, kopiëren of delen, staat in de licentie (in Over, en in Instellingen, Eigendom). Als ze ooit verschillen, geldt de licentie.",
+    "de": "Diese Bedingungen sagen, wie Lakay genutzt werden darf. Wem es gehört und wer es nutzen, kopieren oder teilen darf, regelt seine Lizenz (unter Über und in den Einstellungen unter Eigentum). Weichen sie je voneinander ab, gilt die Lizenz."
    }
   },
   {
    "h": {
     "en": "2. Who may use Lakay",
     "fr": "2. Qui peut utiliser Lakay",
-    "ht": "2. Ki moun ki ka itilize Lakay"
+    "ht": "2. Ki moun ki ka itilize Lakay",
+    "es": "2. Quién puede usar Lakay",
+    "pt": "2. Quem pode usar o Lakay",
+    "it": "2. Chi può usare Lakay",
+    "nl": "2. Wie Lakay mag gebruiken",
+    "de": "2. Wer Lakay nutzen darf"
    },
    "b": {
     "en": "Its owner, and a store and its people to whom the owner has given a permission, as the licence says. Anyone may try the practice store on the owner's own website, there and while the owner offers it (licence, clause 6.8).",
     "fr": "Son propriétaire, ainsi qu'un magasin et son personnel à qui le propriétaire a donné une permission, comme le dit la licence. Chacun peut essayer le magasin d'entraînement sur le propre site web du propriétaire, là-bas et tant qu'il le propose (licence, clause 6.8).",
-    "ht": "Pwopriyetè li, ak yon magazen ak moun li yo pwopriyetè a bay yon pèmisyon, jan lisans lan di l. Nenpòt moun ka eseye magazen pratik la sou pwòp sit entènèt pwopriyetè a, la menm epi pandan li ofri l (lisans, kloz 6.8)."
+    "ht": "Pwopriyetè li, ak yon magazen ak moun li yo pwopriyetè a bay yon pèmisyon, jan lisans lan di l. Nenpòt moun ka eseye magazen pratik la sou pwòp sit entènèt pwopriyetè a, la menm epi pandan li ofri l (lisans, kloz 6.8).",
+    "es": "Su propietario, y una tienda y su personal a quienes el propietario haya dado una autorización, como dice la licencia. Cualquiera puede probar la tienda de práctica en la propia web del propietario, allí y mientras el propietario la ofrezca (licencia, cláusula 6.8).",
+    "pt": "O proprietário, e uma loja e a equipe dela a quem o proprietário tenha dado uma autorização, como diz a licença. Qualquer pessoa pode experimentar a loja de treino no próprio site do proprietário, ali e enquanto o proprietário a oferecer (licença, cláusula 6.8).",
+    "it": "Il suo titolare, e un negozio e il suo personale a cui il titolare ha dato un'autorizzazione, come dice la licenza. Chiunque può provare il negozio di prova sul sito del titolare, lì e finché il titolare lo offre (licenza, clausola 6.8).",
+    "nl": "De eigenaar, en een winkel en zijn mensen aan wie de eigenaar toestemming heeft gegeven, zoals de licentie zegt. Iedereen mag de oefenwinkel proberen op de eigen website van de eigenaar, daar en zolang de eigenaar die aanbiedt (licentie, artikel 6.8).",
+    "de": "Sein Inhaber sowie ein Geschäft und seine Leute, denen der Inhaber eine Genehmigung erteilt hat, wie die Lizenz es sagt. Jede Person darf das Übungsgeschäft auf der eigenen Website des Inhabers ausprobieren, dort und solange der Inhaber es anbietet (Lizenz, Klausel 6.8)."
    }
   },
   {
    "h": {
     "en": "3. The store's books are the store's",
     "fr": "3. Les livres du magasin sont au magasin",
-    "ht": "3. Liv magazen an se pou magazen an"
+    "ht": "3. Liv magazen an se pou magazen an",
+    "es": "3. Los libros de la tienda son de la tienda",
+    "pt": "3. Os livros da loja são da loja",
+    "it": "3. I libri del negozio sono del negozio",
+    "nl": "3. De boeken van de winkel zijn van de winkel",
+    "de": "3. Die Bücher des Geschäfts gehören dem Geschäft"
    },
    "b": {
     "en": "What a store records with Lakay, such as its books, receipts, reports and notes, belongs to the store (licence, clause 3.6). The store is responsible for what it records, and for having the right to record it. To keep its records outside Lakay, a store can print its reports and save its sales, receipts and stock as spreadsheet files (CSV).",
     "fr": "Ce qu'un magasin enregistre avec Lakay, comme ses livres, ses reçus, ses rapports et ses notes, appartient au magasin (licence, clause 3.6). Le magasin répond de ce qu'il enregistre, et du droit de l'enregistrer. Pour garder ses écritures hors de Lakay, un magasin peut imprimer ses rapports et enregistrer ses ventes, ses reçus et son stock en fichiers de tableur (CSV).",
-    "ht": "Sa yon magazen anrejistre ak Lakay, tankou liv li, resi li, rapò li ak nòt li, se pou magazen an (lisans, kloz 3.6). Magazen an reskonsab sa li anrejistre, ak dwa pou l anrejistre l. Pou kenbe anrejistreman li deyò Lakay, yon magazen ka enprime rapò li yo epi sove vant, resi ak stòk li kòm fichye tablo (CSV)."
+    "ht": "Sa yon magazen anrejistre ak Lakay, tankou liv li, resi li, rapò li ak nòt li, se pou magazen an (lisans, kloz 3.6). Magazen an reskonsab sa li anrejistre, ak dwa pou l anrejistre l. Pou kenbe anrejistreman li deyò Lakay, yon magazen ka enprime rapò li yo epi sove vant, resi ak stòk li kòm fichye tablo (CSV).",
+    "es": "Lo que una tienda registra con Lakay, como sus libros, recibos, informes y notas, pertenece a la tienda (licencia, cláusula 3.6). La tienda es responsable de lo que registra y de tener derecho a registrarlo. Para conservar sus registros fuera de Lakay, una tienda puede imprimir sus informes y guardar sus ventas, recibos y existencias como archivos de hoja de cálculo (CSV).",
+    "pt": "O que uma loja registra com o Lakay, como os livros, recibos, relatórios e notas, pertence à loja (licença, cláusula 3.6). A loja é responsável pelo que registra e por ter o direito de registrá-lo. Para manter os registros fora do Lakay, uma loja pode imprimir os relatórios e salvar as vendas, os recibos e o estoque como arquivos de planilha (CSV).",
+    "it": "Ciò che un negozio registra con Lakay, come i suoi libri, scontrini, report e note, appartiene al negozio (licenza, clausola 3.6). Il negozio è responsabile di ciò che registra e di avere il diritto di registrarlo. Per conservare le sue registrazioni fuori da Lakay, un negozio può stampare i suoi report e salvare vendite, scontrini e scorte come file di foglio di calcolo (CSV).",
+    "nl": "Wat een winkel met Lakay registreert, zoals zijn boeken, bonnen, rapporten en notities, is van de winkel (licentie, artikel 3.6). De winkel is verantwoordelijk voor wat hij registreert, en voor het recht om het te registreren. Om zijn gegevens buiten Lakay te bewaren, kan een winkel zijn rapporten afdrukken en zijn verkopen, bonnen en voorraad opslaan als spreadsheetbestanden (CSV).",
+    "de": "Was ein Geschäft mit Lakay erfasst, etwa seine Bücher, Belege, Berichte und Notizen, gehört dem Geschäft (Lizenz, Klausel 3.6). Das Geschäft ist für das verantwortlich, was es erfasst, und dafür, das Recht zu haben, es zu erfassen. Um seine Aufzeichnungen außerhalb von Lakay aufzubewahren, kann ein Geschäft seine Berichte drucken und seine Verkäufe, Belege und seinen Bestand als Tabellendateien (CSV) speichern."
    }
   },
   {
    "h": {
     "en": "4. Figures, reports and estimates",
     "fr": "4. Chiffres, rapports et estimations",
-    "ht": "4. Chif, rapò ak estimasyon"
+    "ht": "4. Chif, rapò ak estimasyon",
+    "es": "4. Cifras, informes y estimaciones",
+    "pt": "4. Números, relatórios e estimativas",
+    "it": "4. Cifre, report e stime",
+    "nl": "4. Cijfers, rapporten en schattingen",
+    "de": "4. Zahlen, Berichte und Schätzungen"
    },
    "b": {
     "en": "Lakay's reports, taxes, earnings and pay are worked out from what is recorded. They are aids, not professional advice: not accounting, tax, payroll, legal or financial advice. Pay is an estimate before taxes and deductions. Check what matters with an accountant before you rely on it. Lakay does not file taxes, run payroll or move money.",
     "fr": "Les rapports, les taxes, les gains et la paie de Lakay sont calculés à partir de ce qui est enregistré. Ce sont des aides, pas des conseils professionnels : ni comptables, ni fiscaux, ni de paie, ni juridiques, ni financiers. La paie est une estimation avant impôts et retenues. Vérifiez ce qui compte avec un comptable avant de vous y fier. Lakay ne déclare pas d'impôts, ne fait pas la paie et ne déplace pas d'argent.",
-    "ht": "Rapò, taks, lajan antre ak peman Lakay yo kalkile apati sa ki anrejistre. Se èd yo ye, se pa konsèy pwofesyonèl: ni konsèy kontab, ni taks, ni pewòl, ni legal, ni finansye. Peman an se yon estimasyon anvan taks ak retni. Verifye sa ki konte ak yon kontab anvan ou konte sou li. Lakay pa deklare taks, li pa fè pewòl, li pa deplase lajan."
+    "ht": "Rapò, taks, lajan antre ak peman Lakay yo kalkile apati sa ki anrejistre. Se èd yo ye, se pa konsèy pwofesyonèl: ni konsèy kontab, ni taks, ni pewòl, ni legal, ni finansye. Peman an se yon estimasyon anvan taks ak retni. Verifye sa ki konte ak yon kontab anvan ou konte sou li. Lakay pa deklare taks, li pa fè pewòl, li pa deplase lajan.",
+    "es": "Los informes, los impuestos, las ganancias y la paga de Lakay se calculan a partir de lo registrado. Son ayudas, no asesoramiento profesional: ni contable, ni fiscal, ni de nóminas, ni jurídico, ni financiero. La paga es una estimación antes de impuestos y deducciones. Comprueba lo importante con un contable antes de fiarte de ello. Lakay no presenta impuestos, no gestiona nóminas ni mueve dinero.",
+    "pt": "Os relatórios, impostos, ganhos e salários do Lakay são calculados a partir do que foi registrado. São ajudas, não orientação profissional: nem contábil, nem fiscal, nem de folha de pagamento, nem jurídica, nem financeira. O salário é uma estimativa antes de impostos e descontos. Confira o que importa com um contador antes de confiar nisso. O Lakay não declara impostos, não processa folha de pagamento nem movimenta dinheiro.",
+    "it": "Report, imposte, guadagni e paga di Lakay sono calcolati a partire da ciò che è registrato. Sono aiuti, non consulenza professionale: né contabile, né fiscale, né sulle buste paga, né legale, né finanziaria. La paga è una stima al lordo di imposte e trattenute. Verifica ciò che conta con un commercialista prima di farci affidamento. Lakay non presenta dichiarazioni fiscali, non elabora buste paga e non sposta denaro.",
+    "nl": "De rapporten, belastingen, verdiensten en het loon in Lakay worden berekend uit wat er is geregistreerd. Het zijn hulpmiddelen, geen professioneel advies: geen advies over boekhouding, belastingen, salarisadministratie, recht of financiën. Loon is een schatting vóór belastingen en inhoudingen. Laat wat ertoe doet nakijken door een boekhouder voordat je erop vertrouwt. Lakay doet geen belastingaangifte, verwerkt geen salarissen en verplaatst geen geld.",
+    "de": "Die Berichte, Steuern, Verdienste und Löhne in Lakay werden aus dem berechnet, was erfasst ist. Sie sind Hilfen, keine fachliche Beratung: keine Beratung zu Buchhaltung, Steuern, Lohnabrechnung, Recht oder Finanzen. Der Lohn ist eine Schätzung vor Steuern und Abzügen. Prüfe, was wichtig ist, mit der Steuerberatung, bevor du dich darauf verlässt. Lakay gibt keine Steuererklärungen ab, führt keine Lohnabrechnung durch und bewegt kein Geld."
    }
   },
   {
    "h": {
     "en": "5. Payments, transfers and bookings",
     "fr": "5. Paiements, transferts et réservations",
-    "ht": "5. Peman, transfè ak rezèvasyon"
+    "ht": "5. Peman, transfè ak rezèvasyon",
+    "es": "5. Pagos, envíos de dinero y reservas",
+    "pt": "5. Pagamentos, transferências e reservas",
+    "it": "5. Pagamenti, trasferimenti e prenotazioni",
+    "nl": "5. Betalingen, overboekingen en boekingen",
+    "de": "5. Zahlungen, Geldtransfers und Buchungen"
    },
    "b": {
     "en": "Lakay records payments, transfers, top-ups and travel bookings; it does not take payments or move money. Money moves through the store's own card machine, its providers (such as RIA, CAM, Unitransfer or Boss Revolution) and the websites where flights are booked, each under its own terms. Never type a card number or a passport number into Lakay.",
     "fr": "Lakay enregistre les paiements, les transferts, les recharges et les réservations de voyage ; il n'encaisse pas et ne déplace pas d'argent. L'argent passe par le propre terminal de paiement du magasin, ses fournisseurs (comme RIA, CAM, Unitransfer ou Boss Revolution) et les sites où les vols sont réservés, chacun selon ses propres conditions. Ne tapez jamais un numéro de carte ou de passeport dans Lakay.",
-    "ht": "Lakay anrejistre peman, transfè, rechaj ak rezèvasyon vwayaj; li pa touche peman, li pa deplase lajan. Lajan an pase nan pwòp machin kat magazen an, founisè li yo (tankou RIA, CAM, Unitransfer oswa Boss Revolution) ak sit kote yo rezève vòl yo, chak dapre pwòp kondisyon pa yo. Pa janm tape yon nimewo kat oswa yon nimewo paspò nan Lakay."
+    "ht": "Lakay anrejistre peman, transfè, rechaj ak rezèvasyon vwayaj; li pa touche peman, li pa deplase lajan. Lajan an pase nan pwòp machin kat magazen an, founisè li yo (tankou RIA, CAM, Unitransfer oswa Boss Revolution) ak sit kote yo rezève vòl yo, chak dapre pwòp kondisyon pa yo. Pa janm tape yon nimewo kat oswa yon nimewo paspò nan Lakay.",
+    "es": "Lakay registra pagos, envíos de dinero, recargas y reservas de viaje; no cobra pagos ni mueve dinero. El dinero se mueve a través del propio terminal de pago de la tienda, de sus proveedores (como RIA, CAM, Unitransfer o Boss Revolution) y de las webs donde se reservan los vuelos, cada uno con sus propias condiciones. Nunca escribas un número de tarjeta ni un número de pasaporte en Lakay.",
+    "pt": "O Lakay registra pagamentos, transferências, recargas e reservas de viagem; ele não recebe pagamentos nem movimenta dinheiro. O dinheiro passa pela própria maquininha da loja, pelos fornecedores dela (como RIA, CAM, Unitransfer ou Boss Revolution) e pelos sites onde os voos são reservados, cada um com os próprios termos. Nunca digite um número de cartão ou de passaporte no Lakay.",
+    "it": "Lakay registra pagamenti, trasferimenti di denaro, ricariche e prenotazioni di viaggio; non incassa pagamenti e non sposta denaro. Il denaro passa attraverso il POS del negozio, i suoi fornitori (come RIA, CAM, Unitransfer o Boss Revolution) e i siti dove si prenotano i voli, ciascuno con le proprie condizioni. Non digitare mai un numero di carta o di passaporto in Lakay.",
+    "nl": "Lakay registreert betalingen, geldoverboekingen, opwaarderingen en reisboekingen; het neemt geen betalingen aan en verplaatst geen geld. Geld gaat via de eigen betaalautomaat van de winkel, zijn aanbieders (zoals RIA, CAM, Unitransfer of Boss Revolution) en de websites waar vluchten worden geboekt, elk onder eigen voorwaarden. Typ nooit een kaartnummer of een paspoortnummer in Lakay.",
+    "de": "Lakay erfasst Zahlungen, Geldtransfers, Aufladungen und Reisebuchungen; es nimmt keine Zahlungen an und bewegt kein Geld. Geld fließt über das eigene Kartenterminal des Geschäfts, seine Anbieter (etwa RIA, CAM, Unitransfer oder Boss Revolution) und die Websites, auf denen Flüge gebucht werden, jeweils nach deren eigenen Bedingungen. Tippe nie eine Kartennummer oder eine Passnummer in Lakay ein."
    }
   },
   {
    "h": {
     "en": "6. The store's people and its customers",
     "fr": "6. Le personnel du magasin et ses clients",
-    "ht": "6. Moun magazen an ak kliyan li yo"
+    "ht": "6. Moun magazen an ak kliyan li yo",
+    "es": "6. El personal de la tienda y sus clientes",
+    "pt": "6. A equipe da loja e os clientes",
+    "it": "6. Il personale del negozio e i suoi clienti",
+    "nl": "6. De mensen van de winkel en de klanten",
+    "de": "6. Die Leute des Geschäfts und seine Kundschaft"
    },
    "b": {
     "en": "The store's owner gives each person a password and their access. Lakay records each person's sales, hours, shifts, pay and training, sealed. The store tells its people and its customers what it records about them, and keeps to the law where it is, such as the laws on work, privacy and tax records. Lakay never asks for a customer's identity; a client's name and phone on a booking are kept only if the store's owner turns that on.",
     "fr": "Le propriétaire du magasin donne à chaque personne un mot de passe et ses accès. Lakay enregistre, scellés, les ventes, les heures, les horaires, la paie et la formation de chacun. Le magasin dit à son personnel et à ses clients ce qu'il enregistre à leur sujet, et respecte la loi du lieu où il se trouve, comme les lois sur le travail, la vie privée et les registres fiscaux. Lakay ne demande jamais l'identité d'un client ; le nom et le téléphone d'un client sur une réservation ne sont gardés que si le propriétaire du magasin l'active.",
-    "ht": "Mèt magazen an bay chak moun yon modpas ak aksè pa l. Lakay anrejistre, sele, vant, èdtan, orè, peman ak fòmasyon chak moun. Magazen an di moun li yo ak kliyan li yo sa li anrejistre sou yo, epi li respekte lalwa kote l ye a, tankou lwa sou travay, vi prive ak dosye taks. Lakay pa janm mande idantite yon kliyan; non ak telefòn yon kliyan sou yon rezèvasyon kenbe sèlman si mèt magazen an aktive sa."
+    "ht": "Mèt magazen an bay chak moun yon modpas ak aksè pa l. Lakay anrejistre, sele, vant, èdtan, orè, peman ak fòmasyon chak moun. Magazen an di moun li yo ak kliyan li yo sa li anrejistre sou yo, epi li respekte lalwa kote l ye a, tankou lwa sou travay, vi prive ak dosye taks. Lakay pa janm mande idantite yon kliyan; non ak telefòn yon kliyan sou yon rezèvasyon kenbe sèlman si mèt magazen an aktive sa.",
+    "es": "El propietario de la tienda da a cada persona una contraseña y su acceso. Lakay registra, sellados, las ventas, las horas, los turnos, la paga y la formación de cada persona. La tienda informa a su personal y a sus clientes de lo que registra sobre ellos, y cumple la ley del lugar donde está, como las leyes sobre el trabajo, la privacidad y los registros fiscales. Lakay nunca pide la identidad de un cliente; el nombre y el teléfono de un cliente en una reserva solo se guardan si el propietario de la tienda lo activa.",
+    "pt": "O proprietário da loja dá a cada pessoa uma senha e o acesso dela. O Lakay registra, selados, as vendas, as horas, os turnos, os salários e o treinamento de cada pessoa. A loja informa à equipe e aos clientes o que registra sobre eles, e cumpre a lei do lugar onde está, como as leis sobre trabalho, privacidade e registros fiscais. O Lakay nunca pede a identidade de um cliente; o nome e o telefone de um cliente numa reserva só são guardados se o proprietário da loja ativar isso.",
+    "it": "Il titolare del negozio dà a ogni persona una password e il suo accesso. Lakay registra, sigillati, le vendite, le ore, i turni, la paga e la formazione di ogni persona. Il negozio informa il suo personale e i suoi clienti di ciò che registra su di loro, e rispetta la legge del luogo in cui si trova, come le leggi sul lavoro, sulla privacy e sulle registrazioni fiscali. Lakay non chiede mai l'identità di un cliente; il nome e il telefono di un cliente in una prenotazione sono conservati solo se il titolare del negozio lo attiva.",
+    "nl": "De eigenaar van de winkel geeft iedere persoon een wachtwoord en toegang. Lakay registreert verzegeld de verkopen, uren, diensten, het loon en de training van iedere persoon. De winkel vertelt zijn mensen en klanten wat hij over hen registreert, en houdt zich aan de wet van de plaats waar hij is, zoals de wetten over werk, privacy en belastingadministratie. Lakay vraagt nooit naar de identiteit van een klant; de naam en het telefoonnummer van een klant bij een boeking worden alleen bewaard als de eigenaar van de winkel dat aanzet.",
+    "de": "Der Inhaber des Geschäfts gibt jeder Person ein Passwort und ihren Zugang. Lakay erfasst versiegelt die Verkäufe, Stunden, Schichten, den Lohn und die Schulungen jeder Person. Das Geschäft sagt seinen Leuten und seiner Kundschaft, was es über sie erfasst, und hält sich an das Recht des Ortes, an dem es sich befindet, etwa an die Gesetze zu Arbeit, Datenschutz und steuerlichen Aufzeichnungen. Lakay fragt nie nach der Identität eines Kunden; Name und Telefonnummer eines Kunden bei einer Buchung werden nur aufbewahrt, wenn der Inhaber des Geschäfts das einschaltet."
    }
   },
   {
    "h": {
     "en": "7. Fair use",
     "fr": "7. Usage loyal",
-    "ht": "7. Bon itilizasyon"
+    "ht": "7. Bon itilizasyon",
+    "es": "7. Uso justo",
+    "pt": "7. Uso justo",
+    "it": "7. Uso corretto",
+    "nl": "7. Eerlijk gebruik",
+    "de": "7. Faire Nutzung"
    },
    "b": {
     "en": "Do not use Lakay to break the law, to harm others, to keep records you have no right to keep, or to get around the protection of anyone else's copy or work.",
     "fr": "N'utilisez pas Lakay pour enfreindre la loi, nuire à autrui, garder des écritures que vous n'avez pas le droit de garder, ou contourner la protection de la copie ou de l'œuvre de quelqu'un d'autre.",
-    "ht": "Pa itilize Lakay pou vyole lalwa, pou fè lòt moun mal, pou kenbe anrejistreman ou pa gen dwa kenbe, oswa pou kontounen pwoteksyon kopi oswa travay yon lòt moun."
+    "ht": "Pa itilize Lakay pou vyole lalwa, pou fè lòt moun mal, pou kenbe anrejistreman ou pa gen dwa kenbe, oswa pou kontounen pwoteksyon kopi oswa travay yon lòt moun.",
+    "es": "No uses Lakay para infringir la ley, para perjudicar a otros, para llevar registros que no tienes derecho a llevar ni para eludir la protección de la copia o la obra de otra persona.",
+    "pt": "Não use o Lakay para violar a lei, prejudicar outras pessoas, manter registros que você não tem o direito de manter, ou contornar a proteção da cópia ou da obra de outra pessoa.",
+    "it": "Non usare Lakay per violare la legge, per danneggiare altri, per tenere registrazioni che non hai il diritto di tenere, o per aggirare la protezione della copia o dell'opera di qualcun altro.",
+    "nl": "Gebruik Lakay niet om de wet te overtreden, om anderen te schaden, om gegevens bij te houden waarop je geen recht hebt, of om de bescherming van de kopie of het werk van iemand anders te omzeilen.",
+    "de": "Nutze Lakay nicht, um gegen das Gesetz zu verstoßen, anderen zu schaden, Aufzeichnungen zu führen, zu denen du kein Recht hast, oder den Schutz der Kopie oder des Werks einer anderen Person zu umgehen."
    }
   },
   {
    "h": {
     "en": "8. Passwords, the Master Key and backups",
     "fr": "8. Mots de passe, Clé maîtresse et sauvegardes",
-    "ht": "8. Modpas, Kle Mèt ak sovgad"
+    "ht": "8. Modpas, Kle Mèt ak sovgad",
+    "es": "8. Contraseñas, la Llave maestra y copias de seguridad",
+    "pt": "8. Senhas, a Chave mestra e backups",
+    "it": "8. Password, la Chiave maestra e backup",
+    "nl": "8. Wachtwoorden, de Hoofdsleutel en back-ups",
+    "de": "8. Passwörter, der Generalschlüssel und Sicherungen"
    },
    "b": {
     "en": "Keep every password and the Master Key safe: they cannot be recovered for you, and without them no one can open the books. Save a sealed backup every day, and keep it away from the store's devices.",
     "fr": "Gardez en lieu sûr chaque mot de passe et la Clé maîtresse : ils ne peuvent pas être retrouvés pour vous, et sans eux personne ne peut ouvrir les livres. Faites une sauvegarde scellée chaque jour, et gardez-la loin des appareils du magasin.",
-    "ht": "Kenbe chak modpas ak Kle Mèt la an sekirite: pèsonn pa ka rekipere yo pou ou, epi san yo pèsonn pa ka louvri liv yo. Fè yon sovgad sele chak jou, epi kenbe l lwen aparèy magazen an."
+    "ht": "Kenbe chak modpas ak Kle Mèt la an sekirite: pèsonn pa ka rekipere yo pou ou, epi san yo pèsonn pa ka louvri liv yo. Fè yon sovgad sele chak jou, epi kenbe l lwen aparèy magazen an.",
+    "es": "Guarda a salvo cada contraseña y la Llave maestra: nadie puede recuperarlas por ti, y sin ellas nadie puede abrir los libros. Guarda una copia de seguridad sellada cada día, y mantenla lejos de los dispositivos de la tienda.",
+    "pt": "Guarde bem cada senha e a Chave mestra: ninguém pode recuperá-las para você, e sem elas ninguém consegue abrir os livros. Salve um backup selado todos os dias, e mantenha-o longe dos dispositivos da loja.",
+    "it": "Custodisci bene ogni password e la Chiave maestra: nessuno può recuperarle per te, e senza di esse nessuno può aprire i libri. Salva un backup sigillato ogni giorno, e tienilo lontano dai dispositivi del negozio.",
+    "nl": "Bewaar elk wachtwoord en de Hoofdsleutel veilig: niemand kan ze voor je terughalen, en zonder ze kan niemand de boeken openen. Maak elke dag een verzegelde back-up, en bewaar die uit de buurt van de apparaten van de winkel.",
+    "de": "Bewahre jedes Passwort und den Generalschlüssel sicher auf: Niemand kann sie für dich wiederherstellen, und ohne sie kann niemand die Bücher öffnen. Erstelle jeden Tag eine versiegelte Sicherung und bewahre sie fern von den Geräten des Geschäfts auf."
    }
   },
   {
    "h": {
     "en": "9. Devices in step and the relays",
     "fr": "9. Appareils en phase et relais",
-    "ht": "9. Aparèy ki an akò ak relè yo"
+    "ht": "9. Aparèy ki an akò ak relè yo",
+    "es": "9. Dispositivos en sintonía y los relés",
+    "pt": "9. Dispositivos em sintonia e os relés",
+    "it": "9. Dispositivi in sintonia e i relay",
+    "nl": "9. Apparaten in de pas en de relays",
+    "de": "9. Geräte im Gleichschritt und die Relais"
    },
    "b": {
     "en": "Only the store's owner adds a device to the store. The store's owner looks after the store's own network, its router and its Mac minis, and removes a device that is lost, stolen or given up (Settings, Devices in step).",
     "fr": "Seul le propriétaire du magasin ajoute un appareil au magasin. Il s'occupe du propre réseau du magasin, de son routeur et de ses Mac mini, et retire un appareil perdu, volé ou abandonné (Réglages, Appareils en phase).",
-    "ht": "Se mèt magazen an sèlman ki ajoute yon aparèy nan magazen an. Li okipe pwòp rezo magazen an, routè li ak Mac mini li yo, epi li retire yon aparèy ki pèdi, yo vòlò oswa yo abandone (Reglaj, Aparèy ki an akò)."
+    "ht": "Se mèt magazen an sèlman ki ajoute yon aparèy nan magazen an. Li okipe pwòp rezo magazen an, routè li ak Mac mini li yo, epi li retire yon aparèy ki pèdi, yo vòlò oswa yo abandone (Reglaj, Aparèy ki an akò).",
+    "es": "Solo el propietario de la tienda añade un dispositivo a la tienda. El propietario de la tienda se ocupa de la propia red de la tienda, su router y sus Mac mini, y retira un dispositivo perdido, robado o abandonado (Ajustes, Dispositivos en sintonía).",
+    "pt": "Só o proprietário da loja adiciona um dispositivo à loja. O proprietário da loja cuida da própria rede da loja, do roteador e dos Mac minis dela, e remove um dispositivo perdido, roubado ou abandonado (Configurações, Dispositivos em sintonia).",
+    "it": "Solo il titolare del negozio aggiunge un dispositivo al negozio. Il titolare del negozio si occupa della rete del negozio stesso, del suo router e dei suoi Mac mini, e rimuove un dispositivo perso, rubato o dismesso (Impostazioni, Dispositivi in sintonia).",
+    "nl": "Alleen de eigenaar van de winkel voegt een apparaat aan de winkel toe. De eigenaar van de winkel zorgt voor het eigen netwerk van de winkel, de router en de Mac mini's, en verwijdert een apparaat dat verloren, gestolen of opgegeven is (Instellingen, Apparaten in de pas).",
+    "de": "Nur der Inhaber des Geschäfts fügt dem Geschäft ein Gerät hinzu. Der Inhaber des Geschäfts kümmert sich um das eigene Netzwerk des Geschäfts, seinen Router und seine Mac minis und entfernt ein Gerät, das verloren, gestohlen oder aufgegeben wurde (Einstellungen, Geräte im Gleichschritt)."
    }
   },
   {
    "h": {
     "en": "10. Services made by others",
     "fr": "10. Services d'autres entreprises",
-    "ht": "10. Sèvis lòt moun fè"
+    "ht": "10. Sèvis lòt moun fè",
+    "es": "10. Servicios hechos por otros",
+    "pt": "10. Serviços feitos por outros",
+    "it": "10. Servizi di terzi",
+    "nl": "10. Diensten van anderen",
+    "de": "10. Dienste anderer"
    },
    "b": {
     "en": "The card machine's processor, the transfer providers, the websites where flights are booked, the private network app the store's owner chooses (such as WireGuard or Tailscale), the websites opened in the Browser, DuckDuckGo when words are searched there, and the sources Clavis searches each come under their own terms. Using one, you accept its terms.",
     "fr": "Le processeur du terminal de paiement, les fournisseurs de transferts, les sites où les vols sont réservés, l'application de réseau privé que choisit le propriétaire du magasin (comme WireGuard ou Tailscale), les sites ouverts dans L'Internet, DuckDuckGo quand on y cherche des mots, et les sources où cherche Clavis ont chacun leurs propres conditions. En utilisant l'un d'eux, vous acceptez ses conditions.",
-    "ht": "Processeur machin kat la, founisè transfè yo, sit kote yo rezève vòl yo, aplikasyon rezo prive mèt magazen an chwazi a (tankou WireGuard oswa Tailscale), sit yo louvri nan Entenet, DuckDuckGo lè yo chèche mo ladan l, ak sous kote Clavis chèche yo chak gen pwòp kondisyon pa yo. Lè w itilize youn, ou aksepte kondisyon li."
+    "ht": "Processeur machin kat la, founisè transfè yo, sit kote yo rezève vòl yo, aplikasyon rezo prive mèt magazen an chwazi a (tankou WireGuard oswa Tailscale), sit yo louvri nan Entenet, DuckDuckGo lè yo chèche mo ladan l, ak sous kote Clavis chèche yo chak gen pwòp kondisyon pa yo. Lè w itilize youn, ou aksepte kondisyon li.",
+    "es": "El procesador del terminal de pago, los proveedores de envíos de dinero, las webs donde se reservan los vuelos, la app de red privada que elija el propietario de la tienda (como WireGuard o Tailscale), los sitios abiertos en el Navegador, DuckDuckGo cuando se buscan palabras allí, y las fuentes en las que busca Clavis tienen cada uno sus propias condiciones. Al usar uno, aceptas sus condiciones.",
+    "pt": "O processador da maquininha, os fornecedores de transferências, os sites onde os voos são reservados, o app de rede privada que o proprietário da loja escolher (como WireGuard ou Tailscale), os sites abertos no Navegador, o DuckDuckGo quando palavras são buscadas ali, e as fontes em que o Clavis busca têm, cada um, os próprios termos. Ao usar um deles, você aceita os termos dele.",
+    "it": "Il gestore dei pagamenti del POS, i fornitori di trasferimenti, i siti dove si prenotano i voli, l'app di rete privata scelta dal titolare del negozio (come WireGuard o Tailscale), i siti aperti nel Browser, DuckDuckGo quando vi si cercano parole, e le fonti in cui cerca Clavis hanno ciascuno le proprie condizioni. Usandone uno, ne accetti le condizioni.",
+    "nl": "De verwerker van de betaalautomaat, de aanbieders van geldoverboekingen, de websites waar vluchten worden geboekt, de app voor een privénetwerk die de eigenaar van de winkel kiest (zoals WireGuard of Tailscale), de sites die in de Browser worden geopend, DuckDuckGo wanneer daar woorden worden gezocht, en de bronnen die Clavis doorzoekt, vallen elk onder hun eigen voorwaarden. Als je er een gebruikt, aanvaard je de voorwaarden ervan.",
+    "de": "Der Zahlungsabwickler des Kartenterminals, die Anbieter von Geldtransfers, die Websites, auf denen Flüge gebucht werden, die App für ein privates Netzwerk, die der Inhaber des Geschäfts wählt (etwa WireGuard oder Tailscale), die im Browser geöffneten Websites, DuckDuckGo, wenn dort Wörter gesucht werden, und die Quellen, die Clavis durchsucht, unterliegen jeweils ihren eigenen Bedingungen. Wenn du einen davon nutzt, akzeptierst du dessen Bedingungen."
    }
   },
   {
    "h": {
     "en": "11. No warranty and no liability",
     "fr": "11. Aucune garantie et aucune responsabilité",
-    "ht": "11. Pa gen garanti ni responsablite"
+    "ht": "11. Pa gen garanti ni responsablite",
+    "es": "11. Sin garantía y sin responsabilidad",
+    "pt": "11. Sem garantia e sem responsabilidade",
+    "it": "11. Nessuna garanzia e nessuna responsabilità",
+    "nl": "11. Geen garantie en geen aansprakelijkheid",
+    "de": "11. Keine Gewährleistung und keine Haftung"
    },
    "b": {
     "en": "Lakay is provided as it is, as the licence says (clauses 11 and 12).",
     "fr": "Lakay est fourni tel quel, comme le dit la licence (clauses 11 et 12).",
-    "ht": "Yo bay Lakay jan li ye a, jan lisans lan di l (kloz 11 ak 12)."
+    "ht": "Yo bay Lakay jan li ye a, jan lisans lan di l (kloz 11 ak 12).",
+    "es": "Lakay se ofrece tal cual, como dice la licencia (cláusulas 11 y 12).",
+    "pt": "O Lakay é fornecido no estado em que se encontra, como diz a licença (cláusulas 11 e 12).",
+    "it": "Lakay è fornito così com'è, come dice la licenza (clausole 11 e 12).",
+    "nl": "Lakay wordt geleverd zoals het is, zoals de licentie zegt (artikelen 11 en 12).",
+    "de": "Lakay wird so bereitgestellt, wie es ist, wie die Lizenz sagt (Klauseln 11 und 12)."
    }
   },
   {
    "h": {
     "en": "12. Ending, changes and the law",
     "fr": "12. Fin, changements et droit applicable",
-    "ht": "12. Fen, chanjman ak lalwa"
+    "ht": "12. Fen, chanjman ak lalwa",
+    "es": "12. Fin, cambios y la ley",
+    "pt": "12. Término, alterações e a lei",
+    "it": "12. Cessazione, modifiche e legge applicabile",
+    "nl": "12. Einde, wijzigingen en het recht",
+    "de": "12. Ende, Änderungen und das Recht"
    },
    "b": {
     "en": "A permission ends as the licence says (clause 7). These terms may change with a new release; Lakay then asks again. The law that governs them is in the licence (clause 18), as settled for the United States and the United Kingdom.",
     "fr": "Une permission prend fin comme le dit la licence (clause 7). Ces conditions peuvent changer avec une nouvelle version ; Lakay le demande alors de nouveau. Le droit qui les régit est dans la licence (clause 18), tel qu'il est fixé pour les États-Unis et le Royaume-Uni.",
-    "ht": "Yon pèmisyon fini jan lisans lan di l (kloz 7). Kondisyon sa yo ka chanje ak yon nouvo vèsyon; Lakay mande ankò lè sa a. Lalwa ki gouvène yo nan lisans lan (kloz 18), jan sa fikse pou Etazini ak Wayòm Ini."
+    "ht": "Yon pèmisyon fini jan lisans lan di l (kloz 7). Kondisyon sa yo ka chanje ak yon nouvo vèsyon; Lakay mande ankò lè sa a. Lalwa ki gouvène yo nan lisans lan (kloz 18), jan sa fikse pou Etazini ak Wayòm Ini.",
+    "es": "Una autorización termina como dice la licencia (cláusula 7). Estas condiciones pueden cambiar con una nueva publicación; Lakay entonces vuelve a preguntar. La ley que las rige está en la licencia (cláusula 18), tal como se ha fijado para los Estados Unidos y el Reino Unido.",
+    "pt": "Uma autorização termina como diz a licença (cláusula 7). Estes termos podem mudar com uma nova versão; o Lakay então pergunta de novo. A lei que os rege está na licença (cláusula 18), como definida para os Estados Unidos e o Reino Unido.",
+    "it": "Un'autorizzazione cessa come dice la licenza (clausola 7). Queste condizioni possono cambiare con una nuova versione; Lakay allora chiede di nuovo. La legge che le regola è nella licenza (clausola 18), come stabilita per gli Stati Uniti e il Regno Unito.",
+    "nl": "Een toestemming eindigt zoals de licentie zegt (artikel 7). Deze voorwaarden kunnen veranderen met een nieuwe uitgave; Lakay vraagt dan opnieuw. Het recht dat erop van toepassing is, staat in de licentie (artikel 18), zoals vastgelegd voor de Verenigde Staten en het Verenigd Koninkrijk.",
+    "de": "Eine Genehmigung endet, wie die Lizenz es sagt (Klausel 7). Diese Bedingungen können sich mit einer neuen Version ändern; Lakay fragt dann erneut. Das Recht, dem sie unterliegen, steht in der Lizenz (Klausel 18), wie es für die Vereinigten Staaten und das Vereinigte Königreich festgelegt ist."
    }
   },
   {
    "h": {
     "en": "13. Contact",
     "fr": "13. Contact",
-    "ht": "13. Kontak"
+    "ht": "13. Kontak",
+    "es": "13. Contacto",
+    "pt": "13. Contato",
+    "it": "13. Contatto",
+    "nl": "13. Contact",
+    "de": "13. Kontakt"
    },
    "b": {
     "en": "{contact}",
     "fr": "{contact}",
-    "ht": "{contact}"
+    "ht": "{contact}",
+    "es": "{contact}",
+    "pt": "{contact}",
+    "it": "{contact}",
+    "nl": "{contact}",
+    "de": "{contact}"
    }
   }
  ],
@@ -241,120 +436,220 @@
    "h": {
     "en": "1. Who this notice is from",
     "fr": "1. De qui vient cet avis",
-    "ht": "1. Ki moun avi sa a soti"
+    "ht": "1. Ki moun avi sa a soti",
+    "es": "1. De quién es este aviso",
+    "pt": "1. De quem é este aviso",
+    "it": "1. Da chi viene questo avviso",
+    "nl": "1. Van wie deze verklaring komt",
+    "de": "1. Von wem dieser Hinweis stammt"
    },
    "b": {
     "en": "Lakay is made by Yannie D. Forest, its owner under its licence. Each store that uses Lakay decides what it records, and is responsible for it. Questions about this notice: {contact}.",
     "fr": "Lakay est fait par Yannie D. Forest, son propriétaire selon sa licence. Chaque magasin qui utilise Lakay décide de ce qu'il enregistre, et en répond. Questions sur cet avis : {contact}.",
-    "ht": "Se Yannie D. Forest ki fè Lakay, li se pwopriyetè l dapre lisans li. Chak magazen ki itilize Lakay deside sa li anrejistre, epi li reskonsab sa. Kesyon sou avi sa a: {contact}."
+    "ht": "Se Yannie D. Forest ki fè Lakay, li se pwopriyetè l dapre lisans li. Chak magazen ki itilize Lakay deside sa li anrejistre, epi li reskonsab sa. Kesyon sou avi sa a: {contact}.",
+    "es": "Lakay lo hace Yannie D. Forest, su propietario según su licencia. Cada tienda que usa Lakay decide lo que registra, y es responsable de ello. Preguntas sobre este aviso: {contact}.",
+    "pt": "O Lakay é feito por Yannie D. Forest, o proprietário dele nos termos da licença. Cada loja que usa o Lakay decide o que registra, e é responsável por isso. Dúvidas sobre este aviso: {contact}.",
+    "it": "Lakay è realizzato da Yannie D. Forest, il suo titolare secondo la licenza. Ogni negozio che usa Lakay decide cosa registra, e ne è responsabile. Domande su questo avviso: {contact}.",
+    "nl": "Lakay wordt gemaakt door Yannie D. Forest, de eigenaar volgens de licentie. Elke winkel die Lakay gebruikt, bepaalt wat hij registreert, en is daarvoor verantwoordelijk. Vragen over deze verklaring: {contact}.",
+    "de": "Lakay wird von Yannie D. Forest gemacht, seinem Inhaber nach seiner Lizenz. Jedes Geschäft, das Lakay nutzt, entscheidet, was es erfasst, und ist dafür verantwortlich. Fragen zu diesem Hinweis: {contact}."
    }
   },
   {
    "h": {
     "en": "2. What Lakay keeps, and where",
     "fr": "2. Ce que Lakay garde, et où",
-    "ht": "2. Sa Lakay kenbe, ak ki kote"
+    "ht": "2. Sa Lakay kenbe, ak ki kote",
+    "es": "2. Lo que Lakay guarda, y dónde",
+    "pt": "2. O que o Lakay guarda, e onde",
+    "it": "2. Cosa conserva Lakay, e dove",
+    "nl": "2. Wat Lakay bewaart, en waar",
+    "de": "2. Was Lakay aufbewahrt und wo"
    },
    "b": {
     "en": "The store's books stay on the devices the store uses Lakay on: its items, prices, costs and stock; its sales, receipts and payments; its transfers, top-ups and travel bookings; its people, their access, hours, shifts, pay and training; its settings; and each person's sticky notes. In a browser, in its own storage for Lakay's page; in the programs for Windows and the Mac, in the person's own profile; on a phone or tablet, in the app's own storage. Backups are files the store's owner saves where they choose. None of it is sent to its maker.",
     "fr": "Les livres du magasin restent sur les appareils où le magasin utilise Lakay : ses articles, prix, coûts et stock ; ses ventes, reçus et paiements ; ses transferts, recharges et réservations de voyage ; son personnel, ses accès, heures, horaires, paie et formation ; ses réglages ; et les notes de chacun. Dans un navigateur, dans le stockage propre à la page de Lakay ; dans les programmes pour Windows et le Mac, dans le profil de la personne ; sur un téléphone ou une tablette, dans le stockage propre de l'app. Les sauvegardes sont des fichiers que le propriétaire du magasin enregistre où bon lui semble. Rien de tout cela n'est envoyé à son auteur.",
-    "ht": "Liv magazen an rete sou aparèy kote magazen an itilize Lakay: atik li yo, pri, kou ak stòk; vant, resi ak peman; transfè, rechaj ak rezèvasyon vwayaj; moun li yo, aksè yo, èdtan, orè, peman ak fòmasyon yo; paramèt li; ak nòt chak moun. Nan yon navigatè, nan pwòp depo paj Lakay la; nan pwogram pou Windows ak Mac, nan pwòp pwofil moun nan; sou yon telefòn oswa yon tablèt, nan pwòp depo aplikasyon an. Sovgad yo se fichye mèt magazen an sove kote li vle. Anyen nan sa yo pa voye bay moun ki fè l la."
+    "ht": "Liv magazen an rete sou aparèy kote magazen an itilize Lakay: atik li yo, pri, kou ak stòk; vant, resi ak peman; transfè, rechaj ak rezèvasyon vwayaj; moun li yo, aksè yo, èdtan, orè, peman ak fòmasyon yo; paramèt li; ak nòt chak moun. Nan yon navigatè, nan pwòp depo paj Lakay la; nan pwogram pou Windows ak Mac, nan pwòp pwofil moun nan; sou yon telefòn oswa yon tablèt, nan pwòp depo aplikasyon an. Sovgad yo se fichye mèt magazen an sove kote li vle. Anyen nan sa yo pa voye bay moun ki fè l la.",
+    "es": "Los libros de la tienda se quedan en los dispositivos en los que la tienda usa Lakay: sus artículos, precios, costes y existencias; sus ventas, recibos y pagos; sus envíos de dinero, recargas y reservas de viaje; su personal, sus accesos, horas, turnos, paga y formación; sus ajustes; y las notas adhesivas de cada persona. En un navegador, en su propio almacenamiento para la página de Lakay; en los programas para Windows y el Mac, en el perfil propio de la persona; en un teléfono o una tableta, en el almacenamiento propio de la app. Las copias de seguridad son archivos que el propietario de la tienda guarda donde elija. Nada de ello se envía a su autor.",
+    "pt": "Os livros da loja ficam nos dispositivos em que a loja usa o Lakay: os produtos, preços, custos e estoque; as vendas, recibos e pagamentos; as transferências, recargas e reservas de viagem; a equipe, os acessos, horas, turnos, salários e treinamento; as configurações; e as notas adesivas de cada pessoa. Num navegador, no armazenamento próprio dele para a página do Lakay; nos programas para Windows e Mac, no perfil da própria pessoa; num celular ou tablet, no armazenamento próprio do app. Os backups são arquivos que o proprietário da loja salva onde escolher. Nada disso é enviado ao autor.",
+    "it": "I libri del negozio restano sui dispositivi su cui il negozio usa Lakay: i suoi articoli, prezzi, costi e scorte; le sue vendite, scontrini e pagamenti; i suoi trasferimenti, ricariche e prenotazioni di viaggio; il suo personale, con accessi, ore, turni, paga e formazione; le sue impostazioni; e le note adesive di ogni persona. In un browser, nel suo spazio di archiviazione per la pagina di Lakay; nei programmi per Windows e per il Mac, nel profilo della persona stessa; su un telefono o un tablet, nello spazio di archiviazione dell'app. I backup sono file che il titolare del negozio salva dove preferisce. Niente di tutto ciò viene inviato al suo autore.",
+    "nl": "De boeken van de winkel blijven op de apparaten waarop de winkel Lakay gebruikt: zijn artikelen, prijzen, kostprijzen en voorraad; zijn verkopen, bonnen en betalingen; zijn geldoverboekingen, opwaarderingen en reisboekingen; zijn mensen, hun toegang, uren, diensten, loon en training; zijn instellingen; en de plaknotities van iedere persoon. In een browser, in de eigen opslag voor de pagina van Lakay; in de programma's voor Windows en de Mac, in het eigen profiel van de persoon; op een telefoon of tablet, in de eigen opslag van de app. Back-ups zijn bestanden die de eigenaar van de winkel opslaat op een plek naar keuze. Niets daarvan wordt naar de maker gestuurd.",
+    "de": "Die Bücher des Geschäfts bleiben auf den Geräten, auf denen das Geschäft Lakay nutzt: seine Artikel, Preise, Kosten und sein Bestand; seine Verkäufe, Belege und Zahlungen; seine Geldtransfers, Aufladungen und Reisebuchungen; seine Leute, ihre Zugänge, Stunden, Schichten, Löhne und Schulungen; seine Einstellungen; und die Haftnotizen jeder Person. In einem Browser in dessen eigenem Speicher für die Seite von Lakay; in den Programmen für Windows und den Mac im eigenen Profil der Person; auf einem Telefon oder Tablet im eigenen Speicher der App. Sicherungen sind Dateien, die der Inhaber des Geschäfts an einem Ort seiner Wahl speichert. Nichts davon wird an den Urheber gesendet."
    }
   },
   {
    "h": {
     "en": "3. Sealed with your passwords",
     "fr": "3. Scellé par vos mots de passe",
-    "ht": "3. Sele ak modpas ou yo"
+    "ht": "3. Sele ak modpas ou yo",
+    "es": "3. Sellado con tus contraseñas",
+    "pt": "3. Selado com as suas senhas",
+    "it": "3. Sigillato con le tue password",
+    "nl": "3. Verzegeld met je wachtwoorden",
+    "de": "3. Versiegelt mit deinen Passwörtern"
    },
    "b": {
     "en": "The books are sealed (AES-GCM, 256-bit) with one Store Key. The Store Key is sealed again with a key made from the password of the store's owner, from each person's own password (PBKDF2, 600,000 rounds), and from the Master Key. Backups and the files that carry changes between devices are sealed too. Without a password or the Master Key, no one can open the books, not even Lakay's maker. Left readable, so that the door can work: the store's name, the people's names and staff numbers, the Author Studio's choices, the build number, and the technical facts needed to open the seal (such as its salt). This device also keeps its own settings, unsealed, in its storage for Lakay: the language and the look, the sound, how the side keys are laid out, when the last backup was saved, the count of wrong passwords at the door, and when this device agreed to these terms (with the contact, if one was added).",
     "fr": "Les livres sont scellés (AES-GCM, 256 bits) avec une Clé du magasin. Cette clé est scellée à son tour avec une clé tirée du mot de passe du propriétaire du magasin, du mot de passe de chaque personne (PBKDF2, 600 000 tours) et de la Clé maîtresse. Les sauvegardes et les fichiers qui portent les changements entre appareils sont scellés eux aussi. Sans un mot de passe ou la Clé maîtresse, personne ne peut ouvrir les livres, pas même l'auteur de Lakay. Restent lisibles, pour que la porte fonctionne : le nom du magasin, les noms et numéros du personnel, les choix du Studio d'auteur, le numéro de build, et les données techniques nécessaires pour ouvrir le sceau (comme son sel). Cet appareil garde aussi ses propres réglages, non scellés, dans son stockage pour Lakay : la langue et l'apparence, le son, la disposition des touches latérales, la date de la dernière sauvegarde, le nombre de mots de passe erronés à la porte, et le moment où cet appareil a accepté ces conditions (avec le contact, s'il a été ajouté).",
-    "ht": "Liv yo sele (AES-GCM, 256 bit) ak yon sèl Kle magazen. Kle sa a sele ankò ak yon kle ki fèt ak modpas mèt magazen an, ak modpas chak moun (PBKDF2, 600 000 tou), ak Kle Mèt la. Sovgad yo ak fichye ki pote chanjman ant aparèy yo sele tou. San yon modpas oswa Kle Mèt la, pèsonn pa ka louvri liv yo, menm moun ki fè Lakay la. Sa ki rete lizib, pou pòt la ka mache: non magazen an, non ak nimewo moun yo, chwa Estidyo otè a, nimewo build la, ak enfòmasyon teknik ki nesesè pou louvri sele a (tankou sèl li). Aparèy sa a kenbe tou pwòp reglaj li, san sele, nan depo li pou Lakay: lang lan ak aparans lan, son an, fason bouton bò kote yo ranje, ki lè dènye sovgad la te fèt, konbyen move modpas yo tape sou pòt la, ak ki lè aparèy sa a te dakò ak kondisyon sa yo (ak kontak la, si yo te ajoute youn)."
+    "ht": "Liv yo sele (AES-GCM, 256 bit) ak yon sèl Kle magazen. Kle sa a sele ankò ak yon kle ki fèt ak modpas mèt magazen an, ak modpas chak moun (PBKDF2, 600 000 tou), ak Kle Mèt la. Sovgad yo ak fichye ki pote chanjman ant aparèy yo sele tou. San yon modpas oswa Kle Mèt la, pèsonn pa ka louvri liv yo, menm moun ki fè Lakay la. Sa ki rete lizib, pou pòt la ka mache: non magazen an, non ak nimewo moun yo, chwa Estidyo otè a, nimewo build la, ak enfòmasyon teknik ki nesesè pou louvri sele a (tankou sèl li). Aparèy sa a kenbe tou pwòp reglaj li, san sele, nan depo li pou Lakay: lang lan ak aparans lan, son an, fason bouton bò kote yo ranje, ki lè dènye sovgad la te fèt, konbyen move modpas yo tape sou pòt la, ak ki lè aparèy sa a te dakò ak kondisyon sa yo (ak kontak la, si yo te ajoute youn).",
+    "es": "Los libros están sellados (AES-GCM, 256 bits) con una Llave de la tienda. La Llave de la tienda se sella a su vez con una llave obtenida de la contraseña del propietario de la tienda, de la contraseña propia de cada persona (PBKDF2, 600 000 iteraciones) y de la Llave maestra. Las copias de seguridad y los archivos que llevan los cambios entre dispositivos también están sellados. Sin una contraseña o la Llave maestra, nadie puede abrir los libros, ni siquiera el autor de Lakay. Queda legible, para que la puerta pueda funcionar: el nombre de la tienda, los nombres y números del personal, las elecciones del Estudio de autor, el número de build y los datos técnicos necesarios para abrir el sello (como su sal). Este dispositivo también guarda sus propios ajustes, sin sellar, en su almacenamiento para Lakay: el idioma y el aspecto, el sonido, la disposición de los botones laterales, cuándo se guardó la última copia de seguridad, el número de contraseñas erróneas en la puerta, y cuándo aceptó este dispositivo estas condiciones (con el contacto, si se añadió uno).",
+    "pt": "Os livros são selados (AES-GCM, 256 bits) com uma Chave da loja. A Chave da loja é selada de novo com uma chave derivada da senha do proprietário da loja, da senha de cada pessoa (PBKDF2, 600.000 iterações) e da Chave mestra. Os backups e os arquivos que levam as alterações entre dispositivos também são selados. Sem uma senha ou a Chave mestra, ninguém consegue abrir os livros, nem mesmo o autor do Lakay. Fica legível, para que a porta possa funcionar: o nome da loja, os nomes e números da equipe, as escolhas do Estúdio de autor, o número do build e os dados técnicos necessários para abrir o selo (como o sal dele). Este dispositivo também guarda as próprias configurações, sem selo, no armazenamento dele para o Lakay: o idioma e o visual, o som, a disposição dos botões laterais, quando o último backup foi salvo, a contagem de senhas erradas na porta, e quando este dispositivo aceitou estes termos (com o contato, se algum foi adicionado).",
+    "it": "I libri sono sigillati (AES-GCM, 256 bit) con una Chiave del negozio. La Chiave del negozio è sigillata a sua volta con una chiave ricavata dalla password del titolare del negozio, dalla password di ogni persona (PBKDF2, 600.000 iterazioni) e dalla Chiave maestra. Anche i backup e i file che portano le modifiche tra i dispositivi sono sigillati. Senza una password o la Chiave maestra, nessuno può aprire i libri, nemmeno l'autore di Lakay. Resta leggibile, perché la porta possa funzionare: il nome del negozio, i nomi e i numeri del personale, le scelte dello Studio d'autore, il numero di build e i dati tecnici necessari per aprire il sigillo (come il suo sale). Questo dispositivo conserva anche le proprie impostazioni, non sigillate, nel suo spazio di archiviazione per Lakay: la lingua e l'aspetto, il suono, la disposizione dei tasti laterali, quando è stato salvato l'ultimo backup, il numero di password errate alla porta, e quando questo dispositivo ha accettato queste condizioni (con il contatto, se ne è stato aggiunto uno).",
+    "nl": "De boeken zijn verzegeld (AES-GCM, 256 bits) met één Winkelsleutel. De Winkelsleutel wordt op zijn beurt verzegeld met een sleutel die is afgeleid van het wachtwoord van de eigenaar van de winkel, van het eigen wachtwoord van iedere persoon (PBKDF2, 600.000 rondes) en van de Hoofdsleutel. Back-ups en de bestanden die wijzigingen tussen apparaten vervoeren, zijn ook verzegeld. Zonder een wachtwoord of de Hoofdsleutel kan niemand de boeken openen, zelfs de maker van Lakay niet. Leesbaar gelaten, zodat de deur kan werken: de naam van de winkel, de namen en personeelsnummers van de mensen, de keuzes in de Auteursstudio, het buildnummer en de technische gegevens die nodig zijn om het zegel te openen (zoals de salt). Dit apparaat bewaart ook zijn eigen instellingen, onverzegeld, in zijn opslag voor Lakay: de taal en de weergave, het geluid, hoe de zijknoppen zijn ingedeeld, wanneer de laatste back-up is gemaakt, het aantal verkeerde wachtwoorden bij de deur, en wanneer dit apparaat met deze voorwaarden akkoord ging (met de contactgegevens, als die zijn toegevoegd).",
+    "de": "Die Bücher sind mit einem Geschäftsschlüssel versiegelt (AES-GCM, 256 Bit). Der Geschäftsschlüssel wird seinerseits mit einem Schlüssel versiegelt, der aus dem Passwort des Inhabers des Geschäfts, aus dem eigenen Passwort jeder Person (PBKDF2, 600.000 Runden) und aus dem Generalschlüssel gewonnen wird. Sicherungen und die Dateien, die Änderungen zwischen Geräten tragen, sind ebenfalls versiegelt. Ohne ein Passwort oder den Generalschlüssel kann niemand die Bücher öffnen, nicht einmal der Urheber von Lakay. Lesbar bleiben, damit die Tür funktionieren kann: der Name des Geschäfts, die Namen und Personalnummern der Leute, die Auswahl im Autorenstudio, die Build-Nummer und die technischen Angaben, die zum Öffnen des Siegels nötig sind (etwa sein Salt). Dieses Gerät bewahrt außerdem seine eigenen Einstellungen unversiegelt in seinem Speicher für Lakay auf: die Sprache und das Aussehen, den Ton, wie die Seitentasten angeordnet sind, wann die letzte Sicherung gespeichert wurde, die Zahl falscher Passwörter an der Tür und wann dieses Gerät diesen Bedingungen zugestimmt hat (mit dem Kontakt, falls einer ergänzt wurde)."
    }
   },
   {
    "h": {
     "en": "4. What Lakay never keeps",
     "fr": "4. Ce que Lakay ne garde jamais",
-    "ht": "4. Sa Lakay pa janm kenbe"
+    "ht": "4. Sa Lakay pa janm kenbe",
+    "es": "4. Lo que Lakay nunca guarda",
+    "pt": "4. O que o Lakay nunca guarda",
+    "it": "4. Cosa Lakay non conserva mai",
+    "nl": "4. Wat Lakay nooit bewaart",
+    "de": "4. Was Lakay nie aufbewahrt"
    },
    "b": {
     "en": "A card's number, a passport number, or a customer's identity. A sale records what was sold and how it was paid; for a card, the card machine's approval code and, if the store's owner asks, its last four digits. A transfer or top-up records no customer's name, address or papers. A client's name and phone on a travel booking are kept only if the store's owner turns that on; never in the ledger, and erased when it is turned off.",
     "fr": "Le numéro d'une carte, un numéro de passeport, ou l'identité d'un client. Une vente enregistre ce qui a été vendu et comment cela a été payé ; pour une carte, le code d'autorisation du terminal et, si le propriétaire du magasin le demande, ses quatre derniers chiffres. Un transfert ou une recharge n'enregistre ni le nom, ni l'adresse, ni les papiers d'un client. Le nom et le téléphone d'un client sur une réservation de voyage ne sont gardés que si le propriétaire du magasin l'active ; jamais dans le registre, et effacés quand ce choix est désactivé.",
-    "ht": "Nimewo yon kat, yon nimewo paspò, oswa idantite yon kliyan. Yon vant anrejistre sa ki vann ak kijan yo peye l; pou yon kat, kòd apwobasyon machin kat la epi, si mèt magazen an mande l, kat dènye chif li. Yon transfè oswa yon rechaj pa anrejistre ni non, ni adrès, ni papye yon kliyan. Non ak telefòn yon kliyan sou yon rezèvasyon vwayaj kenbe sèlman si mèt magazen an aktive sa; janm nan rejis la, epi yo efase lè li dezaktive l."
+    "ht": "Nimewo yon kat, yon nimewo paspò, oswa idantite yon kliyan. Yon vant anrejistre sa ki vann ak kijan yo peye l; pou yon kat, kòd apwobasyon machin kat la epi, si mèt magazen an mande l, kat dènye chif li. Yon transfè oswa yon rechaj pa anrejistre ni non, ni adrès, ni papye yon kliyan. Non ak telefòn yon kliyan sou yon rezèvasyon vwayaj kenbe sèlman si mèt magazen an aktive sa; janm nan rejis la, epi yo efase lè li dezaktive l.",
+    "es": "El número de una tarjeta, un número de pasaporte o la identidad de un cliente. Una venta registra lo que se vendió y cómo se pagó; para una tarjeta, el código de autorización del terminal de pago y, si el propietario de la tienda lo pide, sus cuatro últimas cifras. Un envío de dinero o una recarga no registra el nombre, la dirección ni los documentos de ningún cliente. El nombre y el teléfono de un cliente en una reserva de viaje solo se guardan si el propietario de la tienda lo activa; nunca en el registro, y se borran cuando se desactiva.",
+    "pt": "O número de um cartão, um número de passaporte ou a identidade de um cliente. Uma venda registra o que foi vendido e como foi pago; para um cartão, o código de autorização da maquininha e, se o proprietário da loja pedir, os quatro últimos dígitos dele. Uma transferência ou recarga não registra o nome, o endereço nem os documentos de nenhum cliente. O nome e o telefone de um cliente numa reserva de viagem só são guardados se o proprietário da loja ativar isso; nunca no registro, e são apagados quando isso é desativado.",
+    "it": "Il numero di una carta, un numero di passaporto o l'identità di un cliente. Una vendita registra cosa è stato venduto e come è stato pagato; per una carta, il codice di autorizzazione del POS e, se il titolare del negozio lo chiede, le sue ultime quattro cifre. Un trasferimento o una ricarica non registra il nome, l'indirizzo né i documenti di nessun cliente. Il nome e il telefono di un cliente in una prenotazione di viaggio sono conservati solo se il titolare del negozio lo attiva; mai nel registro, e vengono cancellati quando lo si disattiva.",
+    "nl": "Het nummer van een kaart, een paspoortnummer of de identiteit van een klant. Een verkoop registreert wat er is verkocht en hoe er is betaald; bij een kaart de autorisatiecode van de betaalautomaat en, als de eigenaar van de winkel daarom vraagt, de laatste vier cijfers. Een geldoverboeking of opwaardering registreert geen naam, adres of papieren van een klant. De naam en het telefoonnummer van een klant bij een reisboeking worden alleen bewaard als de eigenaar van de winkel dat aanzet; nooit in het grootboek, en ze worden gewist als het wordt uitgezet.",
+    "de": "Die Nummer einer Karte, eine Passnummer oder die Identität eines Kunden. Ein Verkauf erfasst, was verkauft und wie bezahlt wurde; bei einer Karte den Autorisierungscode des Kartenterminals und, wenn der Inhaber des Geschäfts es verlangt, ihre letzten vier Ziffern. Ein Geldtransfer oder eine Aufladung erfasst keinen Namen, keine Anschrift und keine Papiere eines Kunden. Name und Telefonnummer eines Kunden bei einer Reisebuchung werden nur aufbewahrt, wenn der Inhaber des Geschäfts das einschaltet; nie im Journal, und sie werden gelöscht, wenn es ausgeschaltet wird."
    }
   },
   {
    "h": {
     "en": "5. When Lakay goes online",
     "fr": "5. Quand Lakay va en ligne",
-    "ht": "5. Ki lè Lakay ale sou entènèt"
+    "ht": "5. Ki lè Lakay ale sou entènèt",
+    "es": "5. Cuándo se conecta Lakay",
+    "pt": "5. Quando o Lakay fica on-line",
+    "it": "5. Quando Lakay va online",
+    "nl": "5. Wanneer Lakay online gaat",
+    "de": "5. Wann Lakay online geht"
    },
    "b": {
     "en": "Never by itself. Lakay's page is forbidden to connect anywhere, except to the store's own relays once the store's owner has set them up: Lakay Relay, on the store owner's own computers, such as two Mac minis. Lakay has no analytics, no usage reports and no automatic update check. The camera, when it scans a barcode, is read on the device only. When the web app is opened from the owner's website, the website's host receives the request for the page, and for Clavis's page when Clavis is opened there, under its own terms. The Browser goes online when a person opens a site or searches in it: see 6.",
     "fr": "Jamais de lui-même. La page de Lakay a l'interdiction de se connecter où que ce soit, sauf aux propres relais du magasin une fois que le propriétaire du magasin les a installés : Lakay Relay, sur ses propres ordinateurs, comme deux Mac mini. Lakay n'a ni statistiques, ni rapports d'usage, ni vérification automatique de mise à jour. La caméra, quand elle lit un code-barres, est lue sur l'appareil seulement. Quand l'app web est ouverte depuis le site du propriétaire, l'hébergeur du site reçoit la demande de la page, et celle de la page de Clavis quand Clavis y est ouvert, selon ses propres conditions. L'Internet va en ligne quand une personne y ouvre un site ou y fait une recherche : voir 6.",
-    "ht": "Janm poukont li. Paj Lakay la pa gen dwa konekte okenn kote, eksepte nan pwòp relè magazen an yon fwa mèt magazen an mete yo: Lakay Relay, sou òdinatè pa l, tankou de Mac mini. Lakay pa gen estatistik, pa gen rapò sou itilizasyon, pa gen verifikasyon mizajou otomatik. Kamera a, lè l ap li yon kòdba, li sou aparèy la sèlman. Lè yo louvri aplikasyon wèb la sou sit pwopriyetè a, lame sit la resevwa demann paj la, ak demann paj Clavis la lè yo louvri Clavis ladan l, dapre pwòp kondisyon pa l. Entenet ale sou entènèt lè yon moun louvri yon sit oswa fè yon rechèch ladan l: gade 6."
+    "ht": "Janm poukont li. Paj Lakay la pa gen dwa konekte okenn kote, eksepte nan pwòp relè magazen an yon fwa mèt magazen an mete yo: Lakay Relay, sou òdinatè pa l, tankou de Mac mini. Lakay pa gen estatistik, pa gen rapò sou itilizasyon, pa gen verifikasyon mizajou otomatik. Kamera a, lè l ap li yon kòdba, li sou aparèy la sèlman. Lè yo louvri aplikasyon wèb la sou sit pwopriyetè a, lame sit la resevwa demann paj la, ak demann paj Clavis la lè yo louvri Clavis ladan l, dapre pwòp kondisyon pa l. Entenet ale sou entènèt lè yon moun louvri yon sit oswa fè yon rechèch ladan l: gade 6.",
+    "es": "Nunca por sí solo. La página de Lakay tiene prohibido conectarse a ninguna parte, salvo a los propios relés de la tienda una vez que el propietario de la tienda los ha configurado: Lakay Relay, en los propios ordenadores del propietario de la tienda, como dos Mac mini. Lakay no tiene analítica, ni informes de uso, ni comprobación automática de actualizaciones. La cámara, cuando escanea un código de barras, se lee solo en el dispositivo. Cuando la app web se abre desde la web del propietario, el proveedor de alojamiento de la web recibe la petición de la página, y la de la página de Clavis cuando Clavis se abre allí, con sus propias condiciones. El Navegador se conecta cuando una persona abre un sitio o busca en él: ver 6.",
+    "pt": "Nunca sozinho. A página do Lakay é proibida de se conectar a qualquer lugar, exceto aos próprios relés da loja depois que o proprietário da loja os configurar: Lakay Relay, nos próprios computadores do proprietário da loja, como dois Mac minis. O Lakay não tem análises, nem relatórios de uso, nem verificação automática de atualizações. A câmera, quando lê um código de barras, é lida só no dispositivo. Quando o app web é aberto pelo site do proprietário, a hospedagem do site recebe o pedido da página, e o da página do Clavis quando o Clavis é aberto ali, com os próprios termos. O Navegador fica on-line quando uma pessoa abre um site ou faz uma busca nele: veja 6.",
+    "it": "Mai da solo. Alla pagina di Lakay è vietato collegarsi a qualsiasi destinazione, tranne che ai relay del negozio stesso, una volta che il titolare del negozio li ha configurati: Lakay Relay, sui computer del titolare del negozio, come due Mac mini. Lakay non ha analisi, né rapporti d'uso, né controllo automatico degli aggiornamenti. La fotocamera, quando scansiona un codice a barre, viene letta solo sul dispositivo. Quando l'app web viene aperta dal sito del titolare, l'host del sito riceve la richiesta della pagina, e quella della pagina di Clavis quando Clavis vi viene aperto, con le proprie condizioni. Il Browser va online quando una persona vi apre un sito o vi fa una ricerca: vedi 6.",
+    "nl": "Nooit uit zichzelf. De pagina van Lakay mag nergens verbinding mee maken, behalve met de eigen relays van de winkel zodra de eigenaar van de winkel ze heeft ingesteld: Lakay Relay, op de eigen computers van de eigenaar van de winkel, zoals twee Mac mini's. Lakay heeft geen analyses, geen gebruiksrapporten en geen automatische controle op updates. De camera wordt, als hij een streepjescode scant, alleen op het apparaat gelezen. Als de web-app wordt geopend vanaf de website van de eigenaar, ontvangt de host van de website het verzoek om de pagina, en om de pagina van Clavis als Clavis daar wordt geopend, onder eigen voorwaarden. De Browser gaat online als iemand er een site opent of erin zoekt: zie 6.",
+    "de": "Nie von selbst. Die Seite von Lakay darf sich nirgendwohin verbinden, außer mit den eigenen Relais des Geschäfts, sobald der Inhaber des Geschäfts sie eingerichtet hat: Lakay Relay, auf den eigenen Computern des Inhabers des Geschäfts, etwa zwei Mac minis. Lakay hat keine Analysen, keine Nutzungsberichte und keine automatische Suche nach Updates. Die Kamera wird, wenn sie einen Barcode scannt, nur auf dem Gerät ausgelesen. Wird die Web-App von der Website des Inhabers geöffnet, erhält der Hoster der Website die Anfrage nach der Seite, und nach der Seite von Clavis, wenn Clavis dort geöffnet wird, nach seinen eigenen Bedingungen. Der Browser geht online, wenn eine Person darin eine Website öffnet oder sucht: siehe 6."
    }
   },
   {
    "h": {
     "en": "6. The Browser and Clavis",
     "fr": "6. L'Internet et Clavis",
-    "ht": "6. Entenet ak Clavis"
+    "ht": "6. Entenet ak Clavis",
+    "es": "6. El Navegador y Clavis",
+    "pt": "6. O Navegador e o Clavis",
+    "it": "6. Il Browser e Clavis",
+    "nl": "6. De Browser en Clavis",
+    "de": "6. Der Browser und Clavis"
    },
    "b": {
     "en": "The Browser goes online only when a person opens a site or searches in it. Each site opens in a view of its own, apart from Lakay's page, so the store's books never reach it; the site and the services it calls receive what any browser sends them, under their own terms. Words typed in the address go to Clavis, the family's search engine, where Lakay carries it (on Windows and the Mac; on the iPhone and the iPad from iOS 17; on a Fire tablet whose web view can keep each person apart; in the web app), and otherwise to DuckDuckGo; a private tab's words go to DuckDuckGo. In Lakay's programs and apps, Clavis opens in a tab or a view of its own, at the same address for everyone, with a store of its own for each person at the till, and reaches the sources it searches when a person searches in it; they see one address for everyone, and never a person's name. In the web app, sites and Clavis open in new tabs of the browser: Clavis comes from the same website as Lakay and keeps its own store in that browser, one for everyone who uses it, apart from the books, which stay sealed with the Store Key; the sources it searches see the website's address, and never a person's name. Each person's history, favourites and reading list are their own, sealed in the books with the Store Key, never in a backup and never sent to the store's other devices. The store's owner chooses in Settings what may be seen of each person's browsing: nothing (the first setting), the sites, or every page; each person is told so on their own History page. The owner, or whoever the owner lets set access, can turn the Browser off for any person. A private tab or view keeps nothing, and every tab and view closes when Lakay locks; in the web app, sites and Clavis stay open in the browser's own tabs until they are closed.",
     "fr": "L'Internet ne va en ligne que quand une personne y ouvre un site ou y fait une recherche. Chaque site s'ouvre dans une vue à part, hors de la page de Lakay : les livres du magasin ne l'atteignent jamais ; le site et les services qu'il appelle reçoivent ce que tout navigateur leur envoie, selon leurs propres conditions. Les mots tapés dans l'adresse vont à Clavis, le moteur de recherche de la famille, là où Lakay l'inclut (sous Windows et sur Mac ; sur iPhone et iPad à partir d'iOS 17 ; sur une tablette Fire dont la vue web sait tenir chaque personne à part ; dans l'app web), et sinon à DuckDuckGo ; les mots d'un onglet privé vont à DuckDuckGo. Dans les programmes et les apps de Lakay, Clavis s'ouvre dans un onglet ou une vue à lui, à la même adresse pour tous, avec un stockage à lui pour chaque personne à la caisse, et atteint les sources où il cherche quand une personne y fait une recherche ; elles voient une même adresse pour tous, et jamais le nom d'une personne. Dans l'app web, les sites et Clavis s'ouvrent dans de nouveaux onglets du navigateur : Clavis vient du même site web que Lakay et garde son propre stockage dans ce navigateur, un seul pour tous ceux qui s'en servent, à part des livres, qui restent scellés avec la Clé du magasin ; les sources où il cherche voient l'adresse du site web, et jamais le nom d'une personne. L'historique, les favoris et la liste de lecture de chaque personne sont à elle, scellés dans les livres avec la Clé du magasin, jamais dans une sauvegarde et jamais envoyés aux autres appareils du magasin. Le propriétaire du magasin choisit dans les Réglages ce qui peut être vu de la navigation de chacun : rien (le premier réglage), les sites, ou chaque page ; chaque personne en est informée sur sa propre page Historique. Le propriétaire, ou la personne à qui il confie les accès, peut retirer L'Internet à toute personne. Un onglet ou une vue privés ne gardent rien, et tous les onglets et toutes les vues se ferment quand Lakay se verrouille ; dans l'app web, les sites et Clavis restent ouverts dans les propres onglets du navigateur jusqu'à ce qu'on les ferme.",
-    "ht": "Entenet ale sou entènèt sèlman lè yon moun louvri yon sit oswa fè yon rechèch ladan l. Chak sit louvri nan yon fenèt pa l, apa paj Lakay la, kidonk liv magazen an pa janm rive jwenn li; sit la ak sèvis li rele yo resevwa sa tout navigatè voye ba yo, dapre pwòp kondisyon pa yo. Mo yo tape nan adrès la ale jwenn Clavis, motè rechèch fanmi an, kote Lakay pote l (sou Windows ak Mac; sou iPhone ak iPad depi iOS 17; sou yon tablèt Fire ki ka kenbe chak moun apa; nan aplikasyon wèb la), sinon yo ale jwenn DuckDuckGo; mo yon onglè prive ale jwenn DuckDuckGo. Nan pwogram ak aplikasyon Lakay yo, Clavis louvri nan yon onglè oswa yon fenèt pa l, nan menm adrès la pou tout moun, ak yon depo pa l pou chak moun nan kès la, e li rive jwenn sous kote li chèche yo lè yon moun fè yon rechèch ladan l; yo wè yon sèl adrès pou tout moun, e yo pa janm wè non yon moun. Nan aplikasyon wèb la, sit yo ak Clavis louvri nan nouvo onglè navigatè a: Clavis soti nan menm sit wèb ak Lakay, e li kenbe pwòp depo pa l nan navigatè sa a, yon sèl pou tout moun ki sèvi avè l, apa liv yo, ki rete sele ak Kle magazen an; sous kote li chèche yo wè adrès sit wèb la, e yo pa janm wè non yon moun. Istwa, favori ak lis lekti chak moun se pou yo, sele nan liv yo ak Kle magazen an, janm nan yon sovgad e janm voye bay lòt aparèy magazen an. Mèt magazen an chwazi nan Reglaj sa yo ka wè nan navigasyon chak moun: anyen (premye reglaj la), sit yo, oswa chak paj; yo di chak moun sa sou pwòp paj Istwa pa yo. Mèt la, oswa moun li bay dwa pou mete aksè, ka retire Entenet pou nenpòt moun. Yon onglè oswa yon fenèt prive pa kenbe anyen, e tout onglè ak tout fenèt fèmen lè Lakay fèmen; nan aplikasyon wèb la, sit yo ak Clavis rete louvri nan pwòp onglè navigatè a jiskaske yo fèmen yo."
+    "ht": "Entenet ale sou entènèt sèlman lè yon moun louvri yon sit oswa fè yon rechèch ladan l. Chak sit louvri nan yon fenèt pa l, apa paj Lakay la, kidonk liv magazen an pa janm rive jwenn li; sit la ak sèvis li rele yo resevwa sa tout navigatè voye ba yo, dapre pwòp kondisyon pa yo. Mo yo tape nan adrès la ale jwenn Clavis, motè rechèch fanmi an, kote Lakay pote l (sou Windows ak Mac; sou iPhone ak iPad depi iOS 17; sou yon tablèt Fire ki ka kenbe chak moun apa; nan aplikasyon wèb la), sinon yo ale jwenn DuckDuckGo; mo yon onglè prive ale jwenn DuckDuckGo. Nan pwogram ak aplikasyon Lakay yo, Clavis louvri nan yon onglè oswa yon fenèt pa l, nan menm adrès la pou tout moun, ak yon depo pa l pou chak moun nan kès la, e li rive jwenn sous kote li chèche yo lè yon moun fè yon rechèch ladan l; yo wè yon sèl adrès pou tout moun, e yo pa janm wè non yon moun. Nan aplikasyon wèb la, sit yo ak Clavis louvri nan nouvo onglè navigatè a: Clavis soti nan menm sit wèb ak Lakay, e li kenbe pwòp depo pa l nan navigatè sa a, yon sèl pou tout moun ki sèvi avè l, apa liv yo, ki rete sele ak Kle magazen an; sous kote li chèche yo wè adrès sit wèb la, e yo pa janm wè non yon moun. Istwa, favori ak lis lekti chak moun se pou yo, sele nan liv yo ak Kle magazen an, janm nan yon sovgad e janm voye bay lòt aparèy magazen an. Mèt magazen an chwazi nan Reglaj sa yo ka wè nan navigasyon chak moun: anyen (premye reglaj la), sit yo, oswa chak paj; yo di chak moun sa sou pwòp paj Istwa pa yo. Mèt la, oswa moun li bay dwa pou mete aksè, ka retire Entenet pou nenpòt moun. Yon onglè oswa yon fenèt prive pa kenbe anyen, e tout onglè ak tout fenèt fèmen lè Lakay fèmen; nan aplikasyon wèb la, sit yo ak Clavis rete louvri nan pwòp onglè navigatè a jiskaske yo fèmen yo.",
+    "es": "El Navegador solo se conecta cuando una persona abre un sitio o busca en él. Cada sitio se abre en una vista propia, aparte de la página de Lakay, así que los libros de la tienda nunca le llegan; el sitio y los servicios a los que llama reciben lo que cualquier navegador les envía, con sus propias condiciones. Las palabras escritas en la dirección van a Clavis, el motor de búsqueda de la familia, allí donde Lakay lo lleva (en Windows y el Mac; en el iPhone y el iPad desde iOS 17; en una tableta Fire cuya vista web pueda mantener aparte a cada persona; en la app web), y si no, a DuckDuckGo; las palabras de una pestaña privada van a DuckDuckGo. En los programas y las apps de Lakay, Clavis se abre en una pestaña o una vista propia, en la misma dirección para todos, con un almacenamiento propio para cada persona que usa la caja, y llega a las fuentes en las que busca cuando una persona busca en él; ellas ven una sola dirección para todos, y nunca el nombre de una persona. En la app web, los sitios y Clavis se abren en pestañas nuevas del navegador: Clavis viene de la misma web que Lakay y guarda su propio almacenamiento en ese navegador, uno para todos los que lo usan, aparte de los libros, que siguen sellados con la Llave de la tienda; las fuentes en las que busca ven la dirección de la web, y nunca el nombre de una persona. El historial, los favoritos y la lista de lectura de cada persona son solo suyos, sellados en los libros con la Llave de la tienda, nunca en una copia de seguridad y nunca enviados a los demás dispositivos de la tienda. El propietario de la tienda elige en Ajustes lo que se puede ver de la navegación de cada persona: nada (el ajuste inicial), los sitios, o cada página; a cada persona se le indica en su propia página Historial. El propietario, o quien el propietario deje fijar los accesos, puede desactivar el Navegador para cualquier persona. Una pestaña o vista privada no guarda nada, y cada pestaña y vista se cierra cuando Lakay se bloquea; en la app web, los sitios y Clavis siguen abiertos en las propias pestañas del navegador hasta que se cierran.",
+    "pt": "O Navegador só fica on-line quando uma pessoa abre um site ou faz uma busca nele. Cada site abre numa visualização própria, separada da página do Lakay, então os livros da loja nunca chegam a ele; o site e os serviços que ele chama recebem o que qualquer navegador lhes envia, com os próprios termos. As palavras digitadas no endereço vão para o Clavis, o mecanismo de busca da família, onde o Lakay o traz (no Windows e no Mac; no iPhone e no iPad a partir do iOS 17; num tablet Fire cuja visualização web consiga manter cada pessoa separada; no app web), e, caso contrário, para o DuckDuckGo; as palavras de uma aba privada vão para o DuckDuckGo. Nos programas e apps do Lakay, o Clavis abre numa aba ou visualização própria, no mesmo endereço para todos, com um armazenamento próprio para cada pessoa que usa o caixa, e chega às fontes em que busca quando uma pessoa faz uma busca nele; elas veem um só endereço para todos, e nunca o nome de uma pessoa. No app web, os sites e o Clavis abrem em novas abas do navegador: o Clavis vem do mesmo site que o Lakay e guarda o próprio armazenamento nesse navegador, um só para todos que o usam, separado dos livros, que continuam selados com a Chave da loja; as fontes em que ele busca veem o endereço do site, e nunca o nome de uma pessoa. O histórico, os favoritos e a lista de leitura de cada pessoa são só dela, selados nos livros com a Chave da loja, nunca num backup e nunca enviados aos outros dispositivos da loja. O proprietário da loja escolhe em Configurações o que pode ser visto da navegação de cada pessoa: nada (a configuração inicial), os sites, ou cada página; cada pessoa é avisada disso na própria página Histórico. O proprietário, ou quem o proprietário deixar definir os acessos, pode desativar o Navegador para qualquer pessoa. Uma aba ou visualização privada não guarda nada, e cada aba e visualização fecha quando o Lakay se bloqueia; no app web, os sites e o Clavis continuam abertos nas próprias abas do navegador até serem fechados.",
+    "it": "Il Browser va online solo quando una persona vi apre un sito o vi fa una ricerca. Ogni sito si apre in una vista tutta sua, separata dalla pagina di Lakay, così i libri del negozio non lo raggiungono mai; il sito e i servizi che chiama ricevono ciò che qualsiasi browser invia loro, con le proprie condizioni. Le parole digitate nell'indirizzo vanno a Clavis, il motore di ricerca della famiglia, dove Lakay lo porta con sé (su Windows e sul Mac; su iPhone e iPad da iOS 17; su un tablet Fire la cui vista web sappia tenere separata ogni persona; nell'app web), e altrimenti a DuckDuckGo; le parole di una scheda privata vanno a DuckDuckGo. Nei programmi e nelle app di Lakay, Clavis si apre in una scheda o in una vista tutta sua, allo stesso indirizzo per tutti, con uno spazio di archiviazione proprio per ogni persona alla cassa, e raggiunge le fonti in cui cerca quando una persona vi fa una ricerca; esse vedono un solo indirizzo per tutti, e mai il nome di una persona. Nell'app web, i siti e Clavis si aprono in nuove schede del browser: Clavis viene dallo stesso sito di Lakay e tiene il proprio spazio di archiviazione in quel browser, uno per tutti quelli che lo usano, separato dai libri, che restano sigillati con la Chiave del negozio; le fonti in cui cerca vedono l'indirizzo del sito, e mai il nome di una persona. La cronologia, i preferiti e l'elenco di lettura di ogni persona sono solo suoi, sigillati nei libri con la Chiave del negozio, mai in un backup e mai inviati agli altri dispositivi del negozio. Il titolare del negozio sceglie in Impostazioni cosa si può vedere della navigazione di ogni persona: niente (l'impostazione iniziale), i siti, oppure ogni pagina; ogni persona ne è avvisata nella propria pagina Cronologia. Il titolare, o chi il titolare autorizza a impostare gli accessi, può disattivare il Browser per qualsiasi persona. Una scheda o una vista privata non conserva nulla, e ogni scheda e vista si chiude quando Lakay si blocca; nell'app web, i siti e Clavis restano aperti nelle schede del browser finché non vengono chiusi.",
+    "nl": "De Browser gaat alleen online als iemand er een site opent of erin zoekt. Elke site opent in een eigen weergave, los van de pagina van Lakay, zodat de boeken van de winkel er nooit bij komen; de site en de diensten die hij aanroept, ontvangen wat elke browser hun stuurt, onder hun eigen voorwaarden. Woorden die in het adres worden getypt, gaan naar Clavis, de zoekmachine van de familie, waar Lakay het meebrengt (op Windows en de Mac; op de iPhone en de iPad vanaf iOS 17; op een Fire-tablet waarvan de webweergave iedere persoon apart kan houden; in de web-app), en anders naar DuckDuckGo; de woorden van een privétabblad gaan naar DuckDuckGo. In de programma's en apps van Lakay opent Clavis in een eigen tabblad of weergave, op hetzelfde adres voor iedereen, met eigen opslag voor iedere persoon aan de kassa, en bereikt het de bronnen die het doorzoekt als iemand erin zoekt; die zien één adres voor iedereen, en nooit de naam van een persoon. In de web-app openen sites en Clavis in nieuwe tabbladen van de browser: Clavis komt van dezelfde website als Lakay en houdt zijn eigen opslag in die browser, één voor iedereen die hem gebruikt, los van de boeken, die verzegeld blijven met de Winkelsleutel; de bronnen die het doorzoekt, zien het adres van de website, en nooit de naam van een persoon. De geschiedenis, favorieten en leeslijst van iedere persoon zijn van die persoon alleen, verzegeld in de boeken met de Winkelsleutel, nooit in een back-up en nooit verstuurd naar de andere apparaten van de winkel. De eigenaar van de winkel kiest in Instellingen wat er van het surfen van iedere persoon te zien is: niets (de eerste instelling), de sites, of elke pagina; iedere persoon ziet dat op de eigen pagina Geschiedenis. De eigenaar, of wie de eigenaar toegang laat instellen, kan de Browser voor iedere persoon uitzetten. Een privétabblad of privéweergave bewaart niets, en elk tabblad en elke weergave sluit als Lakay vergrendelt; in de web-app blijven sites en Clavis open in de eigen tabbladen van de browser tot ze worden gesloten.",
+    "de": "Der Browser geht nur online, wenn eine Person darin eine Website öffnet oder sucht. Jede Website öffnet sich in einer eigenen Ansicht, getrennt von der Seite von Lakay, sodass die Bücher des Geschäfts sie nie erreichen; die Website und die Dienste, die sie aufruft, erhalten, was jeder Browser ihnen sendet, nach ihren eigenen Bedingungen. Wörter, die in die Adresse getippt werden, gehen an Clavis, die Suchmaschine der Familie, wo Lakay es mitbringt (unter Windows und auf dem Mac; auf dem iPhone und dem iPad ab iOS 17; auf einem Fire-Tablet, dessen Webansicht jede Person getrennt halten kann; in der Web-App), und sonst an DuckDuckGo; die Wörter eines privaten Tabs gehen an DuckDuckGo. In den Programmen und Apps von Lakay öffnet sich Clavis in einem eigenen Tab oder einer eigenen Ansicht, unter derselben Adresse für alle, mit einem eigenen Speicher für jede Person an der Kasse, und erreicht die Quellen, die es durchsucht, wenn eine Person darin sucht; diese sehen eine einzige Adresse für alle und nie den Namen einer Person. In der Web-App öffnen sich Websites und Clavis in neuen Tabs des Browsers: Clavis kommt von derselben Website wie Lakay und hält seinen eigenen Speicher in diesem Browser, einen für alle, die ihn nutzen, getrennt von den Büchern, die mit dem Geschäftsschlüssel versiegelt bleiben; die Quellen, die es durchsucht, sehen die Adresse der Website und nie den Namen einer Person. Verlauf, Favoriten und Leseliste jeder Person gehören nur ihr, versiegelt in den Büchern mit dem Geschäftsschlüssel, nie in einer Sicherung und nie an die anderen Geräte des Geschäfts gesendet. Der Inhaber des Geschäfts wählt in den Einstellungen, was vom Surfen jeder Person zu sehen ist: nichts (die erste Einstellung), die Websites oder jede Seite; jede Person erfährt es auf ihrer eigenen Seite Verlauf. Der Inhaber oder wer vom Inhaber Zugänge festlegen darf, kann den Browser für jede Person ausschalten. Ein privater Tab oder eine private Ansicht behält nichts, und jeder Tab und jede Ansicht schließt sich, wenn Lakay sich sperrt; in der Web-App bleiben Websites und Clavis in den eigenen Tabs des Browsers offen, bis sie geschlossen werden."
    }
   },
   {
    "h": {
     "en": "7. Between the store's own devices",
     "fr": "7. Entre les propres appareils du magasin",
-    "ht": "7. Ant pwòp aparèy magazen an"
+    "ht": "7. Ant pwòp aparèy magazen an",
+    "es": "7. Entre los propios dispositivos de la tienda",
+    "pt": "7. Entre os próprios dispositivos da loja",
+    "it": "7. Tra i dispositivi del negozio",
+    "nl": "7. Tussen de eigen apparaten van de winkel",
+    "de": "7. Zwischen den eigenen Geräten des Geschäfts"
    },
    "b": {
     "en": "A device joins the store only with a joining file and a pairing code, shown once on a device already in it. The joining file is a sealed backup: like every backup, it shows the store's name, the people's names and staff numbers, and the Author Studio's choices. Changes then travel sealed, by file or through the store's own relays, which cannot read them; the relays see only the store's and the devices' identifiers, when changes were left, and how large they were, and they keep the sealed changes for 30 days.",
     "fr": "Un appareil ne rejoint le magasin qu'avec un fichier d'adhésion et un code d'appairage, montré une seule fois sur un appareil qui en fait déjà partie. Le fichier d'adhésion est une sauvegarde scellée : comme toute sauvegarde, il montre le nom du magasin, les noms et numéros du personnel, et les choix du Studio d'auteur. Les changements voyagent ensuite scellés, par fichier ou par les propres relais du magasin, qui ne peuvent pas les lire ; les relais voient seulement les identifiants du magasin et des appareils, le moment où des changements ont été déposés et leur taille, et ils gardent les changements scellés pendant 30 jours.",
-    "ht": "Yon aparèy antre nan magazen an sèlman ak yon fichye pou antre ak yon kòd koneksyon, ki parèt yon sèl fwa sou yon aparèy ki deja ladan l. Fichye pou antre a se yon sovgad sele: tankou tout sovgad, li montre non magazen an, non ak nimewo moun yo, ak chwa Estidyo otè a. Apre sa chanjman yo vwayaje sele, pa fichye oswa nan pwòp relè magazen an, ki pa ka li yo; relè yo wè sèlman idantifyan magazen an ak aparèy yo, ki lè yo kite chanjman, ak gwosè yo, epi yo kenbe chanjman sele yo pandan 30 jou."
+    "ht": "Yon aparèy antre nan magazen an sèlman ak yon fichye pou antre ak yon kòd koneksyon, ki parèt yon sèl fwa sou yon aparèy ki deja ladan l. Fichye pou antre a se yon sovgad sele: tankou tout sovgad, li montre non magazen an, non ak nimewo moun yo, ak chwa Estidyo otè a. Apre sa chanjman yo vwayaje sele, pa fichye oswa nan pwòp relè magazen an, ki pa ka li yo; relè yo wè sèlman idantifyan magazen an ak aparèy yo, ki lè yo kite chanjman, ak gwosè yo, epi yo kenbe chanjman sele yo pandan 30 jou.",
+    "es": "Un dispositivo se une a la tienda solo con un archivo de unión y un código de emparejamiento, mostrados una vez en un dispositivo que ya está en ella. El archivo de unión es una copia de seguridad sellada: como toda copia de seguridad, muestra el nombre de la tienda, los nombres y números del personal, y las elecciones del Estudio de autor. Después, los cambios viajan sellados, por archivo o a través de los propios relés de la tienda, que no pueden leerlos; los relés solo ven los identificadores de la tienda y de los dispositivos, cuándo se dejaron los cambios y qué tamaño tenían, y guardan los cambios sellados durante 30 días.",
+    "pt": "Um dispositivo entra na loja só com um arquivo de adesão e um código de pareamento, mostrados uma vez num dispositivo que já está nela. O arquivo de adesão é um backup selado: como todo backup, mostra o nome da loja, os nomes e números da equipe, e as escolhas do Estúdio de autor. Depois, as alterações viajam seladas, por arquivo ou pelos próprios relés da loja, que não conseguem lê-las; os relés veem só os identificadores da loja e dos dispositivos, quando as alterações foram deixadas e o tamanho delas, e guardam as alterações seladas por 30 dias.",
+    "it": "Un dispositivo entra nel negozio solo con un file di adesione e un codice di abbinamento, mostrati una volta su un dispositivo che ne fa già parte. Il file di adesione è un backup sigillato: come ogni backup, mostra il nome del negozio, i nomi e i numeri del personale, e le scelte dello Studio d'autore. Poi le modifiche viaggiano sigillate, tramite file o attraverso i relay del negozio stesso, che non possono leggerle; i relay vedono solo gli identificativi del negozio e dei dispositivi, quando le modifiche sono state lasciate e quanto erano grandi, e conservano le modifiche sigillate per 30 giorni.",
+    "nl": "Een apparaat komt alleen bij de winkel met een koppelbestand en een koppelcode, één keer getoond op een apparaat dat er al bij hoort. Het koppelbestand is een verzegelde back-up: zoals elke back-up toont het de naam van de winkel, de namen en personeelsnummers van de mensen, en de keuzes in de Auteursstudio. Daarna reizen wijzigingen verzegeld, per bestand of via de eigen relays van de winkel, die ze niet kunnen lezen; de relays zien alleen de identificatoren van de winkel en de apparaten, wanneer wijzigingen werden achtergelaten en hoe groot ze waren, en ze bewaren de verzegelde wijzigingen 30 dagen.",
+    "de": "Ein Gerät tritt dem Geschäft nur mit einer Beitrittsdatei und einem Kopplungscode bei, die einmal auf einem Gerät gezeigt werden, das schon dazugehört. Die Beitrittsdatei ist eine versiegelte Sicherung: Wie jede Sicherung zeigt sie den Namen des Geschäfts, die Namen und Personalnummern der Leute und die Auswahl im Autorenstudio. Danach reisen Änderungen versiegelt, per Datei oder über die eigenen Relais des Geschäfts, die sie nicht lesen können; die Relais sehen nur die Kennungen des Geschäfts und der Geräte, wann Änderungen abgelegt wurden und wie groß sie waren, und sie bewahren die versiegelten Änderungen 30 Tage lang auf."
    }
   },
   {
    "h": {
     "en": "8. Your choices",
     "fr": "8. Vos choix",
-    "ht": "8. Chwa ou yo"
+    "ht": "8. Chwa ou yo",
+    "es": "8. Tus opciones",
+    "pt": "8. As suas escolhas",
+    "it": "8. Le tue scelte",
+    "nl": "8. Je keuzes",
+    "de": "8. Deine Wahlmöglichkeiten"
    },
    "b": {
     "en": "Lakay's maker holds no data about you from Lakay, so it is in the store's hands, on its devices. The store's owner can see the books, print and save them (Reports), save a sealed backup (Settings, Backups), remove a device (Settings, Devices in step), and erase the store from a device (Settings, Erase). A person who wants to know what the store records about them asks the store's owner. For data that another service holds, such as a card processor or a transfer provider, ask that service.",
     "fr": "L'auteur de Lakay ne détient aucune donnée sur vous venant de Lakay : tout est entre les mains du magasin, sur ses appareils. Le propriétaire du magasin peut voir les livres, les imprimer et les enregistrer (Rapports), faire une sauvegarde scellée (Réglages, Sauvegardes), retirer un appareil (Réglages, Appareils en phase) et effacer le magasin d'un appareil (Réglages, Effacer). Une personne qui veut savoir ce que le magasin enregistre à son sujet le demande au propriétaire du magasin. Pour les données qu'un autre service détient, comme un processeur de cartes ou un fournisseur de transferts, adressez-vous à ce service.",
-    "ht": "Moun ki fè Lakay la pa kenbe okenn done sou ou ki soti nan Lakay: tout bagay nan men magazen an, sou aparèy li yo. Mèt magazen an ka wè liv yo, enprime yo epi sove yo (Rapò), fè yon sovgad sele (Reglaj, Sovgad), retire yon aparèy (Reglaj, Aparèy ki an akò) epi efase magazen an sou yon aparèy (Reglaj, Efase). Yon moun ki vle konnen sa magazen an anrejistre sou li mande mèt magazen an. Pou done yon lòt sèvis kenbe, tankou yon processeur kat oswa yon founisè transfè, mande sèvis sa a."
+    "ht": "Moun ki fè Lakay la pa kenbe okenn done sou ou ki soti nan Lakay: tout bagay nan men magazen an, sou aparèy li yo. Mèt magazen an ka wè liv yo, enprime yo epi sove yo (Rapò), fè yon sovgad sele (Reglaj, Sovgad), retire yon aparèy (Reglaj, Aparèy ki an akò) epi efase magazen an sou yon aparèy (Reglaj, Efase). Yon moun ki vle konnen sa magazen an anrejistre sou li mande mèt magazen an. Pou done yon lòt sèvis kenbe, tankou yon processeur kat oswa yon founisè transfè, mande sèvis sa a.",
+    "es": "El autor de Lakay no tiene ningún dato sobre ti procedente de Lakay, así que los datos están en manos de la tienda, en sus dispositivos. El propietario de la tienda puede ver los libros, imprimirlos y guardarlos (Informes), guardar una copia de seguridad sellada (Ajustes, Copias de seguridad), retirar un dispositivo (Ajustes, Dispositivos en sintonía) y borrar la tienda de un dispositivo (Ajustes, Borrar). Una persona que quiera saber lo que la tienda registra sobre ella se lo pregunta al propietario de la tienda. Para los datos que tiene otro servicio, como un procesador de tarjetas o un proveedor de envíos de dinero, pregunta a ese servicio.",
+    "pt": "O autor do Lakay não tem nenhum dado sobre você vindo do Lakay, então os dados estão nas mãos da loja, nos dispositivos dela. O proprietário da loja pode ver os livros, imprimi-los e salvá-los (Relatórios), salvar um backup selado (Configurações, Backups), remover um dispositivo (Configurações, Dispositivos em sintonia) e apagar a loja de um dispositivo (Configurações, Apagar). Uma pessoa que quiser saber o que a loja registra sobre ela pergunta ao proprietário da loja. Para dados que outro serviço tem, como um processador de cartões ou um fornecedor de transferências, pergunte a esse serviço.",
+    "it": "L'autore di Lakay non detiene alcun dato su di te proveniente da Lakay, quindi i dati sono nelle mani del negozio, sui suoi dispositivi. Il titolare del negozio può vedere i libri, stamparli e salvarli (Report), salvare un backup sigillato (Impostazioni, Backup), rimuovere un dispositivo (Impostazioni, Dispositivi in sintonia) e cancellare il negozio da un dispositivo (Impostazioni, Cancella). Una persona che vuole sapere cosa il negozio registra su di lei lo chiede al titolare del negozio. Per i dati detenuti da un altro servizio, come un gestore di carte o un fornitore di trasferimenti, rivolgiti a quel servizio.",
+    "nl": "De maker van Lakay heeft via Lakay geen gegevens over jou, dus die liggen in handen van de winkel, op zijn apparaten. De eigenaar van de winkel kan de boeken bekijken, afdrukken en opslaan (Rapporten), een verzegelde back-up maken (Instellingen, Back-ups), een apparaat verwijderen (Instellingen, Apparaten in de pas) en de winkel van een apparaat wissen (Instellingen, Wissen). Wie wil weten wat de winkel over hem of haar registreert, vraagt dat aan de eigenaar van de winkel. Voor gegevens die een andere dienst heeft, zoals een kaartverwerker of een aanbieder van geldoverboekingen, vraag je het aan die dienst.",
+    "de": "Der Urheber von Lakay erhält durch Lakay keine Daten über dich, also liegen sie in den Händen des Geschäfts, auf seinen Geräten. Der Inhaber des Geschäfts kann die Bücher ansehen, drucken und speichern (Berichte), eine versiegelte Sicherung speichern (Einstellungen, Sicherungen), ein Gerät entfernen (Einstellungen, Geräte im Gleichschritt) und das Geschäft von einem Gerät löschen (Einstellungen, Löschen). Wer wissen möchte, was das Geschäft über sie oder ihn erfasst, fragt den Inhaber des Geschäfts. Für Daten, die ein anderer Dienst hat, etwa ein Kartenabwickler oder ein Anbieter von Geldtransfers, frag diesen Dienst."
    }
   },
   {
    "h": {
     "en": "9. Children",
     "fr": "9. Enfants",
-    "ht": "9. Timoun"
+    "ht": "9. Timoun",
+    "es": "9. Menores",
+    "pt": "9. Crianças",
+    "it": "9. Minori",
+    "nl": "9. Kinderen",
+    "de": "9. Kinder"
    },
    "b": {
     "en": "Lakay is made for running a store. It is not made for children under {age}.",
     "fr": "Lakay est fait pour tenir un magasin. Il n'est pas fait pour les enfants de moins de {age}.",
-    "ht": "Yo fè Lakay pou jere yon magazen. Yo pa fè l pou timoun ki poko gen {age}."
+    "ht": "Yo fè Lakay pou jere yon magazen. Yo pa fè l pou timoun ki poko gen {age}.",
+    "es": "Lakay está hecho para llevar una tienda. No está hecho para menores de {age}.",
+    "pt": "O Lakay é feito para administrar uma loja. Não é feito para crianças com menos de {age}.",
+    "it": "Lakay è fatto per gestire un negozio. Non è fatto per minori di {age}.",
+    "nl": "Lakay is gemaakt om een winkel te runnen. Het is niet gemaakt voor kinderen onder {age}.",
+    "de": "Lakay ist dafür gemacht, ein Geschäft zu führen. Es ist nicht für Kinder unter {age} gemacht."
    }
   },
   {
    "h": {
     "en": "10. Changes",
     "fr": "10. Changements",
-    "ht": "10. Chanjman"
+    "ht": "10. Chanjman",
+    "es": "10. Cambios",
+    "pt": "10. Alterações",
+    "it": "10. Modifiche",
+    "nl": "10. Wijzigingen",
+    "de": "10. Änderungen"
    },
    "b": {
     "en": "A new version of this notice comes with a new release of Lakay, with its date; Lakay then asks again.",
     "fr": "Une nouvelle version de cet avis vient avec une nouvelle version de Lakay, avec sa date ; Lakay le demande alors de nouveau.",
-    "ht": "Yon nouvo vèsyon avi sa a vini ak yon nouvo vèsyon Lakay, ak dat li; Lakay mande ankò lè sa a."
+    "ht": "Yon nouvo vèsyon avi sa a vini ak yon nouvo vèsyon Lakay, ak dat li; Lakay mande ankò lè sa a.",
+    "es": "Una nueva versión de este aviso llega con una nueva publicación de Lakay, con su fecha; Lakay entonces vuelve a preguntar.",
+    "pt": "Uma nova versão deste aviso chega com uma nova versão do Lakay, com a data dela; o Lakay então pergunta de novo.",
+    "it": "Una nuova versione di questo avviso arriva con una nuova versione di Lakay, con la sua data; Lakay allora chiede di nuovo.",
+    "nl": "Een nieuwe versie van deze verklaring komt met een nieuwe uitgave van Lakay, met de datum erbij; Lakay vraagt dan opnieuw.",
+    "de": "Eine neue Version dieses Hinweises kommt mit einer neuen Version von Lakay, mit ihrem Datum; Lakay fragt dann erneut."
    }
   }
  ],
@@ -362,52 +657,102 @@
   {
    "en": "Lakay belongs to Yannie D. Forest alone. Only the owner may use, copy, share, sell, change or remove any part of it.",
    "fr": "Lakay appartient uniquement à Yannie D. Forest. Seul le propriétaire peut utiliser, copier, partager, vendre, changer ou retirer une partie de Lakay.",
-   "ht": "Lakay se pou Yannie D. Forest sèlman. Se pwopriyetè a sèlman ki ka itilize, kopye, pataje, vann, chanje oswa retire nenpòt pati ladan l."
+   "ht": "Lakay se pou Yannie D. Forest sèlman. Se pwopriyetè a sèlman ki ka itilize, kopye, pataje, vann, chanje oswa retire nenpòt pati ladan l.",
+   "es": "Lakay pertenece solo a Yannie D. Forest. Solo el propietario puede usar, copiar, compartir, vender, cambiar o eliminar cualquier parte de él.",
+   "pt": "O Lakay pertence só a Yannie D. Forest. Só o proprietário pode usar, copiar, compartilhar, vender, alterar ou remover qualquer parte dele.",
+   "it": "Lakay appartiene soltanto a Yannie D. Forest. Solo il titolare può usare, copiare, condividere, vendere, modificare o rimuovere qualsiasi sua parte.",
+   "nl": "Lakay is alleen van Yannie D. Forest. Alleen de eigenaar mag enig deel ervan gebruiken, kopiëren, delen, verkopen, wijzigen of verwijderen.",
+   "de": "Lakay gehört allein Yannie D. Forest. Nur der Inhaber darf irgendeinen Teil davon nutzen, kopieren, teilen, verkaufen, ändern oder entfernen."
   },
   {
    "en": "Anyone else needs a permission from the owner first. Seeing the code, holding a copy, or paying for one gives no right.",
    "fr": "Toute autre personne a d'abord besoin d'une permission du propriétaire. Voir le code, détenir une copie ou payer pour une copie ne donne aucun droit.",
-   "ht": "Tout lòt moun bezwen yon pèmisyon pwopriyetè a anvan. Wè kòd la, gen yon kopi, oswa peye pou youn pa bay okenn dwa."
+   "ht": "Tout lòt moun bezwen yon pèmisyon pwopriyetè a anvan. Wè kòd la, gen yon kopi, oswa peye pou youn pa bay okenn dwa.",
+   "es": "Cualquier otra persona necesita antes una autorización del propietario. Ver el código, tener una copia o pagar por una no da ningún derecho.",
+   "pt": "Qualquer outra pessoa precisa antes de uma autorização do proprietário. Ver o código, ter uma cópia ou pagar por uma não dá nenhum direito.",
+   "it": "Chiunque altro ha bisogno prima di un'autorizzazione del titolare. Vedere il codice, possedere una copia o pagarla non dà alcun diritto.",
+   "nl": "Iedereen anders heeft eerst toestemming van de eigenaar nodig. De code zien, een kopie hebben of ervoor betalen geeft geen enkel recht.",
+   "de": "Jede andere Person braucht zuerst eine Genehmigung des Inhabers. Den Code zu sehen, eine Kopie zu besitzen oder für eine zu bezahlen, gibt kein Recht."
   },
   {
    "en": "A permission is valid only if it is a file signed with the owner's key, or a written message from the owner.",
    "fr": "Une permission n'est valable que si c'est un fichier signé avec la clé du propriétaire, ou un message écrit du propriétaire.",
-   "ht": "Yon pèmisyon valab sèlman si se yon fichye ki siyen ak kle pwopriyetè a, oswa yon mesaj ekri pwopriyetè a voye."
+   "ht": "Yon pèmisyon valab sèlman si se yon fichye ki siyen ak kle pwopriyetè a, oswa yon mesaj ekri pwopriyetè a voye.",
+   "es": "Una autorización solo es válida si es un archivo firmado con la clave del propietario, o un mensaje escrito del propietario.",
+   "pt": "Uma autorização só é válida se for um arquivo assinado com a chave do proprietário, ou uma mensagem escrita do proprietário.",
+   "it": "Un'autorizzazione è valida solo se è un file firmato con la chiave del titolare, o un messaggio scritto del titolare.",
+   "nl": "Een toestemming is alleen geldig als het een bestand is dat met de sleutel van de eigenaar is ondertekend, of een geschreven bericht van de eigenaar.",
+   "de": "Eine Genehmigung gilt nur, wenn sie eine mit dem Schlüssel des Inhabers signierte Datei oder eine schriftliche Nachricht des Inhabers ist."
   },
   {
    "en": "A permission names one person, allows only what it says, and cannot be passed on.",
    "fr": "Une permission nomme une personne, ne permet que ce qu'elle dit, et ne peut pas être transmise.",
-   "ht": "Yon pèmisyon nonmen yon sèl moun, li pèmèt sèlman sa li di, epi yo pa ka pase l bay lòt moun."
+   "ht": "Yon pèmisyon nonmen yon sèl moun, li pèmèt sèlman sa li di, epi yo pa ka pase l bay lòt moun.",
+   "es": "Una autorización nombra a una sola persona, permite solo lo que dice y no se puede transferir.",
+   "pt": "Uma autorização nomeia uma só pessoa, permite apenas o que diz e não pode ser transferida.",
+   "it": "Un'autorizzazione nomina una sola persona, consente solo ciò che dice e non può essere ceduta.",
+   "nl": "Een toestemming noemt één persoon, staat alleen toe wat erin staat en kan niet worden overgedragen.",
+   "de": "Eine Genehmigung nennt eine einzige Person, erlaubt nur, was darin steht, und kann nicht weitergegeben werden."
   },
   {
    "en": "The owner may withdraw a permission at any time, for any reason. It also ends at once if its terms are broken.",
    "fr": "Le propriétaire peut retirer une permission à tout moment, pour toute raison. Elle prend fin aussi aussitôt que ses conditions sont violées.",
-   "ht": "Pwopriyetè a ka retire yon pèmisyon nenpòt ki lè, pou nenpòt rezon. Li fini tou menm kote si yo vyole kondisyon li."
+   "ht": "Pwopriyetè a ka retire yon pèmisyon nenpòt ki lè, pou nenpòt rezon. Li fini tou menm kote si yo vyole kondisyon li.",
+   "es": "El propietario puede retirar una autorización en cualquier momento, por cualquier motivo. También termina de inmediato si se incumplen sus condiciones.",
+   "pt": "O proprietário pode retirar uma autorização a qualquer momento, por qualquer motivo. Ela também termina na hora se os termos dela forem descumpridos.",
+   "it": "Il titolare può revocare un'autorizzazione in qualsiasi momento, per qualsiasi motivo. Essa cessa inoltre subito se le sue condizioni vengono violate.",
+   "nl": "De eigenaar kan een toestemming op elk moment intrekken, om welke reden ook. Ze eindigt ook meteen als de voorwaarden ervan worden geschonden.",
+   "de": "Der Inhaber kann eine Genehmigung jederzeit und aus jedem Grund widerrufen. Sie endet außerdem sofort, wenn gegen ihre Bedingungen verstoßen wird."
   },
   {
    "en": "When a permission ends, stop using Lakay and delete every copy, backups included.",
    "fr": "Quand une permission prend fin, cessez d'utiliser Lakay et supprimez chaque copie, sauvegardes comprises.",
-   "ht": "Lè yon pèmisyon fini, sispann itilize Lakay epi efase chak kopi, sovgad yo tou."
+   "ht": "Lè yon pèmisyon fini, sispann itilize Lakay epi efase chak kopi, sovgad yo tou.",
+   "es": "Cuando termina una autorización, deja de usar Lakay y borra todas las copias, incluidas las copias de seguridad.",
+   "pt": "Quando uma autorização termina, pare de usar o Lakay e apague todas as cópias, inclusive os backups.",
+   "it": "Quando un'autorizzazione cessa, smetti di usare Lakay ed elimina ogni copia, backup compresi.",
+   "nl": "Als een toestemming eindigt, stop dan met Lakay te gebruiken en verwijder elke kopie, back-ups inbegrepen.",
+   "de": "Wenn eine Genehmigung endet, hör auf, Lakay zu nutzen, und lösche jede Kopie, Sicherungen eingeschlossen."
   },
   {
    "en": "A copy the owner gave you as a gift comes with a permission to use it. If anyone else gave you a copy and you hold no permission, do not open it: delete it, or ask the owner. Deleting a copy never needs a permission.",
    "fr": "Une copie que le propriétaire vous a offerte vient avec une permission de l'utiliser. Si quelqu'un d'autre vous a donné une copie et que vous n'avez pas de permission, ne l'ouvrez pas : supprimez-la, ou demandez au propriétaire. Supprimer une copie ne demande jamais de permission.",
-   "ht": "Yon kopi pwopriyetè a ba ou kòm kado vini ak yon pèmisyon pou itilize l. Si yon lòt moun ba ou yon kopi epi ou pa gen pèmisyon, pa louvri l: efase l, oswa mande pwopriyetè a. Efase yon kopi pa janm bezwen pèmisyon."
+   "ht": "Yon kopi pwopriyetè a ba ou kòm kado vini ak yon pèmisyon pou itilize l. Si yon lòt moun ba ou yon kopi epi ou pa gen pèmisyon, pa louvri l: efase l, oswa mande pwopriyetè a. Efase yon kopi pa janm bezwen pèmisyon.",
+   "es": "Una copia que el propietario te regaló viene con una autorización para usarla. Si otra persona te dio una copia y no tienes ninguna autorización, no la abras: bórrala, o pregunta al propietario. Borrar una copia nunca necesita una autorización.",
+   "pt": "Uma cópia que o proprietário deu a você de presente vem com uma autorização para usá-la. Se outra pessoa deu uma cópia a você e você não tem nenhuma autorização, não a abra: apague-a, ou pergunte ao proprietário. Apagar uma cópia nunca precisa de autorização.",
+   "it": "Una copia che il titolare ti ha regalato include un'autorizzazione a usarla. Se qualcun altro ti ha dato una copia e non hai alcuna autorizzazione, non aprirla: eliminala, o chiedi al titolare. Eliminare una copia non richiede mai un'autorizzazione.",
+   "nl": "Een kopie die de eigenaar je cadeau heeft gegeven, komt met toestemming om hem te gebruiken. Als iemand anders je een kopie heeft gegeven en je geen toestemming hebt, open hem dan niet: verwijder hem, of vraag het de eigenaar. Een kopie verwijderen vraagt nooit om toestemming.",
+   "de": "Eine Kopie, die dir der Inhaber geschenkt hat, kommt mit einer Genehmigung, sie zu nutzen. Hat dir jemand anderes eine Kopie gegeben und du hast keine Genehmigung, öffne sie nicht: Lösche sie oder frag den Inhaber. Eine Kopie zu löschen braucht nie eine Genehmigung."
   },
   {
    "en": "What a store records with Lakay, such as its books, receipts and reports, is the store's own.",
    "fr": "Ce qu'un magasin enregistre avec Lakay, comme ses livres, ses reçus et ses rapports, appartient au magasin.",
-   "ht": "Sa yon magazen anrejistre ak Lakay, tankou liv li, resi li ak rapò li, se pou magazen an."
+   "ht": "Sa yon magazen anrejistre ak Lakay, tankou liv li, resi li ak rapò li, se pou magazen an.",
+   "es": "Lo que una tienda registra con Lakay, como sus libros, recibos e informes, es de la propia tienda.",
+   "pt": "O que uma loja registra com o Lakay, como os livros, recibos e relatórios, é da própria loja.",
+   "it": "Ciò che un negozio registra con Lakay, come i suoi libri, scontrini e report, è del negozio stesso.",
+   "nl": "Wat een winkel met Lakay registreert, zoals zijn boeken, bonnen en rapporten, is van de winkel zelf.",
+   "de": "Was ein Geschäft mit Lakay erfasst, etwa seine Bücher, Belege und Berichte, gehört dem Geschäft selbst."
   },
   {
    "en": "A copy that is not one of the owner's releases, or that has been changed, is not genuine. It may be harmful: do not run it.",
    "fr": "Une copie qui n'est pas une des versions publiées par le propriétaire, ou qui a été changée, n'est pas authentique. Elle peut être dangereuse : ne la lancez pas.",
-   "ht": "Yon kopi ki pa youn nan vèsyon pwopriyetè a pibliye, oswa yo chanje, pa otantik. Li ka danjere: pa lanse l."
+   "ht": "Yon kopi ki pa youn nan vèsyon pwopriyetè a pibliye, oswa yo chanje, pa otantik. Li ka danjere: pa lanse l.",
+   "es": "Una copia que no es una de las versiones publicadas por el propietario, o que ha sido modificada, no es auténtica. Puede ser dañina: no la ejecutes.",
+   "pt": "Uma cópia que não seja uma das versões publicadas pelo proprietário, ou que tenha sido alterada, não é autêntica. Ela pode ser nociva: não a execute.",
+   "it": "Una copia che non è una delle versioni pubblicate dal titolare, o che è stata modificata, non è autentica. Può essere dannosa: non eseguirla.",
+   "nl": "Een kopie die geen uitgave van de eigenaar is, of die is gewijzigd, is niet echt. Zo'n kopie kan schadelijk zijn: start hem niet.",
+   "de": "Eine Kopie, die keine Veröffentlichung des Inhabers ist oder die verändert wurde, ist nicht echt. Sie kann schädlich sein: Starte sie nicht."
   },
   {
    "en": "To ask for a permission, write to the owner. Say who you are, which app you mean, and what you would like to do with it.",
    "fr": "Pour demander une permission, écrivez au propriétaire. Dites qui vous êtes, de quelle app il s'agit, et ce que vous aimeriez en faire.",
-   "ht": "Pou mande yon pèmisyon, ekri pwopriyetè a. Di ki moun ou ye, ki aplikasyon ou vle di, ak sa ou ta renmen fè avè l."
+   "ht": "Pou mande yon pèmisyon, ekri pwopriyetè a. Di ki moun ou ye, ki aplikasyon ou vle di, ak sa ou ta renmen fè avè l.",
+   "es": "Para pedir una autorización, escribe al propietario. Di quién eres, a qué app te refieres y qué te gustaría hacer con ella.",
+   "pt": "Para pedir uma autorização, escreva ao proprietário. Diga quem você é, de qual app está falando e o que gostaria de fazer com ele.",
+   "it": "Per chiedere un'autorizzazione, scrivi al titolare. Di' chi sei, di quale app parli e cosa vorresti farne.",
+   "nl": "Wil je toestemming vragen, schrijf dan naar de eigenaar. Zeg wie je bent, welke app je bedoelt en wat je ermee zou willen doen.",
+   "de": "Um eine Genehmigung zu bitten, schreib dem Inhaber. Sag, wer du bist, welche App du meinst und was du damit tun möchtest."
   }
  ]
 }
