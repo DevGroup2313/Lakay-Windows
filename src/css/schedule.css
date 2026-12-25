@@ -40,11 +40,13 @@
   transition: transform .15s var(--spring), box-shadow .15s var(--ease); }
 .sch-chip:hover { transform: translateY(-1px); box-shadow: inset 3px 0 0 rgba(var(--pri-rgb), .75), var(--pill-hi); }
 .sch-chip:focus-visible { outline: 2px solid var(--pri-ring); outline-offset: 2px; }
-.sch-chip b { font-size: .88rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
-.sch-chip small { font-size: .7rem; color: var(--muted); line-height: 1.25; }
+/* Build 41: a shift's lines wrap when too long for its card (the longer words of the new languages, and English's start times on a
+   tablet), so no word is cut; where they fit, nothing changes */
+.sch-chip b { font-size: .88rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: normal; }
+.sch-chip small { font-size: .7rem; color: var(--muted); line-height: 1.25; white-space: normal; }
 .sch-chip small.sch-note { color: var(--ink-2); font-style: italic; }
 .sch-chip.mine { background: linear-gradient(180deg, var(--surface), rgba(var(--pri-rgb), .07)); border-color: rgba(var(--pri-rgb), .4); }
-.sch-mark { margin-top: 3px; padding: 1px 6px; white-space: nowrap; border-radius: 999px; font: 700 .64rem/1.5 var(--sans); letter-spacing: .03em; background: var(--ok-soft); color: var(--ok); }
+.sch-mark { margin-top: 3px; padding: 1px 6px; white-space: normal; max-width: 100%; box-sizing: border-box; border-radius: 999px; font: 700 .64rem/1.5 var(--sans); letter-spacing: .03em; background: var(--ok-soft); color: var(--ok); }
 .sch-chip.is-late, .sch-chip.is-notin { box-shadow: inset 3px 0 0 var(--warn), var(--pill); }
 .sch-chip.is-late .sch-mark, .sch-chip.is-notin .sch-mark { background: var(--warn-soft); color: var(--warn); }
 .sch-chip.is-absent { box-shadow: inset 3px 0 0 var(--danger), var(--pill); }

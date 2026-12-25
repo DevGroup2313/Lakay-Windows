@@ -116,8 +116,11 @@
   function place(k) {
     var r = k.getBoundingClientRect(), vw = window.innerWidth || document.documentElement.clientWidth, vh = window.innerHeight || document.documentElement.clientHeight;
     pop.style.maxHeight = ""; pop.style.visibility = "hidden"; pop.hidden = false; pop.classList.remove("lk-open", "lk-shut");
-    var hgt = pop.offsetHeight, w = pop.offsetWidth, below = vh - r.bottom - 16, above = r.top - 16, up = hgt > below && above > below, room = up ? above : below;
-    if (hgt > room) { pop.style.maxHeight = Math.max(160, Math.floor(room)) + "px"; hgt = pop.offsetHeight; }
+    var hgt = pop.offsetHeight, w = pop.offsetWidth, below = vh - r.bottom - 16, above = r.top - 16, up = hgt > below && above > below;
+    /* Build 41: eight rows are taller than three. Where the room beside the key is too short, the list moves along the screen, over
+       the key if need be, so that every row is seen whole (its scroll bar is never shown, so a row cut at its edge would hide the
+       rest); only a window too short for the whole list gives it a height of its own, to be scrolled */
+    if (hgt > vh - 16) { pop.style.maxHeight = Math.max(160, Math.floor(vh - 16)) + "px"; hgt = pop.offsetHeight; }
     var top = up ? Math.max(8, r.top - 8 - hgt) : Math.min(vh - 8 - hgt, r.bottom + 8), left = (r.left + r.width / 2 > vw / 2) ? r.right - w : r.left;
     left = Math.max(8, Math.min(vw - 8 - w, left));
     pop.style.top = Math.round(top) + "px"; pop.style.left = Math.round(left) + "px";
