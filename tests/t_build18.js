@@ -37,14 +37,16 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   console.log("The tabs, and At a glance");
   await studio();
   const tabs = await p.$$eval("#studioPane, .std-tabs [role=tab]", ns => ns.filter(n => n.getAttribute("role") === "tab").map(n => n.getAttribute("data-r")));
-  ok(tabs.join() === "overview,names,words,look,receipt,safe", "six tabs: " + tabs.join(", "));
+  /* Build 44: The page joins them, after Look (tests/t_build44.js) */
+  ok(tabs.join() === "overview,names,words,look,page,receipt,safe", "seven tabs: " + tabs.join(", "));
   ok(await p.getAttribute("#stdTab-overview", "aria-selected") === "true" && await p.locator("#studioPane[role=tabpanel]").count() === 1, "At a glance first, in a tab panel");
   ok(await p.textContent("#stdName") === "Lakay" && /store's own books/.test(await p.textContent("#stdTag")), "the calling card: Lakay and the line under it");
   ok(await p.locator("#stdFacts .std-fact").count() === 4, "how the names, words, look and receipt stand");
   await p.click('#stdFacts [data-go="look"]'); await wait(p, 300);
   ok(await p.getAttribute("#stdTab-look", "aria-selected") === "true", "each opens its tab");
   await p.focus("#stdTab-look"); await p.keyboard.press("ArrowRight"); await wait(p, 300);
-  ok(await p.getAttribute("#stdTab-receipt", "aria-selected") === "true", "the arrow keys move between the tabs");
+  /* Build 44: The page stands after Look (tests/t_build44.js) */
+  ok(await p.getAttribute("#stdTab-page", "aria-selected") === "true", "the arrow keys move between the tabs");
   ok(await p.textContent("#studioStatus") === "All changes kept", "the chip says every change is kept");
 
   console.log("Names, and where they show");

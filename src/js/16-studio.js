@@ -19,7 +19,7 @@
   var LIMIT = { app: 40, tagline: 70, word: 2000, lines: 300, thanks: 80 };
 
   function each(v) { var o = {}; LANGS.forEach(function (l) { o[l] = typeof v === "function" ? v() : v; }); return o; }
-  function blank() { return { v: 2, names: { app: "", tagline: each("") }, words: each(function () { return {}; }), look: { palette: "dawn", density: "compact" }, receipt: { lines: "", thanks: each("") } }; }
+  function blank() { return { v: 2, names: { app: "", tagline: each("") }, words: each(function () { return {}; }), look: { palette: "dawn", density: "compact" }, receipt: { lines: "", thanks: each("") }, page: [] }; }
   function clip(s, n) { return (typeof s === "string" ? s : "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").slice(0, n); }
   /* Only what the Studio knows, only text, within limits: anything else in a file is left out. */
   E.cleanCustom = function (c) {
@@ -42,6 +42,8 @@
       o.receipt.lines = clip(c.receipt.lines, LIMIT.lines);
       LANGS.forEach(function (l) { o.receipt.thanks[l] = clip(c.receipt.thanks && c.receipt.thanks[l], LIMIT.thanks).trim(); });
     }
+    /* Build 44: The page's changes (16b-page.js), checked there field by field */
+    o.page = E.cleanPage ? E.cleanPage(c.page) : [];
     return o;
   };
   function cur() { return JSON.parse(JSON.stringify(E.custom || blank())); }
@@ -71,8 +73,9 @@
   S.save = save;
 
   /* ---------- the room: its heading, its tabs, and the pane of the tab chosen ---------- */
-  var TABS = [["overview", "home"], ["names", "tag"], ["words", "edit"], ["look", "palette"], ["receipt", "receipt"], ["safe", "shield"]];
+  var TABS = [["overview", "home"], ["names", "tag"], ["words", "edit"], ["look", "palette"], ["page", "snPaper"], ["receipt", "receipt"], ["safe", "shield"]];
   var PANES = {}, view = null;
+  S.panes = PANES;  /* Build 44: The page adds its own tab (16b-page.js) */
   /* "All changes kept", or "Not saved yet" while a form holds changes */
   function dirty(on) {
     S.dirty = !!on;
@@ -428,6 +431,7 @@
       if (seg[0] === "names") key = seg[1] === "app" ? "studio.h.app" : "studio.h.tagline";
       else if (seg[0] === "look") key = seg[1] === "palette" ? "studio.h.palette" : "studio.h.density";
       else if (seg[0] === "receipt") key = seg[1] === "lines" ? "studio.h.lines" : "studio.h.thanks";
+      else if (seg[0] === "page") key = "studio.h.page";
       if (!key) return;
       var text = t(key, { lang: seg[2] && E.has("studio.lang." + seg[2]) ? t("studio.lang." + seg[2]) : "" });
       if (parts.indexOf(text) < 0) parts.push(text);

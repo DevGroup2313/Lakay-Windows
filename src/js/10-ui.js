@@ -318,6 +318,8 @@
     ui.rooms[room](main);
     /* Build 28: the browser fills the window; its sites need the whole room, so it has no tip strip and no footer */
     if (room !== "web") ui.roomFoot(main, !quiet);
+    /* Build 44: The page lays its changes on the room just drawn (16b-page.js) */
+    if (E.page && E.page.drawn) E.page.drawn(room);
     if (E.web && E.web.seen) E.web.seen();
     if (clavis && E.web && E.web.engineShow) E.web.engineShow("");
     if (!quiet && E.sound) E.sound.play("page");
