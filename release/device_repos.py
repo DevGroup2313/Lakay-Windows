@@ -93,8 +93,9 @@ def build_info():
 
 
 def empty(target):
+    # Build 44: the owner's working rules for every app (CLAUDE.md, 27 December 2026) stay in each repository
     for name in os.listdir(target):
-        if name in (".git", "builds"):
+        if name in (".git", "builds", "CLAUDE.md"):
             continue
         p = os.path.join(target, name)
         if os.path.isdir(p) and not os.path.islink(p):
