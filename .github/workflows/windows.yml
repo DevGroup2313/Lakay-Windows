@@ -245,6 +245,16 @@ jobs:
           Add-Content $env:GITHUB_STEP_SUMMARY "### $note"
           exit 0
 
+      # 29 December 2026, the owner's standing rule: every app downloads the same way, so each build's page keeps the app under Artifacts
+      - name: Keep the app with this build (under Artifacts on this page, as the owner's other apps keep theirs)
+        continue-on-error: true
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24
+        with:
+          name: lakay-windows-setup
+          path: ${{ runner.temp }}/out/Lakay-Windows-Setup.exe
+          if-no-files-found: warn
+          compression-level: 0
+
       - name: Put the installer on the Releases page and in builds/
         env:
           GH_TOKEN: ${{ github.token }}
@@ -253,3 +263,9 @@ jobs:
           python release\publish.py "$env:OUT\$env:SETUP_BASE.exe" "Windows installer" "$env:DEFENDER_NOTE; $env:START_NOTE"
           if ($LASTEXITCODE -ne 0) { exit 1 }
           exit 0
+
+      - name: Say where to download it
+        shell: bash
+        run: |
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "**Download:** [the Releases page](https://github.com/${GITHUB_REPOSITORY}/releases/latest) · or **lakay-windows-setup** under Artifacts on this page" >> "$GITHUB_STEP_SUMMARY"
