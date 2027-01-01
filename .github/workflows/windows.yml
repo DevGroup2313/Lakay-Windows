@@ -232,12 +232,25 @@ jobs:
           if ($LASTEXITCODE -ne 0) { & $mp -SignatureUpdate -MMPC | Out-Host }
           $defs = ''
           try { $defs = "$((Get-MpComputerStatus).AntivirusSignatureVersion)" } catch { }
+          # 1 January 2027 (Build 45): on one of GitHub's Windows computers Defender's own service was not running; the scan answered
+          # "[Failed][0x800106ba] The RPC server is unavailable" with exit code 2, and this step took that for a detection. The service
+          # is started first, a scan that fails to run is tried again (three times in all), and only a scan that ran and names a threat,
+          # or exit code 2 with no failure to run, stops the run.
+          try { Start-Service WinDefend -ErrorAction Stop } catch { "Defender's service did not start here: $($_.Exception.Message)" }
           $found = @(); $unfinished = $false
           foreach ($t in @($env:OUT, $env:PROGRAM_DIR)) {
-            $out = & $mp -Scan -ScanType 3 -File $t -DisableRemediation 2>&1 | Out-String
-            if ($LASTEXITCODE -eq 0) { "Scanned $t : no threats" }
-            elseif ($LASTEXITCODE -eq 2) { $found += $t; "Scanned $t : THREATS FOUND"; $out }
-            else { $unfinished = $true; "Scanned $t : the scan did not finish (exit code $LASTEXITCODE)"; $out }
+            $tries = 0
+            do {
+              $tries++
+              $out = & $mp -Scan -ScanType 3 -File $t -DisableRemediation 2>&1 | Out-String
+              $code = $LASTEXITCODE
+              $failed = ($out -match 'CmdTool: Failed with hr') -or ($out -match '\[Failed\]')
+              if ($failed -and $tries -lt 3) { "Scan of $t did not run (try $tries): waiting, then trying again"; Start-Sleep -Seconds 30; try { Start-Service WinDefend -ErrorAction SilentlyContinue } catch { } }
+            } while ($failed -and $tries -lt 3)
+            $threat = $out -match '(?i)found\s+[1-9][0-9]*\s+threat|Threat\s*:'
+            if ($code -eq 0) { "Scanned $t : no threats" }
+            elseif ($code -eq 2 -and ($threat -or -not $failed)) { $found += $t; "Scanned $t : THREATS FOUND"; $out }
+            else { $unfinished = $true; "Scanned $t : the scan did not finish (exit code $code, $tries tries)"; $out }
           }
           if ($found.Count -gt 0) { Add-Content $env:GITHUB_STEP_SUMMARY "### Microsoft Defender: DETECTION, nothing published"; Write-Error "Microsoft Defender named a threat. Nothing is published."; exit 1 }
           $note = if ($unfinished) { 'Defender scan not finished' } else { "Microsoft Defender: no detection (definitions $defs)" }
