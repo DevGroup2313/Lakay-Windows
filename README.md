@@ -1,6 +1,6 @@
 # Lakay for Windows
 
-**Build 44, 27 December 2026.** Lakay is the store's own app: inventory, the register and reports. It works with no connection, and it keeps the store's books sealed on each device. This repository also holds Lakay's source.
+**Build 45, 1 January 2027.** Lakay is the store's own app: inventory, the register and reports. It works with no connection, and it keeps the store's books sealed on each device. This repository also holds Lakay's source.
 
 ## Download
 
@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | [**Lakay-Windows-Setup.exe**](builds/Lakay-Windows-Setup.exe) | Windows 10 and 11: the installer. The PC needs nothing else. | [Download now](https://github.com/DevGroup2313/Lakay-Windows/releases/latest/download/Lakay-Windows-Setup.exe) |
 
-Double-click it, and follow [READ ME FIRST (Windows).txt](READ%20ME%20FIRST%20%28Windows%29.txt) if Edge or Windows warns about it. The same file is on the Releases page, "Lakay for Windows (latest build)".
+Double-click it, and follow [READ ME FIRST (Windows).txt](READ%20ME%20FIRST%20%28Windows%29.txt) if Edge or Windows warns about it. The same file is on the Releases page, under "Lakay 45 for Windows", marked Latest.
 
 The other devices have their own repositories, set up the same way:
 
