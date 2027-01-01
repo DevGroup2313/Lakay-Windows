@@ -146,9 +146,10 @@ function ok(cond, what) { if (cond) { passed++; console.log("  ok   " + what); }
   const c = await center("#room .lede"); await p.mouse.move(c.x, c.y); await W(300); 
   await p.evaluate(() => E.page.stop());
   /* What's new: Build 44's card first, in English, French and Kreyòl, and in each of the five further languages */
-  R.news = await p.evaluate(() => ({ first: E.news[0][0], three: E.news[0][1], build: E.BUILD.number, five: ["es", "pt", "it", "nl", "de"].map(l => E.dict[l] && E.dict[l]["news.44"]) }));
-  ok(R.news.first === "44" && String(R.news.build) === "44" && /new tab, The page/.test(R.news.three[0]) && /La page/.test(R.news.three[1]) && /Paj la/.test(R.news.three[2])
-    && R.news.five.every(x => typeof x === "string" && x.length > 200), "What's new: Build 44's card first, in all eight languages");
+  /* Build 45: Build 44's card is found by its number; the first card is the newest build's (as Build 43's check does since Build 44) */
+  R.news = await p.evaluate(() => { const c = E.news.find(x => x[0] === "44"); return { first: E.news[0][0], has: !!c, three: c ? c[1] : [], build: E.BUILD.number, five: ["es", "pt", "it", "nl", "de"].map(l => E.dict[l] && E.dict[l]["news.44"]) }; });
+  ok(R.news.has && Number(R.news.build) >= 44 && R.news.first === String(R.news.build) && /new tab, The page/.test(R.news.three[0]) && /La page/.test(R.news.three[1]) && /Paj la/.test(R.news.three[2])
+    && R.news.five.every(x => typeof x === "string" && x.length > 200), "What's new: Build " + R.news.build + "'s card first, and Build 44's card there, in all eight languages");
   R.errors = errs;
   ok(errs.length === 0, "no page error and no refusal by the page's security policy");
   await b.close();

@@ -326,7 +326,8 @@
     for (var i = 0; i < keys.length; i++) {
       for (var j = 0; j < E.LANGS.length; j++) {
         var l = E.LANGS[j], c = E.custom && E.custom.words && E.custom.words[l];
-        if (E.original(keys[i], l) === v || (c && c[keys[i]] === v)) return E.t(keys[i]);
+        /* Build 45: and its English as English (US) writes it, for a practice store made in English (US) */
+        if (E.original(keys[i], l) === v || (c && c[keys[i]] === v) || (l === "en" && E.us && E.us(E.original(keys[i], l)) === v)) return E.t(keys[i]);
       }
     }
     return v;

@@ -182,14 +182,16 @@ const cut = p => p.evaluate(() => {
   await p.evaluate(() => { E.setLang("en"); E.ui.shell(); E.ui.go("home"); }); await wait(p, 300);
   await p.click("#langBtn"); await wait(p, 500);
   let L = await list(p);
-  ok(!!L && !L.hidden && L.rows.map(r => r.lang).join() === ALL.join() && L.rows.every(r => r.role === "option" && r.xl === r.lang && r.flag), "eight rows, in order, each with its flag and marked in its own language");
-  ok(L.rows.map(r => r.n).join("|") === "English|Français|Kreyòl|Español|Português|Italiano|Nederlands|Deutsch", "each language named in its own words (" + L.rows.map(r => r.n).join(", ") + ")");
-  ok(L.rows.map(r => r.e).join("|") === "|French|Haitian Creole|Spanish|Portuguese|Italian|Dutch|German", "and, but for the language in use, in the language of the moment (" + L.rows.map(r => r.e).join(", ") + ")");
+  /* Build 45: English is two rows, English (UK) and English (US), as the owner asks of every chooser; so nine rows for the eight languages */
+  const ROWS = ["en", "en-US"].concat(ALL.slice(1));
+  ok(!!L && !L.hidden && L.rows.map(r => r.lang).join() === ROWS.join() && L.rows.every(r => r.role === "option" && r.xl === r.lang && r.flag), "nine rows, in order, each with its flag and marked in its own language");
+  ok(L.rows.map(r => r.n).join("|") === "English (UK)|English (US)|Français|Kreyòl|Español|Português|Italiano|Nederlands|Deutsch", "each language named in its own words (" + L.rows.map(r => r.n).join(", ") + ")");
+  ok(L.rows.map(r => r.e).join("|") === "|American English|French|Haitian Creole|Spanish|Portuguese|Italian|Dutch|German", "and, but for the language in use, in the language of the moment (" + L.rows.map(r => r.e).join(", ") + ")");
   ok(L.rows.filter(r => r.sel === "true").map(r => r.lang).join() === "en" && L.focus === "en", "English, in use, is the one chosen, and the keyboard is on it");
   ok(L.box.x >= 0 && L.box.y >= 0 && L.box.x + L.box.w <= 1280 && L.box.y + L.box.h <= 800 && !L.scrolls && L.seen, "the list lies wholly in a desktop window, every row seen whole, with no scroll bar (" + Math.round(L.box.w) + " by " + Math.round(L.box.h) + ")");
   const f = [];
   for (const [k, pause] of [["End", 0], ["Home", 0], ["ArrowDown", 0], ["ArrowUp", 0], ["d", 0], ["d", 900], ["k", 900], ["i", 900]]) { if (pause) await wait(p, pause); await p.keyboard.press(k); await wait(p, 60); f.push((await list(p)).focus); }
-  ok(f.join() === "de,en,fr,en,nl,de,ht,it", "End, Home, the arrows, and the letters of a language's names move along the eight rows, as in any list (" + f.join(",") + ")");
+  ok(f.join() === "de,en,en-US,en,nl,de,ht,it", "End, Home, the arrows, and the letters of a language's names move along the nine rows, as in any list (" + f.join(",") + ")");
   await p.keyboard.press("Escape"); await shut(p);
   await p.click("#langBtn"); await wait(p, 450);
   await p.click('#lkLangPop .lk-lp-row[data-lang="pt"]'); await wait(p, 1000);
@@ -198,7 +200,7 @@ const cut = p => p.evaluate(() => {
   ok(pt[0] === "pt" && pt[1] === "pt-BR" && pt[2] === "pt" && pt[3] === pt[4] && pt[5] === pt[6] && await shut(p), "Português chosen from the top bar: Lakay speaks it at once, and keeps it (" + pt[3] + "; the menu reads " + pt[5] + ")");
   await p.click("#langBtn"); await wait(p, 450); L = await list(p);
   const sayPt = await p.evaluate(() => E.t("lang.say", { app: "Lakay" }));
-  ok(L.rows.map(r => r.e).join("|") === "Inglês|Francês|Crioulo haitiano|Espanhol||Italiano|Holandês|Alemão" && L.say === sayPt, "the list speaks Portuguese now (" + L.rows.map(r => r.e).filter(Boolean).join(", ") + ")");
+  ok(L.rows.map(r => r.e).join("|") === "Inglês britânico|Inglês americano|Francês|Crioulo haitiano|Espanhol||Italiano|Holandês|Alemão" && L.say === sayPt, "the list speaks Portuguese now (" + L.rows.map(r => r.e).filter(Boolean).join(", ") + ")");
   for (const m of ["day", "night"]) {
     await p.keyboard.press("Escape"); await shut(p); await theme(p, m); await p.click("#langBtn"); await wait(p, 500);
     const c = await p.evaluate(() => [...document.querySelectorAll("#lkLangPop .lk-lp-n, #lkLangPop .lk-lp-e")].filter(e => e.textContent).map(r => {
@@ -210,7 +212,7 @@ const cut = p => p.evaluate(() => {
   /* in a short desktop window */
   const W = await open(browser, { view: { width: 1280, height: 600 } });
   await W.p.click("#langBtn"); await wait(W.p, 800); const LW = await list(W.p);
-  ok(!!LW && !LW.hidden && LW.rows.length === 8 && LW.box.y >= 0 && LW.box.y + LW.box.h <= 600 && !LW.scrolls && LW.seen, "in a short window (600 high), the eight rows still lie wholly in it, every one seen whole (" + Math.round(LW.box.h) + " high, from " + Math.round(LW.box.y) + ")");
+  ok(!!LW && !LW.hidden && LW.rows.length === 9 && LW.box.y >= 0 && LW.box.y + LW.box.h <= 600 && !LW.scrolls && LW.seen, "in a short window (600 high), the nine rows still lie wholly in it, every one seen whole (" + Math.round(LW.box.h) + " high, from " + Math.round(LW.box.y) + ")");
   await W.ctx.close();
   /* on a phone */
   const P = keep(await open(browser, { view: { width: 390, height: 844 }, touch: true }));
@@ -223,8 +225,8 @@ const cut = p => p.evaluate(() => {
       (e || document.scrollingElement).scrollBy(0, r.top + r.height / 2 - innerHeight * at); }, at); await wait(P.p, 300);
     const keyY = await P.p.evaluate(() => Math.round(document.getElementById("setLang").getBoundingClientRect().top));
     await P.p.evaluate(() => document.getElementById("setLang").click()); await wait(P.p, 800); const LP = await list(P.p);
-    ok(!!LP && !LP.hidden && LP.rows.length === 8 && LP.box.x >= 0 && LP.box.y >= 0 && LP.box.x + LP.box.w <= 390 && LP.box.y + LP.box.h <= 844 && !LP.scrolls && LP.seen,
-      "on a phone, Settings' flag " + where + " (at " + keyY + " of 844): the eight rows lie wholly on the screen, every one seen whole, with no scroll bar (" + Math.round(LP.box.w) + " by " + Math.round(LP.box.h) + ")");
+    ok(!!LP && !LP.hidden && LP.rows.length === 9 && LP.box.x >= 0 && LP.box.y >= 0 && LP.box.x + LP.box.w <= 390 && LP.box.y + LP.box.h <= 844 && !LP.scrolls && LP.seen,
+      "on a phone, Settings' flag " + where + " (at " + keyY + " of 844): the nine rows lie wholly on the screen, every one seen whole, with no scroll bar (" + Math.round(LP.box.w) + " by " + Math.round(LP.box.h) + ")");
     await P.p.keyboard.press("Escape"); await shut(P.p);
   }
   ok(!P.errors.length, "no page error on the phone" + (P.errors.length ? ": " + P.errors[0] : ""));
@@ -233,8 +235,8 @@ const cut = p => p.evaluate(() => {
   const D = keep(await open(browser, { door: true })); const d = D.p;
   await d.evaluate(() => { E.setLang("en"); E.door.view(); }); await wait(d, 300);
   await d.click("#doorLang"); await wait(d, 450); L = await list(d);
-  ok(!L.hidden && L.rows.length === 8 && L.focus === "en", "the welcome door's flag opens the same list of eight");
-  await d.keyboard.press("e"); await d.keyboard.press("Enter"); await wait(d, 1000);
+  ok(!L.hidden && L.rows.length === 9 && L.focus === "en", "the welcome door's flag opens the same list of nine rows");
+  await d.keyboard.press("e"); await d.keyboard.press("s"); await d.keyboard.press("Enter"); await wait(d, 1000);
   const door = await d.evaluate(() => [E.lang, document.getElementById("introEnter").textContent.trim(), E.dict.es["intro.enter"], document.activeElement && document.activeElement.id]);
   ok(door[0] === "es" && door[1] === door[2] && door[3] === "doorLang" && await shut(d), "Español chosen at the door: the door speaks Spanish (" + door[1] + "), and the keyboard is back on the flag");
   ok(!D.errors.length, "no page error at the door" + (D.errors.length ? ": " + D.errors[0] : "")); await D.ctx.close();
@@ -247,7 +249,7 @@ const cut = p => p.evaluate(() => {
   /* in Before you begin */
   await p.evaluate(() => { E.setLang("en"); E.ui.shell(); E.terms.gate.open(); }); await wait(p, 400);
   await p.click("#tgLang"); await wait(p, 450); L = await list(p);
-  ok(!L.hidden && L.rows.length === 8, "Before you begin's flag opens the same list of eight");
+  ok(!L.hidden && L.rows.length === 9, "Before you begin's flag opens the same list of nine rows");
   await p.click('#lkLangPop .lk-lp-row[data-lang="nl"]'); await wait(p, 1100);
   const gate = await p.evaluate(() => { const g = document.getElementById("termsGate"); return [E.lang, g && g.querySelector(".tg-chip").textContent, E.dict.nl["gate.chip"], g && g.querySelector("h2").textContent, E.dict.nl["gate.h"], g && g.querySelector("#tgAgree").textContent.trim(), E.dict.nl["gate.agree"]]; });
   ok(gate[0] === "nl" && gate[1] === gate[2] && gate[3] === gate[4] && gate[5] === gate[6], "Nederlands chosen there: Before you begin speaks Dutch (" + gate[1] + ", " + gate[5] + ")");

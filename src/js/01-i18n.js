@@ -19,10 +19,54 @@
   /* the eight in the family's order (Ingenium's lang/languages.json), with the code a page, a date and a voice give each */
   E.LANGS = ["en", "fr", "ht", "es", "pt", "it", "nl", "de"].filter(function (l) { return !!DICT[l]; });
   var PAGE = { pt: "pt-BR" }, VOICE = { en: "en-US", fr: "fr-FR", ht: "fr-HT", es: "es-ES", pt: "pt-BR", it: "it-IT", nl: "nl-NL", de: "de-DE" };
-  E.htmlLang = function (l) { l = l || E.lang; return PAGE[l] || l; };
-  E.voiceLang = function (l) { return VOICE[l || E.lang] || "en-US"; };
+  /* Build 45 (1 January 2027), at the owner's word of 28 December 2026: "British English and American English in every app's language
+     chooser". English is two in the list, English (UK) and English (US), as in Ingenium 8.99, Phaistos 3.94 and Clavis 216. E.lang stays
+     "en" for both, so every table of words, and everything that asks which language Lakay speaks, is unchanged; E.code() says which
+     English: "en" (British, as before) or "en-US". E.CHOICES is the language list's nine, in the family's order. In English (US) each of
+     Lakay's own English lines is written in American spelling as it is shown (E.us, from src/lang/en-US.json, which build.py lays in
+     below), and a date puts its month first (January 1, 2027). What a person types keeps its own spelling: the store's names, its items,
+     the owner's own words in the Author Studio, and whatever fills a line's blanks. A device set to English opens in English (UK) until
+     English (US) is chosen, as Ingenium does. */
+  var USW = "@@US@@", HAS_US = !!(USW && typeof USW === "object" && USW.spell && typeof USW.spell === "object"), US = false;
+  E.CHOICES = E.LANGS[0] === "en" && HAS_US ? ["en", "en-US"].concat(E.LANGS.slice(1)) : E.LANGS.slice();
+  E.code = function () { return E.lang === "en" && US ? "en-US" : E.lang; };
+  E.htmlLang = function (l) { l = l || E.code(); return PAGE[l] || l; };
+  E.voiceLang = function (l) { return VOICE[l || E.code()] || "en-US"; };
   /* the locale a date, a time or a number is written in by the device's own means: Kreyòl writes them as French does */
-  E.locale = function (l) { l = l || E.lang; return l === "ht" ? "fr" : (PAGE[l] || l); };
+  E.locale = function (l) { l = l || E.code(); return l === "ht" ? "fr" : (PAGE[l] || l); };
+  /* Build 45: a line in American spelling, word by word from the list's spellings, after its phrases (Clavis's LV.us, as Clavis 224 has
+     it). A quotation, an address and a {blank} keep their words as written, and so do a word of a file's name or of code (LICENCE.txt,
+     user_colour, #grey) and a word in capitals. */
+  E.us = (function () {
+    var SP = HAS_US ? USW.spell : {}, C = {}, n = 0, KEEP = /\u201c[^\u201d]*\u201d|"[^"\n]*"|https?:\/\/\S+|\{[^{}]*\}/g;
+    var PH = (HAS_US && Array.isArray(USW.phrases) ? USW.phrases : []).map(function (p) {
+      return [new RegExp("(^|[^A-Za-z])" + String(p[0]).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![A-Za-z])", "g"), String(p[1])];
+    });
+    function part(s) {
+      PH.forEach(function (p) { s = s.replace(p[0], function (m, a) { return a + p[1]; }); });
+      return s.replace(/[A-Za-z]+/g, function (w, a, all) {
+        var b = a + w.length, bf = a ? all.charAt(a - 1) : "", af = b < all.length ? all.charAt(b) : "";
+        if ((bf && "/\\_@#.=".indexOf(bf) >= 0) || (af && "/\\_@=".indexOf(af) >= 0)) return w;
+        if (af === "." && b + 1 < all.length && /[A-Za-z]/.test(all.charAt(b + 1))) return w;
+        if (w.length > 1 && w === w.toUpperCase()) return w;
+        var v = SP[w.toLowerCase()]; if (typeof v !== "string") return w;
+        if (w === w.toLowerCase()) return v;
+        if (w === w.charAt(0) + w.slice(1).toLowerCase()) return v.charAt(0).toUpperCase() + v.slice(1);
+        return w;
+      });
+    }
+    return function (t) {
+      if (typeof t !== "string" || !t || !HAS_US) return t;
+      if (Object.prototype.hasOwnProperty.call(C, t)) return C[t];
+      var out = "", last = 0, m; KEEP.lastIndex = 0;
+      while ((m = KEEP.exec(t))) { out += part(t.slice(last, m.index)) + m[0]; last = m.index + m[0].length; }
+      out += part(t.slice(last));
+      if (++n > 6000) { C = {}; n = 0; }
+      C[t] = out; return out;
+    };
+  })();
+  /* Build 45: one of Lakay's own lines as it is shown now: in English (US), in American spelling; in every other language, as it is */
+  E.own = function (s) { return US && E.lang === "en" ? E.us(s) : s; };
 
   add(
     /* common words */
@@ -361,6 +405,7 @@
     ["kt.gLow", "The items low on stock; press to see them", "Les articles dont le stock est bas ; appuyez pour les voir", "Atik ki ba nan stòk; peze pou wè yo"],
     ["kt.personEdit", "Opens this person's details: their user ID and what they may do", "Ouvre la fiche de cette personne : son identifiant et ce qu'elle peut faire", "Louvri fich moun sa a: idantifyan li ak sa li gen dwa fè"],
     ["kt.personCard", "Shows this person's shifts on the clock this week", "Affiche les services pointés de cette personne cette semaine", "Montre sèvis moun sa a fè semèn sa a"],
+    ["kt.repPerson", "Shows the report for this person alone", "Affiche le rapport de cette personne seule", "Montre rapò moun sa a sèlman"],
     ["kt.tvFilter", "Shows only these bookings", "N'affiche que ces réservations", "Montre sèlman rezèvasyon sa yo"],
     ["kt.tvAll", "Shows every booking", "Affiche toutes les réservations", "Montre tout rezèvasyon yo"],
     ["kt.contents", "Shows or hides the list of the licence's parts", "Affiche ou cache la liste des parties de la licence", "Montre oswa kache lis pati lisans lan"],
@@ -831,7 +876,8 @@
     ["alerts.needH", "Needs seeing to", "À voir", "Sa pou wè"], ["top.display", "Display", "Affichage", "Afichaj"],
     ["top.guide", "Guide", "Guide", "Gid"], ["top.about", "About", "À propos", "Konsènan"], ["top.day", "Day", "Jour", "Jou"], ["top.night", "Night", "Nuit", "Lannwit"],
     ["top.dayNight", "Day or night", "Jour ou nuit", "Jou oswa lannwit"], ["top.lock", "Lock the store", "Verrouiller le magasin", "Fèmen magazen an"],
-    ["lang.en", "English", "English", "English"], ["lang.fr", "Français", "Français", "Français"], ["lang.ht", "Kreyòl", "Kreyòl", "Kreyòl"],
+    /* Build 45: English is two, each under its own name, as in the family's lists (Ingenium's lang/languages.json, Clavis 224) */
+    ["lang.en", "English (UK)", "English (UK)", "English (UK)"], ["lang.en-US", "English (US)", "English (US)", "English (US)"], ["lang.fr", "Français", "Français", "Français"], ["lang.ht", "Kreyòl", "Kreyòl", "Kreyòl"],
     ["lang.es", "Español", "Español", "Español"], ["lang.pt", "Português", "Português", "Português"], ["lang.it", "Italiano", "Italiano", "Italiano"],
     ["lang.nl", "Nederlands", "Nederlands", "Nederlands"], ["lang.de", "Deutsch", "Deutsch", "Deutsch"],
     /* Build 37: the language list opened from the flag (Ingenium 8.72): each language's name in the language in use, beneath its own */
@@ -839,7 +885,7 @@
     /* Build 37: What's new, in About and in the Guidebook (35-news.js; Clavis builds 167 and 188) */
     ["news.title", "What's new", "Quoi de neuf", "Sa ki nouvo"], ["news.aria", "Lakay's builds, the newest first", "Les versions de Lakay, les plus récentes d'abord", "Vèsyon Lakay yo, sa ki pi nouvo yo an premye"],
     ["news.newest", "The newest", "La plus récente", "Pi nouvo a"], ["news.more", "Read more", "Lire la suite", "Li plis"], ["news.fold", "Fold", "Replier", "Pliye"],
-    ["lang.in.en", "English", "Anglais", "Anglè"], ["lang.in.fr", "French", "Français", "Fransè"], ["lang.in.ht", "Haitian Creole", "Créole haïtien", "Kreyòl ayisyen"],
+    ["lang.in.en", "British English", "Anglais britannique", "Angle britanik"], ["lang.in.en-US", "American English", "Anglais américain", "Angle ameriken"], ["lang.in.fr", "French", "Français", "Fransè"], ["lang.in.ht", "Haitian Creole", "Créole haïtien", "Kreyòl ayisyen"],
     ["lang.in.es", "Spanish", "Espagnol", "Panyòl"], ["lang.in.pt", "Portuguese", "Portugais", "Pòtigè"], ["lang.in.it", "Italian", "Italien", "Italyen"],
     ["lang.in.nl", "Dutch", "Néerlandais", "Olandè"], ["lang.in.de", "German", "Allemand", "Alman"],
     ["lang.say", "{app}'s words in the language you choose", "Les mots de {app} dans la langue que vous choisissez", "Mo {app} yo nan lang ou chwazi a"],
@@ -909,7 +955,7 @@
   );
 
   /* ---------- using the words ---------- */
-  E.lang = (function () { var l = U.prefGet("lang", ""); if (DICT[l]) return l; var n = String(navigator.language || "en").slice(0, 2).toLowerCase(); return DICT[n] ? n : "en"; })();
+  E.lang = (function () { var l = U.prefGet("lang", ""); if (l === "en-US" && HAS_US) { US = true; return "en"; } if (DICT[l]) return l; var n = String(navigator.language || "en").slice(0, 2).toLowerCase(); return DICT[n] ? n : "en"; })();
   E.missing = {};
   /* Build 6: the people, the time clock, signing in and out */
   add(
@@ -2679,9 +2725,11 @@
     });
   }
   E.t = function (key, vars) {
-    var c = E.custom && E.custom.words && E.custom.words[E.lang], s = c && typeof c[key] === "string" && c[key] ? c[key] : DICT[E.lang][key], own = s !== undefined;
+    var c = E.custom && E.custom.words && E.custom.words[E.lang], mine = !!(c && typeof c[key] === "string" && c[key]), s = mine ? c[key] : DICT[E.lang][key], own = s !== undefined;
     if (s === undefined) s = DICT.en[key];
     if (s === undefined) { E.missing[key] = 1; return key; }
+    /* Build 45: in English (US), Lakay's own line in American spelling; the owner's own words for it, and what fills its blanks, as written */
+    if (!mine) s = E.own(s);
     if (vars) s = fill(s, vars, own ? JOIN[E.lang] : null);
     return s;
   };
@@ -2691,8 +2739,9 @@
      04-books.js), told as soon as the language is set, before the page is drawn again */
   var LANG_HOOKS = [];
   E.onLang = function (f) { if (typeof f === "function") LANG_HOOKS.push(f); };
+  /* Build 45: "en-US" is English (US): E.lang "en", written in American spelling; any other code is the language itself */
   E.setLang = function (l) {
-    E.lang = DICT[l] ? l : "en"; U.prefSet("lang", E.lang); document.documentElement.lang = E.htmlLang(E.lang);
+    US = l === "en-US" && HAS_US; E.lang = US ? "en" : DICT[l] ? l : "en"; U.prefSet("lang", E.code()); document.documentElement.lang = E.htmlLang(E.code());
     LANG_HOOKS.forEach(function (f) { try { f(E.lang); } catch (e) { console.error(e); } });
   };
   E.dict = DICT;
@@ -2727,12 +2776,16 @@
     it: ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"],
     nl: ["zondag", "maandag", "dinsdag", "woensdag", "donderdag", "vrijdag", "zaterdag"],
     de: ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"] };
+  /* Build 45: English (US) puts the month first, with a comma before the year and after the day's name (Friday, January 1, 2027;
+     Jan 1, 2027; Jan 1), as Ingenium's en-US.json writes a date; its months are cut short as Lakay's English (UK) cuts them (June, Sep) */
+  var US_FORM = ["{W}, {M} {D}, {Y}", "{M} {D}, {Y}", "{M} {D}"];
   E.fmtDate = function (d, style) {
     var l = MONTHS[E.lang] ? E.lang : "en", m = MONTHS[l][d.getMonth()];
-    if (FORM[l]) {
-      var long = style === "long";
-      return FORM[l][long ? 0 : style === "day" ? 2 : 1].replace("{W}", DAYS[l][d.getDay()]).replace("{D}", String(d.getDate()))
-        .replace("{M}", long ? m : SHORT[l][d.getMonth()]).replace("{Y}", String(d.getFullYear()));
+    var form = FORM[l] || (l === "en" && US ? US_FORM : null);
+    if (form) {
+      var long = style === "long", cut = FORM[l] ? SHORT[l][d.getMonth()] : (m.length > 4 ? m.slice(0, 3) : m);
+      return form[long ? 0 : style === "day" ? 2 : 1].replace("{W}", DAYS[l][d.getDay()]).replace("{D}", String(d.getDate()))
+        .replace("{M}", long ? m : cut).replace("{Y}", String(d.getFullYear()));
     }
     if (style === "long") return (l === "en" ? DAYS.en[d.getDay()] + " " : DAYS[l][d.getDay()] + " ") + d.getDate() + " " + m + " " + d.getFullYear();
     return d.getDate() + " " + (m.length > 4 ? m.slice(0, 3) + (l === "en" ? "" : ".") : m) + (style === "day" ? "" : " " + d.getFullYear());

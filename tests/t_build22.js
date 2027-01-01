@@ -140,9 +140,11 @@ const wait = (p, ms) => p.waitForTimeout(ms);
   ok(await p.evaluate(id => E.books.payBooking(id, { amount: 100, method: "cash" }).then(() => "done", e => e.code), nb.id) === "closed", "a cancelled booking takes no payment");
 
   console.log("Earnings");
+  /* Build 45: on the first days of a month, one booking alone may fall in it, and the page then writes "on 1 travel booking"
+     (ea.apartBk1); this check read the plural in every month until 1 January 2027 showed it */
   await p.evaluate(() => { E.earnings.tab = "store"; E.earnings.period = "month"; E.ui.go("earnings"); }); await wait(p, 400);
   const ea = await p.evaluate(() => { const rg = E.reports.range("month"), r = E.books.report(rg.from, rg.to), bk = E.books.bookingEarned(rg.from, rg.to); return { apart: r.services.commission + bk.fees, n: bk.count + bk.cancelled }; });
-  ok((await p.textContent("#eaApart")).replace(/[^0-9.]/g, "") === (ea.apart / 100).toFixed(2) && new RegExp("on " + ea.n + " travel bookings").test(await p.textContent("#eaApartBk")),
+  ok((await p.textContent("#eaApart")).replace(/[^0-9.]/g, "") === (ea.apart / 100).toFixed(2) && new RegExp("on " + ea.n + " travel booking" + (ea.n === 1 ? "\\b" : "s")).test(await p.textContent("#eaApartBk")),
     "Earned apart from sales counts the bookings' fees with the commission (" + ea.n + " bookings)");
 
   console.log("Reports");

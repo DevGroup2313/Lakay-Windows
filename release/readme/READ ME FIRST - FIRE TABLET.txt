@@ -6,8 +6,8 @@ Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED.
 WHICH FILE
 ----------
 Lakay-Android-Fire.apk, for the Fire tablet and other Android tablets. It is in
-the builds folder of this repository, and on its Releases page ("Lakay for
-iPhone, iPad and Fire (latest build)", under Assets).
+the builds folder of this repository, and on its Releases page ("Lakay @@BUILD@@
+for iPhone, iPad and Fire", marked Latest, under Assets).
 
 
 INSTALL (OR UPDATE)

@@ -150,8 +150,8 @@ async function travel(p, lang) {
   const ea = [];
   for (const tab of ["#eaTab-providers", "#eaTab-pay"]) { await p.click(tab); await wait(p, 600); ea.push(await p.evaluate(() => document.getElementById("room").innerText)); }
   const eaDays = ea.join("\n").split("\n").filter(s => /\d+ de [a-z]{3}\./.test(s));
-  ok(eaDays.length >= 5 && eaDays.every(s => !STRAY.test(s)) && eaDays.some(s => /De \d+ de [a-z]{3}\. a \d+ de [a-z]{3}\.$/.test(s)),
-    "pt: Earnings' providers and wages show this year's days without a stray de (" + eaDays.filter(s => /^(Último|Salários)/.test(s)).slice(0, 2).join("; ") + ")");
+  ok(eaDays.length >= 5 && eaDays.every(s => !STRAY.test(s)) && eaDays.some(s => /De \d+ de [a-z]{3}\.( de \d{4})? a \d+ de [a-z]{3}\.( de \d{4})?$/.test(s)),
+    "pt: Earnings' providers and wages show their days without a stray de, and the year for a day of another year (" + eaDays.filter(s => /^(Último|Salários)/.test(s)).slice(0, 2).join("; ") + ")");
   const notes = await p.evaluate(() => {
     const y = new Date().getFullYear(), list = E.books.notes();
     E.schedae.create(); E.schedae.create();

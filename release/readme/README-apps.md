@@ -9,7 +9,7 @@
 | [**Lakay-iPhone-iPad.ipa**](builds/Lakay-iPhone-iPad.ipa) | iPhone and iPad (one file for both), installed from a computer with Sideloadly | [Download now](https://github.com/DevGroup2313/Lakay-Apps/releases/latest/download/Lakay-iPhone-iPad.ipa) |
 | [**Lakay-Android-Fire.apk**](builds/Lakay-Android-Fire.apk) | The Fire tablet and other Android tablets | [Download now](https://github.com/DevGroup2313/Lakay-Apps/releases/latest/download/Lakay-Android-Fire.apk) |
 
-Then follow [READ ME FIRST - IPHONE AND IPAD.txt](READ%20ME%20FIRST%20-%20IPHONE%20AND%20IPAD.txt) or [READ ME FIRST - FIRE TABLET.txt](READ%20ME%20FIRST%20-%20FIRE%20TABLET.txt). The same files are on the Releases page, "Lakay for iPhone, iPad and Fire (latest build)".
+Then follow [READ ME FIRST - IPHONE AND IPAD.txt](READ%20ME%20FIRST%20-%20IPHONE%20AND%20IPAD.txt) or [READ ME FIRST - FIRE TABLET.txt](READ%20ME%20FIRST%20-%20FIRE%20TABLET.txt). The same files are on the Releases page, under "Lakay @@BUILD@@ for iPhone, iPad and Fire", marked Latest.
 
 ## What is here
 

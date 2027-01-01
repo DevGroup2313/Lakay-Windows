@@ -13,6 +13,9 @@ const wait = (p, ms) => p.waitForTimeout(ms);
 (async () => {
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 } });
+  /* 1 January 2027 (Build 45): this check reads "this month" in the practice store, whose days are made from today; on the first
+     days of a month there are almost none yet, so the page is shown the 15th of this month at noon (its clock runs on from there) */
+  await ctx.clock.install({ time: (d => new Date(d.getFullYear(), d.getMonth(), 15, 12))(new Date()) });
   const errors = [], csp = [];
   const p = await ctx.newPage();
   p.on("pageerror", e => errors.push(e.message));

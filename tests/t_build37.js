@@ -147,14 +147,14 @@ const PROGRAMS = [
   /* C2, in the top bar */
   console.log("2. C2: the language list, from the flag in the top bar");
   const k0 = await key(p, "langBtn");
-  ok(!!k0 && k0.title === "Language: English" && k0.aria === "Language: English" && k0.flag, "the flag shows the language in use, and says so (" + (k0 && k0.title) + ")");
+  ok(!!k0 && k0.title === "Language: English (UK)" && k0.aria === "Language: English (UK)" && k0.flag, "the flag shows the language in use, and says so (" + (k0 && k0.title) + ")");
   ok(k0.pop === "dialog" && k0.exp === "false" && k0.controls === "lkLangPop" && k0.translate === "no", "the key says it opens a list, closed for now");
   await p.click("#langBtn"); await wait(p, 450);
   let L = await list(p);
   ok(!!L && !L.hidden && L.role === "dialog" && (await key(p, "langBtn")).exp === "true", "pressed, the list opens, and the key says so");
-  ok(L.rows.map(r => r.lang).join() === "en,fr,ht,es,pt,it,nl,de" && L.rows.every(r => r.role === "option" && r.xl === r.lang), "eight rows (three until Build 41), English, French, Kreyòl, Spanish, Portuguese, Italian, Dutch and German, each marked in its own language");
-  ok(L.rows.map(r => r.n).join("|") === "English|Français|Kreyòl|Español|Português|Italiano|Nederlands|Deutsch", "each language named in its own words (" + L.rows.map(r => r.n).join(", ") + ")");
-  ok(L.rows.map(r => r.e).join("|") === "|French|Haitian Creole|Spanish|Portuguese|Italian|Dutch|German", "and, but for the language in use, in the language of the moment");
+  ok(L.rows.map(r => r.lang).join() === "en,en-US,fr,ht,es,pt,it,nl,de" && L.rows.every(r => r.role === "option" && r.xl === r.lang), "nine rows (three until Build 41, eight until Build 45), English (UK), English (US), French, Kreyòl, Spanish, Portuguese, Italian, Dutch and German, each marked in its own language");
+  ok(L.rows.map(r => r.n).join("|") === "English (UK)|English (US)|Français|Kreyòl|Español|Português|Italiano|Nederlands|Deutsch", "each language named in its own words (" + L.rows.map(r => r.n).join(", ") + ")");
+  ok(L.rows.map(r => r.e).join("|") === "|American English|French|Haitian Creole|Spanish|Portuguese|Italian|Dutch|German", "and, but for the language in use, in the language of the moment");
   ok(L.rows[0].sel === "true" && L.rows[1].sel === "false" && L.rows[2].sel === "false" && Number(L.rows[0].tick) > .5 && Number(L.rows[1].tick) < .5, "the language in use is the one chosen, and ticked");
   ok(L.focus === "en", "the keyboard is on the language in use");
   ok(L.say === "Lakay's words in the language you choose" && /device's own language/.test(L.foot), "a line above and a line below say what the list does, in plain words");
@@ -166,7 +166,7 @@ const PROGRAMS = [
   await p.keyboard.press("k"); await wait(p, 60); const f4 = (await list(p)).focus;
   await p.keyboard.press("f"); await wait(p, 60); const f5 = (await list(p)).focus;  /* "kf", typed at once, names no language */
   await wait(p, 900); await p.keyboard.press("f"); await wait(p, 60); const f6 = (await list(p)).focus;  /* a pause starts a new search */
-  ok(f1 === "fr" && f2 === "de" && f3 === "en" && f4 === "ht" && f5 === "ht" && f6 === "fr", "arrows, End, Home and the letters of a language's name move along the rows, as in any list (" + [f1, f2, f3, f4, f5, f6].join(",") + ")");
+  ok(f1 === "en-US" && f2 === "de" && f3 === "en" && f4 === "ht" && f5 === "ht" && f6 === "fr", "arrows, End, Home and the letters of a language's name move along the rows, as in any list (" + [f1, f2, f3, f4, f5, f6].join(",") + ")");
   await p.keyboard.press("Escape");
   ok(await shut(p) && await p.evaluate(() => E.lang) === "en" && await p.evaluate(() => document.activeElement.id) === "langBtn" && (await key(p, "langBtn")).exp === "false" && !(await key(p, "langBtn")).notip,
     "Escape closes it, changing nothing, and the keyboard goes back to the flag");
@@ -184,7 +184,7 @@ const PROGRAMS = [
   ok(turning && (await key(p, "langBtn")).title === "Langue : Français", "the flag turns like a coin to the new one, and says so in French");
   ok(await p.evaluate(() => document.querySelector('nav.dock .grp-fold[data-grp="nav.g.store"] .grp-name').textContent) === "Magasin", "every word changes at once (the menu reads Magasin)");
   await p.click("#langBtn"); await wait(p, 400); L = await list(p);
-  ok(L.rows.map(r => r.e).join("|") === "Anglais||Créole haïtien|Espagnol|Portugais|Italien|Néerlandais|Allemand" && L.say === "Les mots de Lakay dans la langue que vous choisissez", "the list speaks French now");
+  ok(L.rows.map(r => r.e).join("|") === "Anglais britannique|Anglais américain||Créole haïtien|Espagnol|Portugais|Italien|Néerlandais|Allemand" && L.say === "Les mots de Lakay dans la langue que vous choisissez", "the list speaks French now");
   await p.keyboard.press("Escape"); await shut(p);
   await p.evaluate(() => { E.util.prefSet("calm", "1"); E.ui.applyLook(); });
   await p.click("#langBtn"); await wait(p, 100); const calmAnim = (await list(p)).anim;
@@ -205,9 +205,9 @@ const PROGRAMS = [
   const D = keep(await open(browser)); const d = D.p;
   await d.evaluate(() => E.door.view()); await wait(d, 300);
   const kd = await key(d, "doorLang");
-  ok(!!kd && kd.title === "Language: English" && kd.pop === "dialog" && kd.flag, "the welcome door has the flag, saying the language in use");
+  ok(!!kd && kd.title === "Language: English (UK)" && kd.pop === "dialog" && kd.flag, "the welcome door has the flag, saying the language in use");
   await d.click("#doorLang"); await wait(d, 450); L = await list(d);
-  ok(!L.hidden && L.rows.map(r => r.lang).join() === "en,fr,ht,es,pt,it,nl,de" && L.focus === "en", "pressed, it opens the same list");
+  ok(!L.hidden && L.rows.map(r => r.lang).join() === "en,en-US,fr,ht,es,pt,it,nl,de" && L.focus === "en", "pressed, it opens the same list");
   await d.keyboard.press("f"); await d.keyboard.press("Enter"); await wait(d, 900);
   ok(await d.evaluate(() => E.lang) === "fr" && await shut(d) && await d.evaluate(() => document.activeElement.id) === "doorLang" &&
     await d.evaluate(() => document.getElementById("introEnter").textContent.trim()) === "Entrer", "French chosen, the door speaks French, and the keyboard is back on the flag");
@@ -222,9 +222,9 @@ const PROGRAMS = [
   await tp.click("#introEnter");
   for (let i = 0; i < 80 && !(await tp.$("#termsGate .tg")); i++) await wait(tp, 250);
   const kt = await key(tp, "tgLang");
-  ok(!!kt && kt.title === "Language: English" && kt.flag && await tp.evaluate(() => !!document.querySelector("#termsGate .tg #tgLang")), "the terms' sheet has the flag, at its top corner");
+  ok(!!kt && kt.title === "Language: English (UK)" && kt.flag && await tp.evaluate(() => !!document.querySelector("#termsGate .tg #tgLang")), "the terms' sheet has the flag, at its top corner");
   await tp.click("#tgLang"); await wait(tp, 450); L = await list(tp);
-  ok(!L.hidden && L.rows.length === 8 && L.box.y >= 0 && L.box.y + L.box.h <= 800, "pressed, the same list (eight rows since Build 41) opens over the sheet, wholly in the window");
+  ok(!L.hidden && L.rows.length === 9 && L.box.y >= 0 && L.box.y + L.box.h <= 800, "pressed, the same list (eight rows since Build 41, nine since Build 45) opens over the sheet, wholly in the window");
   await tp.keyboard.press("Escape"); await shut(tp);
   ok(await tp.evaluate(() => document.activeElement.id) === "tgLang" && !!(await tp.$("#termsGate .tg")), "Escape closes the list and leaves the sheet as it was");
   await tp.click("#tgLang"); await wait(tp, 400); await tp.keyboard.press("k"); await tp.keyboard.press("Enter"); await wait(tp, 1000);

@@ -134,7 +134,7 @@ const BUILT = (d => d.getUTCDate() + " " + d.toLocaleString("en-GB", { month: "l
     chips: [...c.querySelectorAll(".tp-chip")].map(x => x.textContent), agreed: (c.querySelector(".tp-agreed") || {}).textContent || "", abouts: document.querySelectorAll(".about-card").length }; });
   ok(rd.parts.join() === "In short,Privacy notice,Terms of use" && !rd.draft && rd.chips.join() === "Nothing sent to its maker,Works offline,Sealed with your passwords" && rd.abouts === 0,
     "Terms and privacy from About: In short, the Privacy notice and the Terms of use (About closes first; no Draft and no contact for anyone else)", rd);
-  ok(new RegExp("^You agreed to these terms \\(" + V + "\\) on \\d+ \\w+ 2026 at \\d+:\\d\\d [AP]M\\. Kept on this device only\\.$").test(rd.agreed), "it says when this device agreed, kept on this device only", rd.agreed);
+  ok(new RegExp("^You agreed to these terms \\(" + V + "\\) on \\d+ \\w+ \\d{4} at \\d+:\\d\\d [AP]M\\. Kept on this device only\\.$").test(rd.agreed), "it says when this device agreed, kept on this device only", rd.agreed);
   await A.click(".layer .dialog-foot .key.primary"); await wait(A, 200);
   await A.evaluate(() => E.ui.about()); await A.waitForSelector("#aboutLicence"); await A.click("#aboutLicence"); await A.waitForSelector("#licenceRead");
   const lc = await A.evaluate(() => { const c = document.getElementById("licenceRead"); return { h: c.querySelector(".tp-title").textContent, copy: c.querySelector(".lic-copy").textContent,

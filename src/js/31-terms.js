@@ -30,7 +30,8 @@
   var VIEW = "short", V = null, ST = "ask", GV = "short", TICK = false, seenDoor = false, MEMO = null;
   /* the language of the moment, when the terms have it (since Build 41, eight); else English */
   function lang() { return E.LANGS.indexOf(E.lang) >= 0 && DATA.version && DATA.version[E.lang] ? E.lang : "en"; }
-  function L(o) { return (o && (o[lang()] || o.en)) || ""; }
+  /* Build 45: in English (US), the terms in American spelling (E.own); the licence's own text is shown as LICENCE.txt has it */
+  function L(o) { return E.own((o && (o[lang()] || o.en)) || ""); }
   /* a day in words, without its weekday: "20 November 2026" */
   function dayWords(d) { return E.fmtDate(d, "long").replace(/^\S+ /, ""); }
   T.version = function () { return L(DATA.version); };

@@ -2,7 +2,7 @@ name: Lakay for Windows
 
 # Builds the Windows program from app/Lakay.html, tests it on GitHub's
 # Windows computer, makes the installer, installs and uninstalls it, scans it
-# with Microsoft Defender, and puts it on the Releases page ("Lakay for Windows (latest build)")
+# with Microsoft Defender, and puts it on the Releases page ("Lakay <build> for Windows (<day>)")
 # and in this repository's builds/ folder, as the owner's other apps are delivered.
 # Made after the Forge's Windows build (FFF, 9s80).
 

@@ -26,7 +26,7 @@
     app.appendChild(h("div.intro-door", null, h("div.intro-card", null, [h("div.intro-seal", null, ui.seal(96)), h("div.intro-word", null, "Lakay"), h("p.intro-lede#fatalWhy", null, t(key || "app.noDb")), h("p.intro-credit", null, String(e && e.message || e))])));
   }
   function start() {
-    E.setLang(E.lang); ui.applyLook();
+    E.setLang(E.code()); ui.applyLook();
     /* a website without https: browsers keep their sealing (Web Crypto) for secure addresses only (Build 15) */
     if (window.isSecureContext === false) { fatal(new Error(location.protocol + "//" + location.host), "app.needHttps"); return; }
     if (!window.indexedDB || !window.crypto || !crypto.subtle) { fatal(new Error(!window.indexedDB ? "IndexedDB" : "Web Crypto")); return; }

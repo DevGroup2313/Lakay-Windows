@@ -96,6 +96,9 @@
 .lk-lp-row[aria-selected="true"] .lk-lp-tick path { stroke-dashoffset: 0; }
 .lk-lp-foot { margin: 8px 10px 2px; padding-top: 8px; border-top: 1px solid var(--line-soft); font: 500 10.5px/1.45 var(--sans); color: var(--muted); }
 
+/* Build 45: English is two rows, English (UK) and English (US), so the list holds nine; in a short window the rows sit a little
+   closer, so that all nine are seen whole, with no scroll bar (587 pixels high, as drawn, in a window that leaves 584) */
+@media (max-height: 660px) { .lk-lp-row { min-height: 42px; padding-top: 5px; padding-bottom: 5px; } .lk-lp-say { margin-bottom: 6px; } }
 @media (prefers-reduced-motion: reduce) {
   #lkLangPop.lk-open, #lkLangPop.lk-shut, .lk-lp-row, .lk-lp-seat, .lk-lang.lk-turn .flag { animation: none; }
   .lk-lp-row, .lk-lp-seat, .lk-lp-tick, .lk-lp-tick path, .lk-lp-row .flag, .lk-lang .flag { transition: none; }

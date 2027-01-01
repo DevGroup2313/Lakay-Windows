@@ -98,7 +98,7 @@
     ["#introEnter", function () { return doc.getElementById("introPractice") ? t("kt.enterSignIn") : t("kt.enterPractice"); }],
     ["#introPractice", "kt.enterPractice"], ["#introRestore", "kt.introRestore"], ["#introJoin", "kt.introJoin"],
     ["#doorDisplay", "kt.display"], ["#doorAbout", "kt.about"],
-    ["#addPerson", "kt.addPerson"], ["#peopleList .row-key", "kt.personEdit"], ["#teamHours .row-key", "kt.personCard"], ["#learnTour", "kt.tour"], ["#learnNext", "kt.startLesson"],
+    ["#addPerson", "kt.addPerson"], ["#peopleList .row-key", "kt.personEdit"], ["#teamHours .row-key", "kt.personCard"], ["#repTx .row-key", "kt.receipt"], ["#repPeople .row-key", "kt.repPerson"], ["#learnTour", "kt.tour"], ["#learnNext", "kt.startLesson"],
     ["#schAdd", "kt.schAdd"], [".sch-chip", "kt.shiftOpen"], ["#schFillUsual", "kt.fillUsual"], ["#schFillLast", "kt.fillLast"], ["#schKeep", "kt.keepUsual"],
     ["[id^='eaWriteCom']", "kt.writeCom"], [".chip[data-f]", function (el) { return el.getAttribute("data-f") === "all" ? t("kt.tvAll") : t("kt.tvFilter"); }], ["#tvNew", "kt.tvNew"], ["[id^='tvPay-']", "kt.tvPay"],
     [".inv-tabs .inv-tab", "kt.tab"],

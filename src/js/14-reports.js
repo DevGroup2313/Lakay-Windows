@@ -127,7 +127,7 @@
         h("thead", null, h("tr", null, [h("th", null, t("rep.when")), h("th", null, t("rep.receipt")), h("th", null, t("rep.cashier")), h("th.num", null, t("rep.items")), h("th.num", null, t("rep.total"))])),
         h("tbody", null, shown.map(function (s) {
           var d = new Date(s.at), when = (rg.from === rg.to ? "" : E.fmtDate(d, "short") + " ") + E.fmtTime(d);
-          return h("tr", null, [h("td", null, when), h("td", null, forPrint ? s.no : h("button.row-key", { type: "button", onclick: function () { E.register.showReceipt(s); } }, [ui.emo("🧾"), h("span", null, s.no)])),
+          return h("tr", null, [h("td", null, when), h("td", null, forPrint ? s.no : h("button.row-key", { type: "button", title: t("rep.receipt") + " " + s.no + ": " + t("kt.receipt"), onclick: function () { E.register.showReceipt(s); } }, [ui.emo("🧾"), h("span", null, s.no)])),
             h("td", null, ui.userTag(s.by)), h("td.num", null, String(s.items)), h("td.num", null, money(s.total))]);
         }))])), list.length > shown.length ? t("rep.txMore", { n: list.length - shown.length }) : t("rep.txHint")));
       /* the sales of each person, with the time they worked */

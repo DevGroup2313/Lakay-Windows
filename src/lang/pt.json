@@ -1102,7 +1102,8 @@
 "top.night": "Noite",
 "top.dayNight": "Dia ou noite",
 "top.lock": "Bloquear a loja",
-"lang.en": "English",
+"lang.en": "English (UK)",
+"lang.en-US": "English (US)",
 "lang.fr": "Français",
 "lang.ht": "Kreyòl",
 "lang.es": "Español",
@@ -1116,7 +1117,8 @@
 "news.newest": "A mais recente",
 "news.more": "Ler mais",
 "news.fold": "Recolher",
-"lang.in.en": "Inglês",
+"lang.in.en": "Inglês britânico",
+"lang.in.en-US": "Inglês americano",
 "lang.in.fr": "Francês",
 "lang.in.ht": "Crioulo haitiano",
 "lang.in.es": "Espanhol",
@@ -3052,5 +3054,7 @@
 "page.look.ink": "Tinta",
 "page.look.soft": "Tinta suave",
 "page.look.built": "Original",
-"news.44": "O Estúdio de autor tem uma aba nova, A página. Escolha uma sala, e cada parte dela se eleva sob o ponteiro; pressione uma, e uma barra ao lado a reescreve, copia, recorta ou cola, exclui, move, acrescenta as suas próprias palavras depois dela ou muda a sua aparência: o tamanho, o peso, o alinhamento e a cor, nas cores do próprio Lakay, de dia e de noite. Cada mudança é guardada na hora, escrita no registro com as outras escolhas do Estúdio e pode ser retirada, uma a uma ou todas de uma vez. A página nunca muda o dinheiro, as contas, os recibos nem os campos em que se escreve, e só reescreve as palavras do próprio Lakay. Uma mudança vale em todos os idiomas que o Lakay fala; as palavras que você reescreve aparecem no idioma em que as escreveu."
+"news.45": "O inglês agora vem em dois: English (UK) e English (US). A lista de idiomas tem agora nove, em uma só coluna, cada um sob a sua bandeira: a Union Jack para English (UK), a bandeira listrada e estrelada para English (US). Em English (US), as palavras do Lakay seguem a ortografia americana (“color”, “favorites”, “canceled”, “license”), e uma data começa pelo mês (January 1, 2027). Em um aparelho configurado em inglês, o Lakay continua abrindo em English (UK) até você escolher English (US), e guarda a sua escolha. O que você escreve mantém a sua própria grafia: os nomes da sua loja, os seus itens e as suas próprias palavras no Estúdio de autor. O Clavis 224 vem incluído: o Clavis fala oito idiomas, como o Lakay, e a sua lista de idiomas abre a partir da sua bandeira. Além disso: os botões das linhas de Relatórios agora dizem o seu nome e o que fazem, como todos os outros botões; em uma janela baixa, a lista de idiomas mostra os nove inteiros; e em espanhol, um turno perdido agora aparece como “Falta”, que cabe no seu cartão.",
+"news.44": "O Estúdio de autor tem uma aba nova, A página. Escolha uma sala, e cada parte dela se eleva sob o ponteiro; pressione uma, e uma barra ao lado a reescreve, copia, recorta ou cola, exclui, move, acrescenta as suas próprias palavras depois dela ou muda a sua aparência: o tamanho, o peso, o alinhamento e a cor, nas cores do próprio Lakay, de dia e de noite. Cada mudança é guardada na hora, escrita no registro com as outras escolhas do Estúdio e pode ser retirada, uma a uma ou todas de uma vez. A página nunca muda o dinheiro, as contas, os recibos nem os campos em que se escreve, e só reescreve as palavras do próprio Lakay. Uma mudança vale em todos os idiomas que o Lakay fala; as palavras que você reescreve aparecem no idioma em que as escreveu.",
+"kt.repPerson": "Mostra o relatório só desta pessoa"
 }

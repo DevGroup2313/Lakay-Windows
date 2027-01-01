@@ -1102,7 +1102,8 @@
 "top.night": "Nacht",
 "top.dayNight": "Dag of nacht",
 "top.lock": "De winkel vergrendelen",
-"lang.en": "English",
+"lang.en": "English (UK)",
+"lang.en-US": "English (US)",
 "lang.fr": "Français",
 "lang.ht": "Kreyòl",
 "lang.es": "Español",
@@ -1116,7 +1117,8 @@
 "news.newest": "De nieuwste",
 "news.more": "Lees meer",
 "news.fold": "Inklappen",
-"lang.in.en": "Engels",
+"lang.in.en": "Brits-Engels",
+"lang.in.en-US": "Amerikaans-Engels",
 "lang.in.fr": "Frans",
 "lang.in.ht": "Haïtiaans Creools",
 "lang.in.es": "Spaans",
@@ -3052,5 +3054,7 @@
 "page.look.ink": "Inkt",
 "page.look.soft": "Zachte inkt",
 "page.look.built": "Origineel",
-"news.44": "De Auteursstudio heeft een nieuw tabblad, De pagina. Kies een kamer, en elk deel ervan komt omhoog onder de aanwijzer; druk op een deel, en een balk ernaast herschrijft het, kopieert, knipt of plakt het, verwijdert het, verplaatst het, zet je eigen woorden erachter of verandert het uiterlijk: de grootte, de dikte, de uitlijning en de kleur, in de eigen kleuren van Lakay, overdag en 's nachts. Elke wijziging wordt meteen bewaard, met de andere keuzes van de Studio in het grootboek geschreven en kan worden teruggenomen, één voor één of allemaal tegelijk. De pagina verandert nooit geld, rekeningen, bonnen of de velden waarin wordt getypt, en herschrijft alleen de eigen woorden van Lakay. Een wijziging geldt in elke taal die Lakay spreekt; woorden die je herschrijft, verschijnen in de taal waarin je ze schreef."
+"news.45": "Engels is er nu in twee vormen: English (UK) en English (US). De talenlijst telt nu negen talen, in één kolom, elk onder een eigen vlag: de Union Jack voor English (UK), de Stars and Stripes voor English (US). In English (US) volgen de woorden van Lakay de Amerikaanse spelling (‘color’, ‘favorites’, ‘canceled’, ‘license’), en een datum begint met de maand (January 1, 2027). Op een apparaat dat op Engels staat, opent Lakay nog steeds in English (UK) tot je English (US) kiest, en Lakay onthoudt je keuze. Wat je zelf schrijft, houdt zijn eigen spelling: de namen van je winkel, je artikelen en je eigen woorden in de Auteursstudio. Clavis 224 is meegeleverd: Clavis spreekt acht talen, net als Lakay, en de talenlijst van Clavis opent vanaf zijn vlag. Verder: de knoppen op de rijen van Rapporten geven nu hun naam en wat ze doen, zoals alle andere knoppen; in een laag venster toont de talenlijst alle negen volledig; en in het Spaans heet een gemiste dienst nu ‘Falta’, dat in zijn kaart past.",
+"news.44": "De Auteursstudio heeft een nieuw tabblad, De pagina. Kies een kamer, en elk deel ervan komt omhoog onder de aanwijzer; druk op een deel, en een balk ernaast herschrijft het, kopieert, knipt of plakt het, verwijdert het, verplaatst het, zet je eigen woorden erachter of verandert het uiterlijk: de grootte, de dikte, de uitlijning en de kleur, in de eigen kleuren van Lakay, overdag en 's nachts. Elke wijziging wordt meteen bewaard, met de andere keuzes van de Studio in het grootboek geschreven en kan worden teruggenomen, één voor één of allemaal tegelijk. De pagina verandert nooit geld, rekeningen, bonnen of de velden waarin wordt getypt, en herschrijft alleen de eigen woorden van Lakay. Een wijziging geldt in elke taal die Lakay spreekt; woorden die je herschrijft, verschijnen in de taal waarin je ze schreef.",
+"kt.repPerson": "Toont het rapport van alleen deze persoon"
 }

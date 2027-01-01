@@ -27,6 +27,12 @@ def main():
     if js.count(ph) != 1:
         sys.exit("build stopped: the place for the languages was not found in the code")
     js = js.replace(ph, js_text(lang_files(info)))
+    # Build 45: English (US), the American spellings of Lakay's own English (src/lang/en-US.json, Lakay's own copy of the family's lists),
+    # laid in and checked as the languages are, before the checks below: words and phrases alone, nothing that could become code.
+    ph = '"@@US@@"'
+    if js.count(ph) != 1:
+        sys.exit("build stopped: the place for English (US) was not found in the code")
+    js = js.replace(ph, js_text(us_file()))
 
     # what the code must never do
     banned = [(r"\beval\s*\(", "eval"), (r"new\s+Function\s*\(", "new Function"), (r"\.innerHTML\b", "innerHTML"),
@@ -281,6 +287,24 @@ def lang_files(info):
                 sys.exit("build stopped: the line %s in src/lang/%s.json holds something that does not belong" % (k, l))
         more[l] = d
     return more
+
+
+def us_file():
+    """Build 45: English (US), from src/lang/en-US.json: spell, each British word (in small letters) with its American spelling, and
+    phrases, a few words with what the United States says instead, each made of letters, spaces, hyphens and apostrophes alone."""
+    with open(os.path.join(SRC, "lang", "en-US.json"), encoding="utf-8") as f:
+        d = json.load(f)
+    spell, phrases = d.get("spell") if isinstance(d, dict) else None, d.get("phrases") if isinstance(d, dict) else None
+    if not isinstance(spell, dict) or not spell or not isinstance(phrases, list):
+        sys.exit("build stopped: src/lang/en-US.json holds no spellings")
+    for k, v in spell.items():
+        if not (isinstance(v, str) and re.match(r"^[a-z]{2,40}$", k) and re.match(r"^[a-z]{2,40}$", v)) or k == v:
+            sys.exit("build stopped: %r in src/lang/en-US.json is not a word with its American spelling" % (k[:40],))
+    for pair in phrases:
+        if not (isinstance(pair, list) and len(pair) == 2 and
+                all(isinstance(x, str) and re.match(r"^[A-Za-z][A-Za-z '\-]{0,78}[A-Za-z]$", x) for x in pair)):
+            sys.exit("build stopped: a phrase in src/lang/en-US.json is not two plain phrases: %r" % (pair,))
+    return {"spell": spell, "phrases": phrases}
 
 
 def terms_parts(info):

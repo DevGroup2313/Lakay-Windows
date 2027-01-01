@@ -1102,7 +1102,8 @@
 "top.night": "Nacht",
 "top.dayNight": "Tag oder Nacht",
 "top.lock": "Das Geschäft sperren",
-"lang.en": "English",
+"lang.en": "English (UK)",
+"lang.en-US": "English (US)",
 "lang.fr": "Français",
 "lang.ht": "Kreyòl",
 "lang.es": "Español",
@@ -1116,7 +1117,8 @@
 "news.newest": "Die neueste",
 "news.more": "Mehr lesen",
 "news.fold": "Einklappen",
-"lang.in.en": "Englisch",
+"lang.in.en": "Britisches Englisch",
+"lang.in.en-US": "Amerikanisches Englisch",
 "lang.in.fr": "Französisch",
 "lang.in.ht": "Haitianisches Kreolisch",
 "lang.in.es": "Spanisch",
@@ -3052,5 +3054,7 @@
 "page.look.ink": "Tinte",
 "page.look.soft": "Sanfte Tinte",
 "page.look.built": "Original",
-"news.44": "Das Autorenstudio hat einen neuen Reiter, Die Seite. Wähle einen Raum, und jeder Teil davon hebt sich unter dem Zeiger; drücke einen, und eine Leiste daneben schreibt ihn neu, kopiert ihn, schneidet ihn aus oder fügt ihn ein, löscht ihn, verschiebt ihn, setzt deine eigenen Worte dahinter oder ändert sein Erscheinungsbild: seine Größe, seine Stärke, seine Ausrichtung und seine Farbe, in Lakays eigenen Farben, bei Tag und bei Nacht. Jede Änderung wird sofort bewahrt, mit den anderen Entscheidungen des Studios ins Journal geschrieben und lässt sich zurücknehmen, einzeln oder alle auf einmal. Die Seite ändert nie Geld, Konten, Belege oder die Felder, in die getippt wird, und schreibt nur Lakays eigene Wörter neu. Eine Änderung gilt in jeder Sprache, die Lakay spricht; Wörter, die du neu schreibst, erscheinen in der Sprache, in der du sie geschrieben hast."
+"news.45": "Englisch gibt es jetzt zweimal: English (UK) und English (US). Die Sprachliste zählt nun neun Sprachen, in einer Spalte, jede unter ihrer eigenen Flagge: der Union Jack für English (UK), die Stars and Stripes für English (US). In English (US) folgen Lakays eigene Wörter der amerikanischen Schreibweise („color“, „favorites“, „canceled“, „license“), und ein Datum beginnt mit dem Monat (January 1, 2027). Auf einem Gerät, das auf Englisch eingestellt ist, öffnet sich Lakay weiterhin in English (UK), bis du English (US) wählst, und Lakay behält deine Wahl. Was du selbst schreibst, behält seine eigene Schreibweise: die Namen deines Geschäfts, deine Artikel und deine eigenen Wörter im Autorenstudio. Clavis 224 ist dabei: Clavis spricht acht Sprachen, wie Lakay, und seine Sprachliste öffnet sich über seine Flagge. Außerdem: Die Tasten in den Zeilen der Berichte nennen jetzt ihren Namen und was sie tun, wie alle anderen Tasten; in einem niedrigen Fenster zeigt die Sprachliste alle neun ganz; und auf Spanisch heißt eine versäumte Schicht jetzt „Falta“, was in ihre Karte passt.",
+"news.44": "Das Autorenstudio hat einen neuen Reiter, Die Seite. Wähle einen Raum, und jeder Teil davon hebt sich unter dem Zeiger; drücke einen, und eine Leiste daneben schreibt ihn neu, kopiert ihn, schneidet ihn aus oder fügt ihn ein, löscht ihn, verschiebt ihn, setzt deine eigenen Worte dahinter oder ändert sein Erscheinungsbild: seine Größe, seine Stärke, seine Ausrichtung und seine Farbe, in Lakays eigenen Farben, bei Tag und bei Nacht. Jede Änderung wird sofort bewahrt, mit den anderen Entscheidungen des Studios ins Journal geschrieben und lässt sich zurücknehmen, einzeln oder alle auf einmal. Die Seite ändert nie Geld, Konten, Belege oder die Felder, in die getippt wird, und schreibt nur Lakays eigene Wörter neu. Eine Änderung gilt in jeder Sprache, die Lakay spricht; Wörter, die du neu schreibst, erscheinen in der Sprache, in der du sie geschrieben hast.",
+"kt.repPerson": "Zeigt den Bericht nur für diese Person"
 }

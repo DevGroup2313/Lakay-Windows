@@ -222,7 +222,7 @@ function contrast(a, b) {
     count: (document.querySelector(".sn-count") || {}).textContent, rows: [...document.querySelectorAll(".sn-rows .sn-row")].map(r => r.querySelector(".sn-rowtext").textContent.slice(0, 14) + "/" + (r.querySelector(".sn-row-day") || {}).textContent) }; });
   ok(pan.role === "dialog" && pan.modal === "true" && pan.named === "Schedae", "the list is a dialog named by its title (" + pan.named + ")");
   ok(pan.count === "5", "the title shows how many notes there are (" + pan.count + ")");
-  ok(pan.rows.length === 5 && /\/(\d+ \w{3})$/.test(pan.rows[0]) && /^Nadège's recip\/put away · \d+ \w{3}$/.test(pan.rows[4]), "each row shows its day, and \"put away\" for a note not on the page (" + pan.rows[0] + "; " + pan.rows[4] + ")");
+  ok(pan.rows.length === 5 && /\/(\d+ \w{3})$/.test(pan.rows[0]) && /^Nadège's recip\/put away · \d+ \w{3}( \d{4})?$/.test(pan.rows[4]), "each row shows its day, and \"put away\" for a note not on the page (" + pan.rows[0] + "; " + pan.rows[4] + ")");
   const rowDot = await p.$eval('.sn-row[data-sn-row="n4"] .sn-rowdot', d => { const s = getComputedStyle(d); return { w: d.offsetWidth, sh: s.boxShadow }; });
   ok(rowDot.w === 16 && rowDot.sh !== "none", "each row's paper stone is 16 px and raised (" + rowDot.w + ")");
   const rowRest = await p.$eval('.sn-row[data-sn-row="n4"] .sn-row-main', b => getComputedStyle(b).boxShadow);

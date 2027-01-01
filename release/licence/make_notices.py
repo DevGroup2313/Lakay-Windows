@@ -38,6 +38,14 @@ Build 37: Lakay's page carries five of Microsoft's flat Fluent Emoji drawings (s
 keys show on Windows 10 and older only (src/js/34-emoji-pics.js). The page is in every program and app and in the web app, so they
 travel everywhere. third_party/fluentui_emoji.txt is the LICENSE file of github.com/microsoft/fluentui-emoji, unchanged, taken on
 24 December 2026 with the drawings (src/emoji/README.txt names the commit and each drawing's SHA-256).
+
+Build 45: Lakay's page carries English (US)'s list of British spellings and their American ones (src/lang/en-US.json), Lakay's own
+copy of the family's list, pair for pair as Clavis 224 carries it (src/i18n/en_us.js in Clavis's repository). Many of its pairs are
+the same as those Clavis takes from SCOWL's English Hunspell dictionaries, version 2020.12.07, en_US and en_GB-ise (Clavis's
+tools/make_ac.py, vendor/ac-en.txt), so their licence travels with Lakay's page. third_party/hunspell_en.txt is the README of the en_US
+dictionary, which holds SCOWL's copyright and licences, as Clavis 224 carries it (vendor/HUNSPELL-EN-LICENCE.txt, without Clavis's own
+first two lines), taken on 1 January 2027; Clavis's notices say that the en_GB dictionary's README differs only in its first line and its
+last two.
 """
 import json
 import os
@@ -53,6 +61,8 @@ OUT = os.path.join(ROOT, "THIRD_PARTY_NOTICES.txt")
 #  program, M for the Mac programs, F for the app for the Fire tablet, R for Lakay Relay once packaged, its text)
 COMPONENTS = [
     ("Fluent Emoji, by Microsoft", "five of its flat drawings (the spiral notepad, the shopping cart, the magnifying glass tilted right, the sun and the crescent moon), which the side keys show on Windows 10 and older only", "MIT License", "P", "fluentui_emoji.txt"),
+    ("SCOWL's English Hunspell dictionaries, version 2020.12.07, en_US and en_GB-ise, by Kevin Atkinson and those named below",
+     "many of the pairs of British and American spellings in the list English (US) writes Lakay's own words from (Build 45, src/lang/en-US.json, Lakay's own copy of the family's list as Clavis 224 carries it), which are the pairs Clavis takes from these dictionaries", "their own licence (their README, below)", "P", "hunspell_en.txt"),
     ("Python 3.12", "the language the programs run on, from python.org", "Python Software Foundation License", "WMR", "python.txt"),
     ("PyInstaller 6.22.3", "packs each program; its bootloader starts it", "GNU GPL 2.0 or later with the Bootloader Exception; its run-time hooks and modules, Apache License 2.0", "WMR", "pyinstaller.txt"),
     ("pywebview 6.2.1", "the program's window, showing Lakay's page", "BSD 3-Clause License", "WM", "pywebview.txt"),
@@ -77,7 +87,7 @@ def wrap(s):
 
 def render():
     out = ["LAKAY: THIRD-PARTY NOTICES", "==========================", ""]
-    out.append(wrap("Lakay itself is the work of Yannie D. Forest; see LICENCE.txt. Lakay's page (the app, and the web app) carries no software or fonts made by others, and only five pictures: Microsoft's flat Fluent Emoji drawings, under the MIT License, which its side keys show on Windows 10 and older (Build 37). Lakay's programs for Windows and the Mac carry the open-source software listed here, each under its own licence, whose texts follow, and so does its app for the Fire tablet (AndroidX WebKit). Lakay Relay, once packaged as a program, carries Python and PyInstaller too. The programs for Windows and the Mac, the apps for the iPhone, the iPad and the Fire tablet, and the web app also carry Clavis, the family's search engine, whose page carries the work of others that Clavis's own notices name (part 4). Besides Clavis and those five pictures, the app for the iPhone and the iPad carries nothing made by others: it uses only the device's own parts."))
+    out.append(wrap("Lakay itself is the work of Yannie D. Forest; see LICENCE.txt. Lakay's page (the app, and the web app) carries no software or fonts made by others, and only five pictures: Microsoft's flat Fluent Emoji drawings, under the MIT License, which its side keys show on Windows 10 and older (Build 37). Since Build 45 it also carries a list of British spellings and their American ones, from which English (US) writes Lakay's own words; many of its pairs are taken from SCOWL's English Hunspell dictionaries, whose licence follows. Lakay's programs for Windows and the Mac carry the open-source software listed here, each under its own licence, whose texts follow, and so does its app for the Fire tablet (AndroidX WebKit). Lakay Relay, once packaged as a program, carries Python and PyInstaller too. The programs for Windows and the Mac, the apps for the iPhone, the iPad and the Fire tablet, and the web app also carry Clavis, the family's search engine, whose page carries the work of others that Clavis's own notices name (part 4). Besides Clavis and those five pictures, the app for the iPhone and the iPad carries nothing made by others: it uses only the device's own parts."))
     out += ["", "1. WHAT EACH PROGRAM CARRIES", ""]
     for where, title in (("P", "Lakay's page itself, in every program and app and in the web app:"), ("W", "The Windows program and its installer:"), ("M", "The Mac programs (Apple silicon and Intel):"),
                          ("F", "The app for the Fire tablet:"), ("R", "Lakay Relay, once packaged as a program:")):

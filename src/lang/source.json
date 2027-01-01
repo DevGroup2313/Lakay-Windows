@@ -1102,7 +1102,8 @@
 "top.night": "Night",
 "top.dayNight": "Day or night",
 "top.lock": "Lock the store",
-"lang.en": "English",
+"lang.en": "English (UK)",
+"lang.en-US": "English (US)",
 "lang.fr": "Français",
 "lang.ht": "Kreyòl",
 "lang.es": "Español",
@@ -1116,7 +1117,8 @@
 "news.newest": "The newest",
 "news.more": "Read more",
 "news.fold": "Fold",
-"lang.in.en": "English",
+"lang.in.en": "British English",
+"lang.in.en-US": "American English",
 "lang.in.fr": "French",
 "lang.in.ht": "Haitian Creole",
 "lang.in.es": "Spanish",
@@ -3052,5 +3054,7 @@
 "page.look.ink": "Ink",
 "page.look.soft": "Soft ink",
 "page.look.built": "As built",
-"news.44": "The Author Studio has a new tab, The page. Choose a room, and every part of it lifts under the pointer; press one, and a bar beside it rewrites it, copies, cuts or pastes it, deletes it, moves it, adds your own words after it, or changes its look: its size, its weight, its alignment and its colour, in Lakay's own colours by day and by night. Every change is kept at once, written in the ledger with the Studio's other choices, and can be taken back, one by one or all at once. The page never changes money, accounts, receipts or the fields people type in, and it rewrites Lakay's own words only. A change holds in every language Lakay speaks; words you rewrite show in the language you wrote them in."
+"news.45": "English comes in two: English (UK) and English (US). The language list now holds nine, in one column, each under its own flag: the Union flag for English (UK), the Stars and Stripes for English (US). In English (US), Lakay's own words take American spelling (“color”, “favorites”, “canceled”, “license”), and a date puts its month first (January 1, 2027). On a device set to English, Lakay still opens in English (UK) until you choose English (US), and it keeps your choice. What you write keeps its own spelling: your store's names, your items and your own words in the Author Studio. Clavis 224 is carried: Clavis speaks eight languages, as Lakay does, and its language list opens from its flag. Also: the keys on the rows of Reports now give their name and what they do, as every other key does; in a short window, the language list shows all nine whole; and in Spanish, a missed shift now reads “Falta”, which fits its card.",
+"news.44": "The Author Studio has a new tab, The page. Choose a room, and every part of it lifts under the pointer; press one, and a bar beside it rewrites it, copies, cuts or pastes it, deletes it, moves it, adds your own words after it, or changes its look: its size, its weight, its alignment and its colour, in Lakay's own colours by day and by night. Every change is kept at once, written in the ledger with the Studio's other choices, and can be taken back, one by one or all at once. The page never changes money, accounts, receipts or the fields people type in, and it rewrites Lakay's own words only. A change holds in every language Lakay speaks; words you rewrite show in the language you wrote them in.",
+"kt.repPerson": "Shows the report for this person alone"
 }

@@ -27,7 +27,10 @@ KITS = {
     "mac": {
         # Build 28: the browser's desktop half (lakay_web.py, lakay_tabs.py) and Clavis's page with its measures, as the spec packs them
         "paths": ["desktop/emporium_app.py", "desktop/lakay_web.py", "desktop/lakay_tabs.py", "desktop/mac", "app/clavis.html", "app/clavis.json"],
-        "workflows": ["mac.yml"],
+        # Build 45: the check that Lakay, as the owner installs it, opens at the size it was left at (made in Lakay-Mac on 28 December 2026),
+        # kept here so that a release keeps it there
+        "workflows": ["mac.yml", "check-size.yml"],
+        "extras": [("release/size-check/t_app_size.py", ".github/size-check/t_app_size.py")],
         "guides": ["READ ME FIRST (Mac).txt"],
     },
     "apps": {
@@ -120,6 +123,10 @@ def make(kind, target):
         dst = os.path.join(target, ".github", "workflows", wf)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.copy2(os.path.join(ROOT, "release", "workflows", wf), dst)
+    for src, rel in kit.get("extras", []):
+        dst = os.path.join(target, rel)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copy2(os.path.join(ROOT, src), dst)
     for guide in kit["guides"]:
         fill(os.path.join(README, guide), os.path.join(target, guide))
     fill(os.path.join(README, "README-%s.md" % kind), os.path.join(target, "README.md"))
